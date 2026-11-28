@@ -254,6 +254,30 @@ describe('api', () => {
         }
       });
 
+      it('is delayed when auditDelayMs is set', async () => {
+        const delayed = createApp({ auditDelayMs: 200 });
+        const auth = await signInAs(delayed, 'dr-gus');
+
+        const start = performance.now();
+        const res = await request(delayed)
+          .get('/api/audit?patientId=pat-002')
+          .set('Authorization', auth);
+
+        expect(res.status).toBe(200);
+        expect(performance.now() - start).toBeGreaterThanOrEqual(190);
+      });
+
+      it('is not delayed by default', async () => {
+        const auth = await signInAs(audited, 'dr-gus');
+
+        const start = performance.now();
+        await request(audited)
+          .get('/api/audit?patientId=pat-002')
+          .set('Authorization', auth);
+
+        expect(performance.now() - start).toBeLessThan(190);
+      });
+
       it('returns 400 without a patientId', async () => {
         const res = await request(audited)
           .get('/api/audit')

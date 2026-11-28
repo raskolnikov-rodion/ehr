@@ -19,12 +19,18 @@ export interface AppOptions {
    * state is visible. The unfiltered list is not delayed.
    */
   searchDelayMs?: number;
+  /**
+   * Demo only: delays access history responses, so the web app's loading
+   * state is visible.
+   */
+  auditDelayMs?: number;
   /** Lets tests inspect the audit log. A new, empty log by default. */
   audit?: AuditRepository;
 }
 
 export function createApp({
   searchDelayMs = 0,
+  auditDelayMs = 0,
   audit = new InMemoryAuditRepository(),
 }: AppOptions = {}): Express {
   const app = express();
@@ -65,7 +71,18 @@ export function createApp({
     },
     patientsRouter(patients, observations, audit),
   );
-  app.use('/api/audit', requireAuth(sessions), auditRouter(audit));
+  app.use(
+    '/api/audit',
+    requireAuth(sessions),
+    (_req, _res, next) => {
+      if (auditDelayMs > 0) {
+        setTimeout(next, auditDelayMs);
+      } else {
+        next();
+      }
+    },
+    auditRouter(audit),
+  );
 
   return app;
 }
