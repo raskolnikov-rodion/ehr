@@ -43,7 +43,7 @@ describe('LoginPage', () => {
     ]);
   });
 
-  it('signs in as the chosen user and navigates home', async () => {
+  it('signs in as the chosen user and navigates to the patient list', async () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
 
     element.querySelectorAll('button')[1].click();
@@ -56,7 +56,7 @@ describe('LoginPage', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(AuthService).currentUser()?.id).toBe('nurse-annie');
-    expect(navigate).toHaveBeenCalledWith('/');
+    expect(navigate).toHaveBeenCalledWith('/patients');
   });
 
   it('shows an error when sign-in fails', async () => {

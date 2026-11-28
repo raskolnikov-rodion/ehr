@@ -34,7 +34,7 @@ export class LoginPage {
     this.error.set(false);
     try {
       await this.auth.login(userId);
-      await this.router.navigateByUrl('/');
+      await this.router.navigateByUrl('/patients');
     } catch {
       this.error.set(true);
     } finally {
