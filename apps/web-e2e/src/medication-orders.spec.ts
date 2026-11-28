@@ -76,19 +76,29 @@ test.describe('Medication orders', () => {
   });
 
   test('the order shows in the patient’s access history', async ({ page }) => {
-    await signInAndOpen(page, 'Dr Nathan Harrison — doctor', aoife);
+    // A patient no other test orders for. The API keeps its audit log while
+    // it runs, so count this patient's order events before and after.
+    await signInAndOpen(page, 'Dr Nathan Harrison — doctor', {
+      id: 'pat-008',
+      name: 'Desai, Rahul',
+    });
+    const history = page.getByRole('table', { name: 'Access history' });
+    const orderEvents = history.locator('tbody tr', {
+      hasText: 'Placed a medication order',
+    });
+    await page.getByText('Access history', { exact: true }).click();
+    // Opening the record is in it, so the table is there once it has loaded.
+    await expect(history).toBeVisible();
+    const before = await orderEvents.count();
+
     await fillInOrder(page, uniqueDrug('Ondansetron audited'));
     await page.getByRole('button', { name: 'Place order' }).click();
     await expect(page.getByText('Order placed.')).toBeVisible();
+    await page.getByRole('button', { name: 'Refresh' }).click();
 
-    await page.getByText('Access history', { exact: true }).click();
-
-    await expect(
-      page
-        .getByRole('table', { name: 'Access history' })
-        .locator('tbody tr', { hasText: 'Placed a medication order' })
-        .first(),
-    ).toContainText('Dr Nathan Harrison');
+    await expect(orderEvents).toHaveCount(before + 1);
+    // Newest first, so this order's event is at the top.
+    await expect(orderEvents.first()).toContainText('Dr Nathan Harrison');
   });
 
   test('a nurse sees the orders, but has no order form', async ({ page }) => {
