@@ -34,4 +34,54 @@ describe('api', () => {
     expect(res.status).toBe(200);
     expect(res.body.user.id).toBe('nurse-annie');
   });
+
+  describe('GET /api/patients', () => {
+    async function signIn(): Promise<string> {
+      const res = await request(app)
+        .post('/api/auth/login')
+        .send({ userId: 'dr-gus' });
+      return `Bearer ${res.body.token}`;
+    }
+
+    it('returns 401 when signed out', async () => {
+      const res = await request(app).get('/api/patients');
+
+      expect(res.status).toBe(401);
+    });
+
+    it('returns the seeded patients when signed in', async () => {
+      const res = await request(app)
+        .get('/api/patients')
+        .set('Authorization', await signIn());
+
+      expect(res.status).toBe(200);
+      expect(res.body).toHaveLength(20);
+      expect(res.body[0]).toMatchObject({
+        id: expect.any(String),
+        nhsNumber: expect.stringMatching(/^999\d{7}$/),
+      });
+    });
+
+    it('filters by the search query', async () => {
+      const res = await request(app)
+        .get('/api/patients')
+        .query({ search: 'ashworth' })
+        .set('Authorization', await signIn());
+
+      expect(res.status).toBe(200);
+      expect(res.body.map((p: { givenName: string }) => p.givenName)).toEqual([
+        'Margaret',
+        'Oliver',
+      ]);
+    });
+
+    it('ignores a repeated search parameter', async () => {
+      const res = await request(app)
+        .get('/api/patients?search=a&search=b')
+        .set('Authorization', await signIn());
+
+      expect(res.status).toBe(200);
+      expect(res.body).toHaveLength(20);
+    });
+  });
 });
