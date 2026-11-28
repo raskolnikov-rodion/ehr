@@ -1,0 +1,55 @@
+.patient-list {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.patient-search {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 24rem;
+  margin-top: 1rem;
+}
+
+.patient-search input {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+}
+
+.patient-status {
+  margin: 1rem 0 0.5rem;
+  color: #555;
+}
+
+.patient-error {
+  color: #b00020;
+}
+
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.patient-table th,
+.patient-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+/* The name link is stretched over the whole row, so the row is clickable. */
+.patient-table tbody tr {
+  position: relative;
+}
+
+.patient-table tbody tr:hover,
+.patient-table tbody tr:focus-within {
+  background: #eef4fa;
+}
+
+.patient-table a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}

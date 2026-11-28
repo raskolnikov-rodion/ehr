@@ -10,11 +10,11 @@ export const appRoutes: Route[] = [
     path: '',
     canActivate: [authGuard],
     children: [
+      { path: '', pathMatch: 'full', redirectTo: 'patients' },
       {
-        path: '',
-        // Placeholder until the patient list arrives in Task 3.
-        loadComponent: () =>
-          import('@org/feature-patients').then((m) => m.FeaturePatients),
+        path: 'patients',
+        loadChildren: () =>
+          import('@org/feature-patients').then((m) => m.patientsRoutes),
       },
     ],
   },
