@@ -1,7 +1,7 @@
 # audit
 
 Append-only audit log of access to patient data: the `AuditRepository`
-interface and its in-memory implementation.
+interface, its in-memory implementation and the `GET /api/audit` router.
 
 ## Running unit tests
 
