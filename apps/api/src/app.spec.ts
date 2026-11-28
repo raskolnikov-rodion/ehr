@@ -40,6 +40,15 @@ describe('api', () => {
     );
   });
 
+  it('allows the Idempotency-Key header in CORS preflight', async () => {
+    const res = await request(app).options('/api/patients/pat-001/orders');
+
+    expect(res.status).toBe(204);
+    expect(res.headers['access-control-allow-headers']).toContain(
+      'Idempotency-Key',
+    );
+  });
+
   it('mounts the auth routes', async () => {
     const res = await request(app)
       .post('/api/auth/login')
@@ -344,6 +353,71 @@ describe('api', () => {
         .send('[]');
 
       expect(res.status).toBe(415);
+    });
+  });
+
+  describe('medication orders', () => {
+    const paracetamol = {
+      drug: 'Paracetamol',
+      dose: '1 g',
+      route: 'Oral',
+      frequency: 'Four times daily',
+    };
+
+    it('returns 401 when signed out', async () => {
+      const res = await request(app).get('/api/patients/pat-002/orders');
+
+      expect(res.status).toBe(401);
+    });
+
+    it("lists the patient's seeded orders, newest first", async () => {
+      const res = await request(app)
+        .get('/api/patients/pat-002/orders')
+        .set('Authorization', await signInAs(app, 'nurse-annie'));
+
+      expect(res.status).toBe(200);
+      expect(res.body.map((o: { drug: string }) => o.drug)).toEqual([
+        'Atorvastatin',
+        'Bisoprolol',
+      ]);
+    });
+
+    it('lets a doctor place an order once per Idempotency-Key, and audits it', async () => {
+      const audit = new InMemoryAuditRepository();
+      const orders = createApp({ audit });
+      const auth = await signInAs(orders, 'dr-gus');
+      const place = () =>
+        request(orders)
+          .post('/api/patients/pat-005/orders')
+          .set('Authorization', auth)
+          .set('Idempotency-Key', 'key-1')
+          .send(paracetamol);
+
+      const first = await place();
+      const retry = await place();
+      const list = await request(orders)
+        .get('/api/patients/pat-005/orders')
+        .set('Authorization', auth);
+
+      expect(first.status).toBe(201);
+      expect(retry.body).toEqual(first.body);
+      expect(list.body).toEqual([first.body]);
+      expect(audit.list({ patientId: 'pat-005' })).toEqual([
+        expect.objectContaining({
+          action: 'create-order',
+          resourceId: first.body.id,
+        }),
+      ]);
+    });
+
+    it('refuses a nurse with 403', async () => {
+      const res = await request(app)
+        .post('/api/patients/pat-005/orders')
+        .set('Authorization', await signInAs(app, 'nurse-annie'))
+        .set('Idempotency-Key', 'key-1')
+        .send(paracetamol);
+
+      expect(res.status).toBe(403);
     });
   });
 });
