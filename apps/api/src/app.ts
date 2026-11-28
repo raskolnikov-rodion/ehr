@@ -1,4 +1,9 @@
 import express, { type Express } from 'express';
+import {
+  type AuditRepository,
+  auditRouter,
+  InMemoryAuditRepository,
+} from '@org/audit';
 import { authRouter, InMemorySessionStore, requireAuth } from '@org/auth';
 import {
   InMemoryObservationsRepository,
@@ -14,9 +19,20 @@ export interface AppOptions {
    * state is visible. The unfiltered list is not delayed.
    */
   searchDelayMs?: number;
+  /**
+   * Demo only: delays access history responses, so the web app's loading
+   * state is visible.
+   */
+  auditDelayMs?: number;
+  /** Lets tests inspect the audit log. A new, empty log by default. */
+  audit?: AuditRepository;
 }
 
-export function createApp({ searchDelayMs = 0 }: AppOptions = {}): Express {
+export function createApp({
+  searchDelayMs = 0,
+  auditDelayMs = 0,
+  audit = new InMemoryAuditRepository(),
+}: AppOptions = {}): Express {
   const app = express();
   const sessions = new InMemorySessionStore();
   const seededPatients = seedPatients();
@@ -53,7 +69,19 @@ export function createApp({ searchDelayMs = 0 }: AppOptions = {}): Express {
         next();
       }
     },
-    patientsRouter(patients, observations),
+    patientsRouter(patients, observations, audit),
+  );
+  app.use(
+    '/api/audit',
+    requireAuth(sessions),
+    (_req, _res, next) => {
+      if (auditDelayMs > 0) {
+        setTimeout(next, auditDelayMs);
+      } else {
+        next();
+      }
+    },
+    auditRouter(audit),
   );
 
   return app;

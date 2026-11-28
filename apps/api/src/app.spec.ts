@@ -1,5 +1,12 @@
+import { InMemoryAuditRepository } from '@org/audit';
+import type { Express } from 'express';
 import request from 'supertest';
 import { createApp } from './app';
+
+async function signInAs(app: Express, userId: string): Promise<string> {
+  const res = await request(app).post('/api/auth/login').send({ userId });
+  return `Bearer ${res.body.token}`;
+}
 
 describe('api', () => {
   const app = createApp();
@@ -143,6 +150,141 @@ describe('api', () => {
         .set('Authorization', await signIn());
 
       expect(res.status).toBe(404);
+    });
+  });
+
+  describe('audit log', () => {
+    let audit: InMemoryAuditRepository;
+    let audited: Express;
+
+    beforeEach(() => {
+      audit = new InMemoryAuditRepository();
+      audited = createApp({ audit });
+    });
+
+    it('records exactly one view-patient event for viewing a patient', async () => {
+      const res = await request(audited)
+        .get('/api/patients/pat-002')
+        .set('Authorization', await signInAs(audited, 'nurse-annie'));
+
+      expect(res.status).toBe(200);
+      expect(audit.list({})).toEqual([
+        {
+          id: expect.any(String),
+          at: expect.any(String),
+          userId: 'nurse-annie',
+          userName: 'Nurse Annie Baines',
+          role: 'nurse',
+          action: 'view-patient',
+          resourceType: 'Patient',
+          resourceId: 'pat-002',
+          patientId: 'pat-002',
+        },
+      ]);
+    });
+
+    it('records nothing for an unknown patient', async () => {
+      const res = await request(audited)
+        .get('/api/patients/nope')
+        .set('Authorization', await signInAs(audited, 'dr-gus'));
+
+      expect(res.status).toBe(404);
+      expect(audit.list({})).toEqual([]);
+    });
+
+    it('records nothing when signed out', async () => {
+      await request(audited).get('/api/patients/pat-002');
+      await request(audited).get('/api/patients');
+
+      expect(audit.list({})).toEqual([]);
+    });
+
+    it('records a view-list event for the patient list', async () => {
+      const res = await request(audited)
+        .get('/api/patients')
+        .query({ search: 'ashworth' })
+        .set('Authorization', await signInAs(audited, 'dr-gus'));
+
+      expect(res.status).toBe(200);
+      expect(audit.list({})).toEqual([
+        expect.objectContaining({
+          userId: 'dr-gus',
+          action: 'view-list',
+          resourceType: 'Patient',
+        }),
+      ]);
+      expect(audit.list({})[0]).not.toHaveProperty('patientId');
+    });
+
+    describe('GET /api/audit', () => {
+      it('returns 401 when signed out', async () => {
+        const res = await request(audited).get('/api/audit?patientId=pat-002');
+
+        expect(res.status).toBe(401);
+      });
+
+      it("lets both roles read a patient's access history, newest first", async () => {
+        const doctor = await signInAs(audited, 'dr-gus');
+        const nurse = await signInAs(audited, 'nurse-annie');
+        await request(audited)
+          .get('/api/patients/pat-002')
+          .set('Authorization', doctor);
+        await request(audited)
+          .get('/api/patients/pat-002')
+          .set('Authorization', nurse);
+        await request(audited)
+          .get('/api/patients/pat-003')
+          .set('Authorization', nurse);
+
+        for (const auth of [doctor, nurse]) {
+          const res = await request(audited)
+            .get('/api/audit?patientId=pat-002')
+            .set('Authorization', auth);
+
+          expect(res.status).toBe(200);
+          expect(
+            res.body.map((e: { userId: string; action: string }) => [
+              e.userId,
+              e.action,
+            ]),
+          ).toEqual([
+            ['nurse-annie', 'view-patient'],
+            ['dr-gus', 'view-patient'],
+          ]);
+        }
+      });
+
+      it('is delayed when auditDelayMs is set', async () => {
+        const delayed = createApp({ auditDelayMs: 200 });
+        const auth = await signInAs(delayed, 'dr-gus');
+
+        const start = performance.now();
+        const res = await request(delayed)
+          .get('/api/audit?patientId=pat-002')
+          .set('Authorization', auth);
+
+        expect(res.status).toBe(200);
+        expect(performance.now() - start).toBeGreaterThanOrEqual(190);
+      });
+
+      it('is not delayed by default', async () => {
+        const auth = await signInAs(audited, 'dr-gus');
+
+        const start = performance.now();
+        await request(audited)
+          .get('/api/audit?patientId=pat-002')
+          .set('Authorization', auth);
+
+        expect(performance.now() - start).toBeLessThan(190);
+      });
+
+      it('returns 400 without a patientId', async () => {
+        const res = await request(audited)
+          .get('/api/audit')
+          .set('Authorization', await signInAs(audited, 'dr-gus'));
+
+        expect(res.status).toBe(400);
+      });
     });
   });
 });

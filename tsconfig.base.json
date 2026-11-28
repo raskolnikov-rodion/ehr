@@ -19,7 +19,8 @@
       "@org/patients": ["./packages/api/patients/src/index.ts"],
       "@org/data": ["./packages/web/data/src/index.ts"],
       "@org/feature-login": ["./packages/web/feature-login/src/index.ts"],
-      "@org/feature-patients": ["./packages/web/feature-patients/src/index.ts"]
+      "@org/feature-patients": ["./packages/web/feature-patients/src/index.ts"],
+      "@org/audit": ["./packages/api/audit/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

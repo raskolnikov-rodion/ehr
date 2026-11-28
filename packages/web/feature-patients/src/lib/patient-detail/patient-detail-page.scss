@@ -52,7 +52,8 @@
   background: #fff;
 }
 
-.patient-observations {
+.patient-observations,
+.patient-history {
   width: 100%;
   margin-top: 0.5rem;
   border-collapse: collapse;
@@ -60,8 +61,29 @@
 }
 
 .patient-observations th,
-.patient-observations td {
+.patient-observations td,
+.patient-history th,
+.patient-history td {
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid #ddd;
   text-align: left;
+}
+
+.patient-history-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.17em;
+}
+
+.patient-history-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  color: #555;
+}
+
+.patient-history-toolbar button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.6;
 }

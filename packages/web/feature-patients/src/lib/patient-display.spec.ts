@@ -1,4 +1,4 @@
-import { ageOn, formatNhsNumber } from './patient-display';
+import { ageOn, auditActionLabel, formatNhsNumber } from './patient-display';
 
 describe('formatNhsNumber', () => {
   it('groups 10 digits as 3-3-4', () => {
@@ -21,5 +21,16 @@ describe('ageOn', () => {
   ])('born %s, on %s, is %i', (dateOfBirth, today, age) => {
     const [y, m, d] = today.split('-').map(Number);
     expect(ageOn(dateOfBirth, new Date(y, m - 1, d))).toBe(age);
+  });
+});
+
+describe('auditActionLabel', () => {
+  it.each([
+    ['view-list', 'Viewed the patient list'],
+    ['view-patient', 'Viewed the record'],
+    ['import-labs', 'Imported lab results'],
+    ['create-order', 'Placed a medication order'],
+  ] as const)('describes %s as "%s"', (action, label) => {
+    expect(auditActionLabel(action)).toBe(label);
   });
 });
