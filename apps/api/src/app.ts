@@ -6,7 +6,15 @@ import {
   seedPatients,
 } from '@org/patients';
 
-export function createApp(): Express {
+export interface AppOptions {
+  /**
+   * Demo only: delays patient search responses, so the web app's loading
+   * state is visible. The unfiltered list is not delayed.
+   */
+  searchDelayMs?: number;
+}
+
+export function createApp({ searchDelayMs = 0 }: AppOptions = {}): Express {
   const app = express();
   const sessions = new InMemorySessionStore();
   const patients = new InMemoryPatientsRepository(seedPatients());
@@ -29,7 +37,18 @@ export function createApp(): Express {
   });
 
   app.use('/api/auth', authRouter(sessions));
-  app.use('/api/patients', requireAuth(sessions), patientsRouter(patients));
+  app.use(
+    '/api/patients',
+    requireAuth(sessions),
+    (req, _res, next) => {
+      if (searchDelayMs > 0 && req.query['search']) {
+        setTimeout(next, searchDelayMs);
+      } else {
+        next();
+      }
+    },
+    patientsRouter(patients),
+  );
 
   return app;
 }

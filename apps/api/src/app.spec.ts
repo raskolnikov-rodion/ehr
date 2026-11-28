@@ -83,5 +83,25 @@ describe('api', () => {
       expect(res.status).toBe(200);
       expect(res.body).toHaveLength(20);
     });
+
+    it('delays searches, but not the full list, when searchDelayMs is set', async () => {
+      const delayed = createApp({ searchDelayMs: 200 });
+      const login = await request(delayed)
+        .post('/api/auth/login')
+        .send({ userId: 'dr-gus' });
+      const auth = `Bearer ${login.body.token}`;
+
+      const timed = async (url: string) => {
+        const start = performance.now();
+        const res = await request(delayed).get(url).set('Authorization', auth);
+        expect(res.status).toBe(200);
+        return performance.now() - start;
+      };
+
+      expect(await timed('/api/patients?search=ash')).toBeGreaterThanOrEqual(
+        190,
+      );
+      expect(await timed('/api/patients')).toBeLessThan(190);
+    });
   });
 });
