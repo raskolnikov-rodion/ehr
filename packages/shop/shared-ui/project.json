@@ -4,6 +4,6 @@
   "sourceRoot": "packages/shop/shared-ui/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": ["scope:shop", "type:ui"],
+  "tags": ["scope:web", "type:ui"],
   "targets": {}
 }

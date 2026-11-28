@@ -4,6 +4,6 @@
   "projectType": "library",
   "sourceRoot": "packages/shop/feature-products/src",
   "prefix": "shop",
-  "tags": ["scope:shop", "type:feature"],
+  "tags": ["scope:web", "type:feature"],
   "targets": {}
 }

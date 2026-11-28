@@ -4,8 +4,10 @@
 
 ✨ A repository showcasing key [Nx](https://nx.dev) features for Angular monorepos ✨
 <!-- BEGIN: nx-cloud -->
+
 🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/get-started). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
 <!-- END: nx-cloud -->
+
 ## 📦 Project Overview
 
 This repository demonstrates a production-ready Angular monorepo with:
@@ -73,7 +75,7 @@ This repository showcases several powerful Nx features:
 Enforces architectural constraints using tags. Each project has specific dependencies it can use:
 
 - `scope:shared` - Can be used by all projects
-- `scope:shop` - Shop-specific libraries
+- `scope:web` - Shop-specific libraries
 - `scope:api` - API-specific libraries
 - `type:feature` - Feature libraries
 - `type:data` - Data access libraries
@@ -160,15 +162,15 @@ This feature helps maintain a healthy CI pipeline by automatically detecting and
 
 ```
 ├── apps/
-│   ├── shop/           [scope:shop]    - Angular e-commerce app
+│   ├── shop/           [scope:web]    - Angular e-commerce app
 │   ├── shop-e2e/                       - E2E tests for shop
 │   └── api/            [scope:api]     - Backend API with Docker
 ├── packages/
 │   ├── shop/
-│   │   ├── feature-products/        [scope:shop,type:feature] - Product listing
-│   │   ├── feature-product-detail/  [scope:shop,type:feature] - Product details
-│   │   ├── data/                    [scope:shop,type:data]    - Data access
-│   │   └── shared-ui/               [scope:shop,type:ui]      - UI components
+│   │   ├── feature-products/        [scope:web,type:feature] - Product listing
+│   │   ├── feature-product-detail/  [scope:web,type:feature] - Product details
+│   │   ├── data/                    [scope:web,type:data]    - Data access
+│   │   └── shared-ui/               [scope:web,type:ui]      - UI components
 │   ├── api/
 │   │   └── products/    [scope:api]    - Product service
 │   └── shared/
@@ -182,13 +184,13 @@ This feature helps maintain a healthy CI pipeline by automatically detecting and
 
 This repository uses tags to enforce module boundaries:
 
-| Project            | Tags                         | Can Import From              |
-| ------------------ | ---------------------------- | ---------------------------- |
-| `shop`             | `scope:shop`                 | `scope:shop`, `scope:shared` |
-| `api`              | `scope:api`                  | `scope:api`, `scope:shared`  |
-| `feature-products` | `scope:shop`, `type:feature` | `scope:shop`, `scope:shared` |
-| `data`             | `scope:shop`, `type:data`    | `scope:shared`               |
-| `models`           | `scope:shared`, `type:data`  | Nothing (base library)       |
+| Project            | Tags                        | Can Import From             |
+| ------------------ | --------------------------- | --------------------------- |
+| `shop`             | `scope:web`                 | `scope:web`, `scope:shared` |
+| `api`              | `scope:api`                 | `scope:api`, `scope:shared` |
+| `feature-products` | `scope:web`, `type:feature` | `scope:web`, `scope:shared` |
+| `data`             | `scope:web`, `type:data`    | `scope:shared`              |
+| `models`           | `scope:shared`, `type:data` | Nothing (base library)      |
 
 ## 📚 Useful Commands
 
