@@ -303,30 +303,97 @@ describe('PatientDetailPage', () => {
       ]);
     });
 
-    it('is requested again each time it is opened', async () => {
+    const refreshButton = () =>
+      element().querySelector<HTMLButtonElement>(
+        '.patient-history-toolbar button',
+      );
+
+    it('is not requested again when it is closed and reopened', async () => {
       await open('pat-001');
       respond('pat-001', margaret);
       toggleHistory(true);
-      respondHistory('pat-001', margaretHistory.slice(1));
-
-      toggleHistory(false);
-      httpTesting.expectNone((req) => req.url === '/api/audit');
-
-      toggleHistory(true);
       respondHistory('pat-001', margaretHistory);
 
+      toggleHistory(false);
+      toggleHistory(true);
+
+      httpTesting.expectNone((req) => req.url === '/api/audit');
       expect(historyRows()).toHaveLength(2);
     });
 
-    it('is not requested again by a repeated toggle event', async () => {
+    it('shows when it was last updated', async () => {
       await open('pat-001');
       respond('pat-001', margaret);
       toggleHistory(true);
+
+      expect(text('.patient-history-toolbar p')).toBeUndefined();
+
+      vi.setSystemTime(new Date(2026, 10, 28, 14, 5, 9));
       respondHistory('pat-001', margaretHistory);
 
+      expect(text('.patient-history-toolbar p')).toBe(
+        'Last updated at 14:05:09',
+      );
+    });
+
+    it('is requested again when refreshed', async () => {
+      await open('pat-001');
+      respond('pat-001', margaret);
+      toggleHistory(true);
+      vi.setSystemTime(new Date(2026, 10, 28, 14, 5, 9));
+      respondHistory('pat-001', margaretHistory.slice(1));
+
+      refreshButton()?.click();
+      harness.detectChanges();
+
+      expect(text('details [role="status"]')).toBe('Loading access history…');
+      expect(refreshButton()?.getAttribute('aria-disabled')).toBe('true');
+
+      vi.setSystemTime(new Date(2026, 10, 28, 14, 7, 0));
+      respondHistory('pat-001', margaretHistory);
+
+      expect(historyRows()).toHaveLength(2);
+      expect(text('.patient-history-toolbar p')).toBe(
+        'Last updated at 14:07:00',
+      );
+      expect(refreshButton()?.hasAttribute('aria-disabled')).toBe(false);
+    });
+
+    it('ignores refreshes while a request is in flight', async () => {
+      await open('pat-001');
+      respond('pat-001', margaret);
       toggleHistory(true);
 
-      httpTesting.expectNone((req) => req.url === '/api/audit');
+      refreshButton()?.click();
+      refreshButton()?.click();
+      harness.detectChanges();
+
+      // expectOne fails if there is more than one request.
+      respondHistory('pat-001', margaretHistory);
+    });
+
+    it('can be retried with refresh after an error', async () => {
+      await open('pat-001');
+      respond('pat-001', margaret);
+      toggleHistory(true);
+      respondHistory('pat-001', null, {
+        status: 500,
+        statusText: 'Server Error',
+      });
+
+      refreshButton()?.click();
+      harness.detectChanges();
+      respondHistory('pat-001', margaretHistory);
+
+      expect(element().querySelector('[role="alert"]')).toBeNull();
+      expect(historyRows()).toHaveLength(2);
+    });
+
+    it('has no refresh button before it is opened', async () => {
+      await open('pat-001');
+      respond('pat-001', margaret);
+
+      expect(refreshButton()).toBeNull();
     });
 
     it('says so when there is no history', async () => {
@@ -336,7 +403,9 @@ describe('PatientDetailPage', () => {
       respondHistory('pat-001', []);
 
       expect(element().querySelector('.patient-history')).toBeNull();
-      expect(text('details p')).toBe('No one has accessed this record yet.');
+      expect(text('.patient-history-empty')).toBe(
+        'No one has accessed this record yet.',
+      );
     });
 
     it('shows an error, but keeps the patient, if the history fails', async () => {

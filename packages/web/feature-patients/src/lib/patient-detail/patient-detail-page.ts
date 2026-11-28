@@ -12,13 +12,16 @@ import { AuditService, PatientsService } from '@org/data';
 import type { AuditEvent, PatientDetail } from '@org/models';
 import {
   catchError,
-  distinctUntilChanged,
+  exhaustMap,
+  filter,
   map,
+  merge,
   of,
   share,
   startWith,
   Subject,
   switchMap,
+  take,
 } from 'rxjs';
 import { ageOn, auditActionLabel, formatNhsNumber } from '../patient-display';
 
@@ -32,7 +35,7 @@ type HistoryState =
   | { status: 'idle' }
   | { status: 'loading' }
   | { status: 'error' }
-  | { status: 'loaded'; events: AuditEvent[] };
+  | { status: 'loaded'; events: AuditEvent[]; updatedAt: Date };
 
 @Component({
   selector: 'lib-patient-detail-page',
@@ -73,28 +76,31 @@ export class PatientDetailPage {
 
   /** Whether the access history `<details>` is open. */
   private readonly historyOpen$ = new Subject<boolean>();
+  private readonly historyRefresh$ = new Subject<void>();
 
   /**
-   * Fetched only while the access history is open, and again each time it is
-   * opened, so it is never stale. Nothing is fetched until a user asks.
+   * Fetched the first time the access history is opened, then only when the
+   * user asks for a refresh. Nothing is fetched until a user asks. Refreshes
+   * asked for while a request is in flight are ignored.
    */
   protected readonly history = toSignal(
     this.state$.pipe(
       switchMap((state) =>
         state.status === 'loaded'
-          ? this.historyOpen$.pipe(
-              distinctUntilChanged(),
-              switchMap((open) =>
-                open
-                  ? this.audit.accessHistory(state.detail.patient.id).pipe(
-                      map((events): HistoryState => ({
-                        status: 'loaded',
-                        events,
-                      })),
-                      catchError(() => of<HistoryState>({ status: 'error' })),
-                      startWith<HistoryState>({ status: 'loading' }),
-                    )
-                  : of<HistoryState>({ status: 'idle' }),
+          ? merge(
+              this.historyOpen$.pipe(filter(Boolean), take(1)),
+              this.historyRefresh$,
+            ).pipe(
+              exhaustMap(() =>
+                this.audit.accessHistory(state.detail.patient.id).pipe(
+                  map((events): HistoryState => ({
+                    status: 'loaded',
+                    events,
+                    updatedAt: new Date(),
+                  })),
+                  catchError(() => of<HistoryState>({ status: 'error' })),
+                  startWith<HistoryState>({ status: 'loading' }),
+                ),
               ),
               startWith<HistoryState>({ status: 'idle' }),
             )
@@ -128,5 +134,9 @@ export class PatientDetailPage {
 
   protected historyToggled(event: Event): void {
     this.historyOpen$.next((event.target as HTMLDetailsElement).open);
+  }
+
+  protected refreshHistory(): void {
+    this.historyRefresh$.next();
   }
 }

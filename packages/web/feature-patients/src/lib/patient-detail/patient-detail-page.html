@@ -79,7 +79,21 @@
 
   <details class="patient-history-details" (toggle)="historyToggled($event)">
     <summary>Access history</summary>
-    @switch (history().status) { @case ('loading') {
+    @if (history(); as history) { @if (history.status !== 'idle') {
+    <div class="patient-history-toolbar">
+      @if (history.status === 'loaded') {
+      <p>Last updated at {{ history.updatedAt | date: 'HH:mm:ss' }}</p>
+      }
+      <!-- aria-disabled, not disabled, so the button keeps keyboard focus. -->
+      <button
+        type="button"
+        [attr.aria-disabled]="history.status === 'loading' || null"
+        (click)="refreshHistory()"
+      >
+        Refresh
+      </button>
+    </div>
+    } } @switch (history().status) { @case ('loading') {
     <p class="patient-status" role="status">Loading access history…</p>
     } @case ('error') {
     <p class="patient-error" role="alert">
@@ -107,7 +121,7 @@
       </tbody>
     </table>
     } @else {
-    <p>No one has accessed this record yet.</p>
+    <p class="patient-history-empty">No one has accessed this record yet.</p>
     } }
   </details>
   }
