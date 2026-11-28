@@ -74,18 +74,18 @@ export function labsRouter(
       // Everything from here on is synchronous, so a second import of the
       // same file can't check for duplicates before this one has saved.
       const importId = randomUUID();
-      const acceptedKeys: string[] = [];
+      const acceptedKeys = new Set<string>();
       const added: Observation[] = [];
       let duplicates = 0;
 
       for (const { nhsNumber, sampleId, ...result } of adapted.accepted) {
         const key = resultKey(labId, sampleId, result.code);
         // The same result may also appear twice in one file.
-        if (imports.hasResult(key) || acceptedKeys.includes(key)) {
+        if (imports.hasResult(key) || acceptedKeys.has(key)) {
           duplicates++;
           continue;
         }
-        acceptedKeys.push(key);
+        acceptedKeys.add(key);
         added.push({
           id: `obs-${randomUUID()}`,
           // The adapter only accepts known NHS numbers.
@@ -129,7 +129,7 @@ export function labsRouter(
           raw: req.body,
           result: body,
         },
-        acceptedKeys,
+        [...acceptedKeys],
       );
 
       res.status(201).json(body);
