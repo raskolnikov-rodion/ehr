@@ -44,4 +44,21 @@ describe('PatientsService', () => {
 
     httpTesting.expectOne('/api/patients');
   });
+
+  it('gets one patient by id', async () => {
+    const detail = { patient: { id: 'pat-001' }, observations: [] };
+    const result = firstValueFrom(service.get('pat-001'));
+
+    const req = httpTesting.expectOne('/api/patients/pat-001');
+    expect(req.request.method).toBe('GET');
+    req.flush(detail);
+
+    await expect(result).resolves.toEqual(detail);
+  });
+
+  it('encodes the id', () => {
+    service.get('a/b').subscribe();
+
+    httpTesting.expectOne('/api/patients/a%2Fb');
+  });
 });
