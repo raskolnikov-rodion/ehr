@@ -65,6 +65,15 @@ test.describe('Lab result import', () => {
         // Once only, however many times the file has been imported.
         await expect(table.getByText(observation)).toHaveCount(1);
       }
+
+      // The import that added them is in the patient's access history.
+      await page.getByText('Access history', { exact: true }).click();
+      await expect(
+        page
+          .getByRole('table', { name: 'Access history' })
+          .locator('tbody tr', { hasText: 'Imported lab results' })
+          .first(),
+      ).toContainText('Dr Gus Oliveira');
     });
   }
 });
