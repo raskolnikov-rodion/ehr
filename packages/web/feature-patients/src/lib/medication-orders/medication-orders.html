@@ -1,0 +1,116 @@
+<section class="orders" aria-labelledby="orders-heading">
+  <h3 id="orders-heading">Medication orders</h3>
+
+  @if (orders.error()) {
+  <p class="orders-error" role="alert">
+    Could not load the medication orders. Please try again.
+  </p>
+  } @else if (orders.hasValue()) { @if (orders.value().length) {
+  <table class="orders-table" aria-labelledby="orders-heading">
+    <thead>
+      <tr>
+        <th scope="col">Ordered</th>
+        <th scope="col">Drug</th>
+        <th scope="col">Dose</th>
+        <th scope="col">Route</th>
+        <th scope="col">Frequency</th>
+        <th scope="col">Ordered by</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of orders.value(); track order.id) {
+      <tr>
+        <td>{{ order.createdAt | date: 'd MMM y, HH:mm' }}</td>
+        <td>{{ order.drug }}</td>
+        <td>{{ order.dose }}</td>
+        <td>{{ order.route }}</td>
+        <td>{{ order.frequency }}</td>
+        <td>{{ order.orderedBy }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  } @else {
+  <p>No medication orders.</p>
+  } } @else {
+  <p class="orders-status" role="status">Loading medication orders…</p>
+  } @if (isDoctor()) {
+  <form
+    class="orders-form"
+    aria-labelledby="orders-form-heading"
+    novalidate
+    (submit)="placeOrder($event)"
+  >
+    <h4 id="orders-form-heading">Place an order</h4>
+    <div class="orders-fields">
+      @for (field of fields; track field.key) { @let state =
+      orderForm[field.key]();
+      <div class="orders-field">
+        <label [for]="'order-' + field.key">{{ field.label }}</label>
+        <input
+          [id]="'order-' + field.key"
+          type="text"
+          [formField]="orderForm[field.key]"
+          [attr.aria-invalid]="(state.touched() && state.invalid()) || null"
+          [attr.aria-describedby]="
+            state.touched() && state.invalid()
+              ? 'order-' + field.key + '-error'
+              : null
+          "
+        />
+        @if (state.touched() && state.errors()[0]; as error) {
+        <p [id]="'order-' + field.key + '-error'" class="orders-error">
+          {{ error.message }}
+        </p>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="orders-actions">
+      <!-- aria-disabled, not disabled, so the buttons keep keyboard focus.
+           Clicks while sending are ignored. -->
+      <button type="submit" [attr.aria-disabled]="sending() || null">
+        Place order
+      </button>
+      <button
+        type="button"
+        class="orders-simulate"
+        [attr.aria-disabled]="sending() || null"
+        (click)="simulateTimeoutAndRetry()"
+      >
+        Simulate timeout and retry
+      </button>
+    </div>
+  </form>
+  }
+
+  <!-- Always rendered, so screen readers announce changes to it. -->
+  <div class="orders-outcome" role="status">
+    @if (sending()) {
+    <p>Placing order…</p>
+    } @else if (outcome(); as outcome) { @switch (outcome.kind) { @case
+    ('placed') {
+    <p>Order placed.</p>
+    } @case ('simulated') {
+    <p>Sent the same order twice, with one idempotency key.</p>
+    <dl class="orders-simulated">
+      <div>
+        <dt>First response</dt>
+        <dd>{{ outcome.first.id }}</dd>
+      </div>
+      <div>
+        <dt>Retry response</dt>
+        <dd>{{ outcome.retry.id }}</dd>
+      </div>
+      <div>
+        <dt>Orders with this ID</dt>
+        <dd>{{ simulatedCount() ?? '…' }}</dd>
+      </div>
+    </dl>
+    } } }
+  </div>
+  @if (outcome(); as outcome) { @if (outcome.kind === 'error') {
+  <p class="orders-error" role="alert">{{ outcome.message }}</p>
+  } }
+</section>
