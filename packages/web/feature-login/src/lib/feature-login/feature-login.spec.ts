@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FeatureLogin } from './feature-login';
+import { axe } from 'vitest-axe';
 
 describe('FeatureLogin', () => {
   let component: FeatureLogin;
@@ -17,5 +18,9 @@ describe('FeatureLogin', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should have no accessibility violations', async () => {
+    expect(await axe(fixture.nativeElement)).toHaveNoViolations();
   });
 });
