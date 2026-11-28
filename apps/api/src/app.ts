@@ -1,8 +1,10 @@
 import express, { type Express } from 'express';
 import { authRouter, InMemorySessionStore, requireAuth } from '@org/auth';
 import {
+  InMemoryObservationsRepository,
   InMemoryPatientsRepository,
   patientsRouter,
+  seedObservations,
   seedPatients,
 } from '@org/patients';
 
@@ -17,7 +19,11 @@ export interface AppOptions {
 export function createApp({ searchDelayMs = 0 }: AppOptions = {}): Express {
   const app = express();
   const sessions = new InMemorySessionStore();
-  const patients = new InMemoryPatientsRepository(seedPatients());
+  const seededPatients = seedPatients();
+  const patients = new InMemoryPatientsRepository(seededPatients);
+  const observations = new InMemoryObservationsRepository(
+    seedObservations(seededPatients),
+  );
 
   app.use((req, res, next) => {
     res.header('Access-Control-Allow-Origin', '*');
@@ -47,7 +53,7 @@ export function createApp({ searchDelayMs = 0 }: AppOptions = {}): Express {
         next();
       }
     },
-    patientsRouter(patients),
+    patientsRouter(patients, observations),
   );
 
   return app;
