@@ -54,8 +54,12 @@ export class PatientListPage {
           map((patients): ListState => ({ status: 'loaded', term, patients })),
           // A 401 is handled by the auth interceptor; anything else is shown.
           catchError(() => of<ListState>({ status: 'error' })),
+          // Each request shows loading rather than leaving the previous
+          // results on screen next to a search term they don't match.
+          startWith<ListState>({ status: 'loading' }),
         ),
       ),
+      // The first value has to be synchronous for `requireSync`.
       startWith<ListState>({ status: 'loading' }),
     ),
     { requireSync: true },

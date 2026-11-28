@@ -128,6 +128,22 @@ describe('PatientListPage', () => {
     expect(status()).toBe('1 patient');
   });
 
+  it('shows loading, not the previous results, while a search is in flight', () => {
+    loadAll();
+
+    type('oko');
+    settle(SEARCH_DEBOUNCE_MS);
+
+    expect(status()).toBe('Loading patients…');
+    expect(element.querySelector('table')).toBeNull();
+
+    httpTesting.expectOne('/api/patients?search=oko').flush([patients[1]]);
+    settle();
+
+    expect(status()).toBe('1 patient');
+    expect(rows()).toHaveLength(1);
+  });
+
   it('shows an empty state when nothing matches', () => {
     loadAll();
 
