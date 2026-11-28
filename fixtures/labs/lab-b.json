@@ -1,0 +1,156 @@
+[
+  {
+    "patient": { "nhsNumber": "9990000018" },
+    "sampleId": "B-77001",
+    "test": {
+      "loinc": "15074-8",
+      "name": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    "value": 5.8,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T10:10:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000018" },
+    "sampleId": "B-77001",
+    "test": {
+      "loinc": "59261-8",
+      "name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol"
+    },
+    "value": 44,
+    "unit": "mmol/mol",
+    "collectedAt": "2026-11-27T10:10:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000085" },
+    "sampleId": "B-77002",
+    "test": {
+      "loinc": "15074-8",
+      "name": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    "value": 6.1,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T10:25:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000085" },
+    "sampleId": "B-77002",
+    "test": {
+      "loinc": "2823-3",
+      "name": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    "value": 4.6,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T10:25:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000085" },
+    "sampleId": "B-77002",
+    "test": {
+      "loinc": "2951-2",
+      "name": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    "value": 141,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T10:25:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000158" },
+    "sampleId": "B-77003",
+    "test": {
+      "loinc": "15074-8",
+      "name": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    "value": 11.2,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T10:40:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000158" },
+    "sampleId": "B-77003",
+    "test": {
+      "loinc": "59261-8",
+      "name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol"
+    },
+    "value": 71,
+    "unit": "mmol/mol",
+    "collectedAt": "2026-11-27T10:40:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000158" },
+    "sampleId": "B-77003",
+    "test": {
+      "loinc": "15074-8",
+      "name": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    "value": 11.2,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T10:40:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000034" },
+    "sampleId": "B-77004",
+    "test": {
+      "loinc": "1742-6",
+      "name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    "value": 32,
+    "unit": "U/L",
+    "collectedAt": "2026-11-27T10:55:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990009999" },
+    "sampleId": "B-77005",
+    "test": {
+      "loinc": "15074-8",
+      "name": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    "value": 5.2,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T11:05:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000034" },
+    "sampleId": "B-77006",
+    "test": {
+      "loinc": "2951-2",
+      "name": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    "value": "pending",
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T11:20:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000034" },
+    "sampleId": "B-77006",
+    "test": {
+      "loinc": "15074-8",
+      "name": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    "value": -4.1,
+    "unit": "mmol/L",
+    "collectedAt": "2026-11-27T11:20:00+00:00"
+  },
+  {
+    "patient": { "nhsNumber": "9990000050" },
+    "sampleId": "B-77007",
+    "test": {
+      "loinc": "2823-3",
+      "name": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    "value": 4.1,
+    "unit": "mmol/L",
+    "collectedAt": "27/11/2026 11:35"
+  },
+  {
+    "patient": { "nhsNumber": "9990000050" },
+    "sampleId": "B-77007",
+    "test": {
+      "loinc": "2823-3",
+      "name": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    "value": 4.1,
+    "unit": "mEq/L",
+    "collectedAt": "2026-11-27T11:35:00+00:00"
+  }
+]
