@@ -1,19 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('App shell', () => {
-  test.beforeEach(async ({ page }) => {
+  test('loads the empty EHR page', async ({ page }) => {
     await page.goto('/');
+
+    await expect(page).toHaveTitle('EHR');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'EHR' }),
+    ).toBeVisible();
+    await expect(page.getByRole('main')).toBeAttached();
   });
 
-  test('renders the header title', async ({ page }) => {
-    await expect(page.locator('.app-header h1')).toBeVisible();
-  });
+  test('reaches the API health endpoint through the dev proxy', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/health');
 
-  test('renders the main content area', async ({ page }) => {
-    await expect(page.locator('main.app-main')).toBeAttached();
-  });
-
-  test('renders the footer', async ({ page }) => {
-    await expect(page.locator('footer.app-footer')).toBeVisible();
+    expect(res.ok()).toBe(true);
+    expect(await res.json()).toEqual({ status: 'ok' });
   });
 });
