@@ -76,5 +76,39 @@
     <p>No observations recorded.</p>
     }
   </section>
+
+  <section aria-labelledby="history-heading">
+    <h3 id="history-heading">Access history</h3>
+    @switch (history().status) { @case ('loading') {
+    <p class="patient-status" role="status">Loading access history…</p>
+    } @case ('error') {
+    <p class="patient-error" role="alert">
+      Could not load the access history. Please try again.
+    </p>
+    } } @if (accessHistory(); as events) { @if (events.length) {
+    <table class="patient-history" aria-labelledby="history-heading">
+      <thead>
+        <tr>
+          <th scope="col">When</th>
+          <th scope="col">Who</th>
+          <th scope="col">Role</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (event of events; track event.id) {
+        <tr>
+          <td>{{ event.at | date: 'd MMM y, HH:mm:ss' }}</td>
+          <td>{{ event.userName }}</td>
+          <td>{{ event.role | titlecase }}</td>
+          <td>{{ event.actionLabel }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    } @else {
+    <p>No one has accessed this record yet.</p>
+    } }
+  </section>
   }
 </section>

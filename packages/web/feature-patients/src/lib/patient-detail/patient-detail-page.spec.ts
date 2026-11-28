@@ -6,7 +6,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import type { PatientDetail } from '@org/models';
+import type { AuditEvent, PatientDetail } from '@org/models';
 import { axe } from 'vitest-axe';
 import { PatientDetailPage } from './patient-detail-page';
 
@@ -45,6 +45,31 @@ const margaret: PatientDetail = {
   ],
 };
 
+const margaretHistory: AuditEvent[] = [
+  {
+    id: 'evt-2',
+    at: '2026-11-28T10:15:30.000Z',
+    userId: 'nurse-annie',
+    userName: 'Nurse Annie Baines',
+    role: 'nurse',
+    action: 'view-patient',
+    resourceType: 'Patient',
+    resourceId: 'pat-001',
+    patientId: 'pat-001',
+  },
+  {
+    id: 'evt-1',
+    at: '2026-11-27T09:00:00.000Z',
+    userId: 'dr-gus',
+    userName: 'Dr Gus Oliveira',
+    role: 'doctor',
+    action: 'view-patient',
+    resourceType: 'Patient',
+    resourceId: 'pat-001',
+    patientId: 'pat-001',
+  },
+];
+
 const daniel: PatientDetail = {
   patient: {
     id: 'pat-002',
@@ -75,13 +100,34 @@ describe('PatientDetailPage', () => {
     await harness.navigateByUrl(`/patients/${id}`);
   }
 
-  function respond(
+  function respondPatient(
     id: string,
     body: PatientDetail | null,
     options?: { status: number; statusText: string },
   ): void {
     httpTesting.expectOne(`/api/patients/${id}`).flush(body, options);
     harness.detectChanges();
+  }
+
+  function respondHistory(
+    patientId: string,
+    body: AuditEvent[] | null,
+    options?: { status: number; statusText: string },
+  ): void {
+    httpTesting
+      .expectOne(`/api/audit?patientId=${patientId}`)
+      .flush(body, options);
+    harness.detectChanges();
+  }
+
+  /** Answers the patient request and, if it loads, the history request. */
+  function respond(
+    id: string,
+    body: PatientDetail | null,
+    options?: { status: number; statusText: string },
+  ): void {
+    respondPatient(id, body, options);
+    if (body) respondHistory(body.patient.id, []);
   }
 
   beforeEach(async () => {
@@ -197,6 +243,96 @@ describe('PatientDetailPage', () => {
     respond('pat-002', daniel);
 
     expect(text('h2')).toBe('Okonkwo, Daniel');
+  });
+
+  describe('access history', () => {
+    const historyRows = () =>
+      Array.from(element().querySelectorAll('.patient-history tbody tr')).map(
+        (tr) =>
+          Array.from(tr.querySelectorAll('td')).map((td) =>
+            td.textContent?.trim(),
+          ),
+      );
+
+    it('is requested only after the patient has loaded', async () => {
+      await open('pat-001');
+
+      httpTesting.expectNone('/api/audit?patientId=pat-001');
+
+      respondPatient('pat-001', margaret);
+
+      expect(text('#history-heading + [role="status"]')).toBe(
+        'Loading access history…',
+      );
+      respondHistory('pat-001', margaretHistory);
+    });
+
+    it('shows when, who, role and action, in the order given', async () => {
+      await open('pat-001');
+      respondPatient('pat-001', margaret);
+      respondHistory('pat-001', margaretHistory);
+
+      expect(
+        Array.from(element().querySelectorAll('.patient-history th')).map(
+          (th) => th.textContent?.trim(),
+        ),
+      ).toEqual(['When', 'Who', 'Role', 'Action']);
+      expect(historyRows()).toEqual([
+        [
+          expect.stringContaining('28 Nov 2026'),
+          'Nurse Annie Baines',
+          'Nurse',
+          'Viewed the record',
+        ],
+        [
+          expect.stringContaining('27 Nov 2026'),
+          'Dr Gus Oliveira',
+          'Doctor',
+          'Viewed the record',
+        ],
+      ]);
+    });
+
+    it('says so when there is no history', async () => {
+      await open('pat-001');
+      respond('pat-001', margaret);
+
+      expect(element().querySelector('.patient-history')).toBeNull();
+      expect(element().textContent).toContain(
+        'No one has accessed this record yet.',
+      );
+    });
+
+    it('shows an error, but keeps the patient, if the history fails', async () => {
+      await open('pat-001');
+      respondPatient('pat-001', margaret);
+      respondHistory('pat-001', null, {
+        status: 500,
+        statusText: 'Server Error',
+      });
+
+      expect(text('[role="alert"]')).toBe(
+        'Could not load the access history. Please try again.',
+      );
+      expect(text('h2')).toBe('Ashworth, Margaret');
+    });
+
+    it('is not requested for an unknown patient', async () => {
+      await open('nope');
+      respondPatient('nope', null, { status: 404, statusText: 'Not Found' });
+
+      httpTesting.expectNone((req) => req.url === '/api/audit');
+      expect(element().textContent).not.toContain('Access history');
+    });
+
+    it('has no accessibility violations', async () => {
+      await open('pat-001');
+      respondPatient('pat-001', margaret);
+      respondHistory('pat-001', margaretHistory);
+      vi.useRealTimers();
+
+      expect(await axe(element())).toHaveNoViolations();
+    });
   });
 
   it('has no accessibility violations', async () => {

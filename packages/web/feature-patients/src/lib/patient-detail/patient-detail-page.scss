@@ -52,7 +52,8 @@
   background: #fff;
 }
 
-.patient-observations {
+.patient-observations,
+.patient-history {
   width: 100%;
   margin-top: 0.5rem;
   border-collapse: collapse;
@@ -60,7 +61,9 @@
 }
 
 .patient-observations th,
-.patient-observations td {
+.patient-observations td,
+.patient-history th,
+.patient-history td {
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid #ddd;
   text-align: left;
