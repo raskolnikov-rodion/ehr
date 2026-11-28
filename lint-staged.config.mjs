@@ -1,5 +1,5 @@
 export default {
   '**/*.{ts,html,scss,css,json,md}': 'prettier --write',
-  '*.{ts,tsx,js,jsx,mjs,html}': 'eslint --max-warnings=0',
+  '*.{ts,tsx,js,jsx,mjs,html}': 'eslint --flag v10_config_lookup_from_file --no-warn-ignored --max-warnings=0',
   '*.scss': 'stylelint',
 };
