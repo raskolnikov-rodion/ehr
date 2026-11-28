@@ -1,0 +1,80 @@
+<section class="patient-detail">
+  <p><a routerLink="/patients">← Back to patients</a></p>
+
+  @switch (state().status) { @case ('loading') {
+  <p class="patient-status" role="status">Loading patient…</p>
+  } @case ('not-found') {
+  <h2 id="patient-heading">Patient not found</h2>
+  <p>There is no patient with this ID. They may have been removed.</p>
+  } @case ('error') {
+  <p class="patient-error" role="alert">
+    Could not load this patient. Please try again.
+  </p>
+  } } @if (detail(); as patient) {
+  <h2 id="patient-heading">{{ patient.name }}</h2>
+
+  <dl class="patient-facts">
+    <div>
+      <dt>NHS number</dt>
+      <dd>{{ patient.nhsNumber }}</dd>
+    </div>
+    <div>
+      <dt>Date of birth</dt>
+      <dd>
+        {{ patient.dateOfBirth | date: 'd MMM y' }} (age {{ patient.age }})
+      </dd>
+    </div>
+    <div>
+      <dt>Sex</dt>
+      <dd>{{ patient.sex | titlecase }}</dd>
+    </div>
+    <div>
+      <dt>Ward</dt>
+      <dd>{{ patient.ward ?? 'Not on a ward' }}</dd>
+    </div>
+  </dl>
+
+  <section
+    class="patient-allergies"
+    [class.patient-allergies-none]="!patient.allergies.length"
+    aria-labelledby="allergies-heading"
+  >
+    <h3 id="allergies-heading">Allergies</h3>
+    @if (patient.allergies.length) {
+    <ul>
+      @for (allergy of patient.allergies; track allergy) {
+      <li>{{ allergy }}</li>
+      }
+    </ul>
+    } @else {
+    <p>No known allergies</p>
+    }
+  </section>
+
+  <section aria-labelledby="observations-heading">
+    <h3 id="observations-heading">Observations</h3>
+    @if (patient.observations.length) {
+    <table class="patient-observations" aria-labelledby="observations-heading">
+      <thead>
+        <tr>
+          <th scope="col">Taken</th>
+          <th scope="col">Observation</th>
+          <th scope="col">Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (observation of patient.observations; track observation.id) {
+        <tr>
+          <td>{{ observation.effectiveAt | date: 'd MMM y, HH:mm' }}</td>
+          <td>{{ observation.display }}</td>
+          <td>{{ observation.value }} {{ observation.unit }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    } @else {
+    <p>No observations recorded.</p>
+    }
+  </section>
+  }
+</section>

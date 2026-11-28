@@ -4,6 +4,13 @@ import { createApp } from './app';
 describe('api', () => {
   const app = createApp();
 
+  async function signIn(): Promise<string> {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ userId: 'dr-gus' });
+    return `Bearer ${res.body.token}`;
+  }
+
   it('GET /api/health returns ok', async () => {
     const res = await request(app).get('/api/health');
 
@@ -36,13 +43,6 @@ describe('api', () => {
   });
 
   describe('GET /api/patients', () => {
-    async function signIn(): Promise<string> {
-      const res = await request(app)
-        .post('/api/auth/login')
-        .send({ userId: 'dr-gus' });
-      return `Bearer ${res.body.token}`;
-    }
-
     it('returns 401 when signed out', async () => {
       const res = await request(app).get('/api/patients');
 
@@ -102,6 +102,47 @@ describe('api', () => {
         190,
       );
       expect(await timed('/api/patients')).toBeLessThan(190);
+    });
+  });
+
+  describe('GET /api/patients/:id', () => {
+    it('returns 401 when signed out', async () => {
+      const res = await request(app).get('/api/patients/pat-002');
+
+      expect(res.status).toBe(401);
+    });
+
+    it('returns the patient with their observations, newest first', async () => {
+      const res = await request(app)
+        .get('/api/patients/pat-002')
+        .set('Authorization', await signIn());
+
+      expect(res.status).toBe(200);
+      expect(res.body.patient).toMatchObject({
+        id: 'pat-002',
+        givenName: 'Daniel',
+        familyName: 'Okonkwo',
+      });
+
+      const { observations } = res.body;
+      expect(observations.length).toBeGreaterThanOrEqual(3);
+      expect(observations[0]).toMatchObject({
+        patientId: 'pat-002',
+        code: expect.any(String),
+        value: expect.any(Number),
+      });
+      const times = observations.map(
+        (o: { effectiveAt: string }) => o.effectiveAt,
+      );
+      expect(times).toEqual([...times].sort().reverse());
+    });
+
+    it('returns 404 for an unknown id', async () => {
+      const res = await request(app)
+        .get('/api/patients/nope')
+        .set('Authorization', await signIn());
+
+      expect(res.status).toBe(404);
     });
   });
 });
