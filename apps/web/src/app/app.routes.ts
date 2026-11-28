@@ -16,6 +16,11 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('@org/feature-patients').then((m) => m.patientsRoutes),
       },
+      {
+        path: 'labs',
+        loadChildren: () =>
+          import('@org/feature-labs').then((m) => m.labsRoutes),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

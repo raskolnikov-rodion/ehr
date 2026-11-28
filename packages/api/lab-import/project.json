@@ -1,0 +1,9 @@
+{
+  "name": "lab-import",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/api/lab-import/src",
+  "projectType": "library",
+  "tags": ["scope:api"],
+  "// targets": "to see all targets run: nx show project lab-import --web",
+  "targets": {}
+}

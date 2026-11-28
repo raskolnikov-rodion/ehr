@@ -2,6 +2,20 @@
   <h1>EHR</h1>
 
   @if (user(); as user) {
+  <nav class="app-nav" aria-label="Main">
+    <a
+      routerLink="/patients"
+      routerLinkActive="app-nav-active"
+      ariaCurrentWhenActive="page"
+      >Patients</a
+    >
+    <a
+      routerLink="/labs/import"
+      routerLinkActive="app-nav-active"
+      ariaCurrentWhenActive="page"
+      >Import lab results</a
+    >
+  </nav>
   <div class="app-user">
     <span>
       <span class="app-user-name">{{ user.name }}</span>

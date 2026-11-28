@@ -1,0 +1,116 @@
+<section class="lab-import" aria-labelledby="lab-import-heading">
+  <h2 id="lab-import-heading">Import lab results</h2>
+  <p>
+    Results are added to patients' records. Results already imported are
+    skipped, and rows that can't be used are listed with the reason.
+  </p>
+
+  <form class="lab-import-form" (submit)="importResults($event)">
+    <fieldset>
+      <legend>Lab</legend>
+      @for (lab of labOptions; track lab.id) {
+      <label>
+        <input
+          type="radio"
+          name="lab"
+          [value]="lab.id"
+          [checked]="lab.id === labId()"
+          (change)="chooseLab(lab.id)"
+        />
+        {{ lab.name }} ({{ lab.format }})
+      </label>
+      }
+    </fieldset>
+
+    <fieldset>
+      <legend>File</legend>
+      <div class="lab-import-file">
+        <label for="lab-import-file">Choose a {{ lab().format }} file</label>
+        <input
+          #fileInput
+          id="lab-import-file"
+          type="file"
+          [accept]="lab().accept"
+          [attr.aria-describedby]="missingFile() ? 'lab-import-missing' : null"
+          (change)="fileChosen($event)"
+        />
+      </div>
+      <p>
+        or
+        <button type="button" (click)="useExample()">Use example file</button>
+      </p>
+      @if (source()?.kind === 'example') {
+      <p class="lab-import-example">
+        Using the example file for {{ lab().name }}.
+      </p>
+      } @if (missingFile()) {
+      <p id="lab-import-missing" class="lab-import-error" role="alert">
+        Choose a file, or use the example file.
+      </p>
+      }
+    </fieldset>
+
+    <!-- aria-disabled, not disabled, so the button keeps keyboard focus. -->
+    <button
+      type="submit"
+      class="lab-import-submit"
+      [attr.aria-disabled]="state().status === 'importing' || null"
+    >
+      Import
+    </button>
+  </form>
+
+  <!-- Always rendered, so screen readers announce changes to it. -->
+  <p class="lab-import-status" role="status">
+    @switch (state().status) { @case ('importing') { Importing… } @case ('done')
+    { Import finished. } }
+  </p>
+
+  @if (state(); as state) { @if (state.status === 'error') {
+  <p class="lab-import-error" role="alert">{{ state.message }}</p>
+  } @if (state.status === 'done') {
+  <section
+    class="lab-import-result"
+    aria-labelledby="lab-import-result-heading"
+  >
+    <h3 id="lab-import-result-heading">Summary of {{ state.fileName }}</h3>
+    <dl class="lab-import-counts">
+      <div>
+        <dt>Accepted</dt>
+        <dd>{{ state.result.accepted }}</dd>
+      </div>
+      <div>
+        <dt>Duplicates</dt>
+        <dd>{{ state.result.duplicates }}</dd>
+      </div>
+      <div>
+        <dt>Rejected</dt>
+        <dd>{{ state.result.rejected.length }}</dd>
+      </div>
+    </dl>
+
+    @if (state.result.rejected.length) {
+    <table class="lab-import-rejected">
+      <caption>
+        Rejected rows. Rows are numbered from the first result, not counting a
+        header row.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Row</th>
+          <th scope="col">Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (rejection of state.result.rejected; track rejection.row) {
+        <tr>
+          <td>{{ rejection.row }}</td>
+          <td>{{ rejection.reason }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    }
+  </section>
+  } }
+</section>
