@@ -1,0 +1,10 @@
+{
+  "name": "feature-labs",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/web/feature-labs/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["scope:web", "type:feature"],
+  "// targets": "to see all targets run: nx show project feature-labs --web",
+  "targets": {}
+}

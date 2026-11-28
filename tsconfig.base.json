@@ -21,7 +21,8 @@
       "@org/feature-login": ["./packages/web/feature-login/src/index.ts"],
       "@org/feature-patients": ["./packages/web/feature-patients/src/index.ts"],
       "@org/audit": ["./packages/api/audit/src/index.ts"],
-      "@org/lab-import": ["./packages/api/lab-import/src/index.ts"]
+      "@org/lab-import": ["./packages/api/lab-import/src/index.ts"],
+      "@org/feature-labs": ["./packages/web/feature-labs/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
