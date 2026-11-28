@@ -5,6 +5,10 @@
 }
 
 .app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 1rem 1.5rem;
   background: #2c3e50;
   color: #fff;
@@ -14,6 +18,25 @@
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.app-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-user-name {
+  font-weight: 600;
+}
+
+.app-user-role {
+  margin-left: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 15%);
+  font-size: 0.875rem;
+  text-transform: capitalize;
 }
 
 .app-main {

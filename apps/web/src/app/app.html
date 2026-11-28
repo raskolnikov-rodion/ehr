@@ -1,5 +1,15 @@
 <header class="app-header">
   <h1>EHR</h1>
+
+  @if (user(); as user) {
+  <div class="app-user">
+    <span>
+      <span class="app-user-name">{{ user.name }}</span>
+      <span class="app-user-role">{{ user.role }}</span>
+    </span>
+    <button type="button" (click)="logout()">Log out</button>
+  </div>
+  }
 </header>
 
 <main class="app-main">

@@ -1,0 +1,75 @@
+import { provideHttpClient } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { AuthService } from '@org/data';
+import { axe } from 'vitest-axe';
+import { LoginPage } from './login-page';
+
+describe('LoginPage', () => {
+  let fixture: ComponentFixture<LoginPage>;
+  let element: HTMLElement;
+  let httpTesting: HttpTestingController;
+
+  beforeEach(async () => {
+    localStorage.clear();
+    await TestBed.configureTestingModule({
+      imports: [LoginPage],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(LoginPage);
+    element = fixture.nativeElement;
+    httpTesting = TestBed.inject(HttpTestingController);
+    await fixture.whenStable();
+  });
+
+  const buttons = () =>
+    Array.from(element.querySelectorAll('button')).map((b) =>
+      b.textContent?.trim(),
+    );
+
+  it('shows one button per demo user', () => {
+    expect(buttons()).toEqual([
+      'Sign in as Dr Gus Oliveira — doctor',
+      'Sign in as Nurse Annie Baines — nurse',
+    ]);
+  });
+
+  it('signs in as the chosen user and navigates home', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
+
+    element.querySelectorAll('button')[1].click();
+    const req = httpTesting.expectOne('/api/auth/login');
+    expect(req.request.body).toEqual({ userId: 'nurse-annie' });
+    req.flush({
+      token: 't',
+      user: { id: 'nurse-annie', name: 'Nurse Annie Baines', role: 'nurse' },
+    });
+    await fixture.whenStable();
+
+    expect(TestBed.inject(AuthService).currentUser()?.id).toBe('nurse-annie');
+    expect(navigate).toHaveBeenCalledWith('/');
+  });
+
+  it('shows an error when sign-in fails', async () => {
+    element.querySelector('button')?.click();
+    httpTesting
+      .expectOne('/api/auth/login')
+      .flush(null, { status: 500, statusText: 'Server Error' });
+    await fixture.whenStable();
+
+    expect(element.querySelector('[role="alert"]')).toBeTruthy();
+  });
+
+  it('has no accessibility violations', async () => {
+    expect(await axe(element)).toHaveNoViolations();
+  });
+});

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('App shell', () => {
-  test('loads the empty EHR page', async ({ page }) => {
+  test('loads the EHR shell', async ({ page }) => {
     await page.goto('/');
 
     await expect(page).toHaveTitle('EHR');
