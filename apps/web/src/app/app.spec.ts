@@ -51,6 +51,10 @@ describe('App', () => {
       expect(element.querySelector('header button')).toBeNull();
     });
 
+    it('shows no navigation', () => {
+      expect(element.querySelector('header nav')).toBeNull();
+    });
+
     it('has no accessibility violations', async () => {
       expect(await axe(element)).toHaveNoViolations();
     });
@@ -66,6 +70,17 @@ describe('App', () => {
       const header = element.querySelector('header')?.textContent ?? '';
       expect(header).toContain('Nurse Annie Baines');
       expect(header).toContain('nurse');
+    });
+
+    it('links to the patient list and the lab import page', () => {
+      const links = [
+        ...element.querySelectorAll<HTMLAnchorElement>('header nav a'),
+      ].map((link) => [link.textContent?.trim(), link.getAttribute('href')]);
+
+      expect(links).toEqual([
+        ['Patients', '/patients'],
+        ['Import lab results', '/labs/import'],
+      ]);
     });
 
     it('logs out and navigates to /login without waiting for the API', async () => {

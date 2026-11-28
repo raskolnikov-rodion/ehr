@@ -20,6 +20,25 @@
   font-weight: 600;
 }
 
+.app-nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-right: auto;
+  margin-left: 1rem;
+}
+
+.app-nav a {
+  padding-bottom: 0.125rem;
+  border-bottom: 2px solid transparent;
+  color: #fff;
+  text-decoration: none;
+}
+
+.app-nav a:hover,
+.app-nav .app-nav-active {
+  border-bottom-color: #fff;
+}
+
 .app-user {
   display: flex;
   align-items: center;
