@@ -1,1 +1,1 @@
-export * from './lib/feature-login/feature-login';
+export * from './lib/login-page/login-page';
