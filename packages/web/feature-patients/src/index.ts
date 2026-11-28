@@ -1,1 +1,1 @@
-export * from './lib/feature-patients/feature-patients';
+export * from './lib/patients.routes';

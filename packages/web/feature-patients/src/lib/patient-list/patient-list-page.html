@@ -1,0 +1,46 @@
+<section class="patient-list" aria-labelledby="patients-heading">
+  <h2 id="patients-heading">Patients</h2>
+
+  <div class="patient-search">
+    <label for="patient-search">Search by name or NHS number</label>
+    <input
+      #searchBox
+      id="patient-search"
+      type="search"
+      autocomplete="off"
+      [value]="search()"
+      (input)="search.set(searchBox.value)"
+    />
+  </div>
+
+  <p class="patient-status" role="status">{{ statusMessage() }}</p>
+
+  @if (state().status === 'error') {
+  <p class="patient-error" role="alert">
+    Could not load patients. Please try again.
+  </p>
+  } @if (rows().length) {
+  <table class="patient-table" aria-labelledby="patients-heading">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">NHS number</th>
+        <th scope="col">Date of birth</th>
+        <th scope="col">Age</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+      <tr>
+        <td>
+          <a [routerLink]="['/patients', row.id]">{{ row.name }}</a>
+        </td>
+        <td>{{ row.nhsNumber }}</td>
+        <td>{{ row.dateOfBirth | date: 'd MMM y' }}</td>
+        <td>{{ row.age }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</section>
