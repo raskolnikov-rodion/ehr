@@ -3,23 +3,24 @@ import { expect, type Page, test } from '@playwright/test';
 // No other test opens this patient, so its newest history rows are ours.
 const PATIENT_URL = '/patients/pat-010';
 
-async function viewPatientAs(page: Page, user: string): Promise<void> {
+async function openAccessHistoryAs(page: Page, user: string): Promise<void> {
   await page.goto('/login');
   await page.getByRole('button', { name: `Sign in as ${user}` }).click();
   await expect(page).toHaveURL(/\/patients$/);
   await page.goto(PATIENT_URL);
+  await page.getByText('Access history', { exact: true }).click();
 }
 
 test('the access history shows a visit by the doctor, then by the nurse', async ({
   page,
 }) => {
-  await viewPatientAs(page, 'Dr Gus Oliveira — doctor');
+  await openAccessHistoryAs(page, 'Dr Gus Oliveira — doctor');
   await expect(
     page.getByRole('table', { name: 'Access history' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Log out' }).click();
 
-  await viewPatientAs(page, 'Nurse Annie Baines — nurse');
+  await openAccessHistoryAs(page, 'Nurse Annie Baines — nurse');
 
   const rows = page
     .getByRole('table', { name: 'Access history' })
