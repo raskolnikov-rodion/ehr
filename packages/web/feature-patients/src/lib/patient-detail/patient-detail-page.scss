@@ -68,3 +68,9 @@
   border-bottom: 1px solid #ddd;
   text-align: left;
 }
+
+.patient-history-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.17em;
+}

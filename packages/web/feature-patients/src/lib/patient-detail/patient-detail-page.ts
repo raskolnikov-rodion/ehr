@@ -10,7 +10,16 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuditService, PatientsService } from '@org/data';
 import type { AuditEvent, PatientDetail } from '@org/models';
-import { catchError, map, of, share, startWith, switchMap } from 'rxjs';
+import {
+  catchError,
+  distinctUntilChanged,
+  map,
+  of,
+  share,
+  startWith,
+  Subject,
+  switchMap,
+} from 'rxjs';
 import { ageOn, auditActionLabel, formatNhsNumber } from '../patient-display';
 
 type DetailState =
@@ -62,18 +71,32 @@ export class PatientDetailPage {
     initialValue: { status: 'loading' } as DetailState,
   });
 
+  /** Whether the access history `<details>` is open. */
+  private readonly historyOpen$ = new Subject<boolean>();
+
   /**
-   * Fetched once the patient has loaded, because that read is what records
-   * the current visit: the history then includes it.
+   * Fetched only while the access history is open, and again each time it is
+   * opened, so it is never stale. Nothing is fetched until a user asks.
    */
   protected readonly history = toSignal(
     this.state$.pipe(
       switchMap((state) =>
         state.status === 'loaded'
-          ? this.audit.accessHistory(state.detail.patient.id).pipe(
-              map((events): HistoryState => ({ status: 'loaded', events })),
-              catchError(() => of<HistoryState>({ status: 'error' })),
-              startWith<HistoryState>({ status: 'loading' }),
+          ? this.historyOpen$.pipe(
+              distinctUntilChanged(),
+              switchMap((open) =>
+                open
+                  ? this.audit.accessHistory(state.detail.patient.id).pipe(
+                      map((events): HistoryState => ({
+                        status: 'loaded',
+                        events,
+                      })),
+                      catchError(() => of<HistoryState>({ status: 'error' })),
+                      startWith<HistoryState>({ status: 'loading' }),
+                    )
+                  : of<HistoryState>({ status: 'idle' }),
+              ),
+              startWith<HistoryState>({ status: 'idle' }),
             )
           : of<HistoryState>({ status: 'idle' }),
       ),
@@ -102,4 +125,8 @@ export class PatientDetailPage {
       observations,
     };
   });
+
+  protected historyToggled(event: Event): void {
+    this.historyOpen$.next((event.target as HTMLDetailsElement).open);
+  }
 }

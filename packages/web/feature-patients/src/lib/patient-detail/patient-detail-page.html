@@ -77,8 +77,8 @@
     }
   </section>
 
-  <section aria-labelledby="history-heading">
-    <h3 id="history-heading">Access history</h3>
+  <details class="patient-history-details" (toggle)="historyToggled($event)">
+    <summary>Access history</summary>
     @switch (history().status) { @case ('loading') {
     <p class="patient-status" role="status">Loading access history…</p>
     } @case ('error') {
@@ -86,7 +86,7 @@
       Could not load the access history. Please try again.
     </p>
     } } @if (accessHistory(); as events) { @if (events.length) {
-    <table class="patient-history" aria-labelledby="history-heading">
+    <table class="patient-history" aria-label="Access history">
       <thead>
         <tr>
           <th scope="col">When</th>
@@ -109,6 +109,6 @@
     } @else {
     <p>No one has accessed this record yet.</p>
     } }
-  </section>
+  </details>
   }
 </section>
