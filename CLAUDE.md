@@ -21,3 +21,11 @@
 - The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
 
 <!-- nx configuration end-->
+
+## Ways of Working
+
+- NEVER delete tests or modify the expectations of existing tests without asking first.
+
+- When committing, don't bundle all changes in a single commit. Create small, self-contained ones, in dependency order. If possible, group changes by layer.
+
+- Always run the lint, stylelint, test typecheck and build before committing.
