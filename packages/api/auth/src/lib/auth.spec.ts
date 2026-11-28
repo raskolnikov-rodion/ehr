@@ -33,7 +33,7 @@ describe('auth', () => {
     expect(res.body.token).toEqual(expect.any(String));
     expect(res.body.user).toEqual({
       id: 'dr-gus',
-      name: 'Dr Gus Oliveira',
+      name: 'Dr Nathan Harrison',
       role: 'doctor',
     });
 

@@ -11,10 +11,14 @@ import type { MedicationOrder, NewMedicationOrder, User } from '@org/models';
 import { axe } from 'vitest-axe';
 import { MedicationOrders } from './medication-orders';
 
-const doctor: User = { id: 'dr-gus', name: 'Dr Gus Oliveira', role: 'doctor' };
+const doctor: User = {
+  id: 'dr-gus',
+  name: 'Dr Nathan Harrison',
+  role: 'doctor',
+};
 const nurse: User = {
   id: 'nurse-annie',
-  name: 'Nurse Annie Baines',
+  name: 'Nurse Ariel Porter',
   role: 'nurse',
 };
 
@@ -30,7 +34,7 @@ function placed(id: string, order = paracetamol): MedicationOrder {
     id,
     patientId: 'pat-001',
     ...order,
-    orderedBy: 'Dr Gus Oliveira',
+    orderedBy: 'Dr Nathan Harrison',
     createdAt: '2026-11-28T09:30:00.000Z',
   };
 }
@@ -145,7 +149,7 @@ describe('MedicationOrders', () => {
           '1 g',
           'Oral',
           'Four times daily',
-          'Dr Gus Oliveira',
+          'Dr Nathan Harrison',
         ],
         [
           expect.stringContaining('28 Nov 2026'),
@@ -153,7 +157,7 @@ describe('MedicationOrders', () => {
           '1 g',
           'Oral',
           'Four times daily',
-          'Dr Gus Oliveira',
+          'Dr Nathan Harrison',
         ],
       ]);
     });

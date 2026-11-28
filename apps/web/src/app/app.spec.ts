@@ -12,7 +12,7 @@ import { App } from './app';
 
 const session: LoginResponse = {
   token: 'token-1',
-  user: { id: 'nurse-annie', name: 'Nurse Annie Baines', role: 'nurse' },
+  user: { id: 'nurse-annie', name: 'Nurse Ariel Porter', role: 'nurse' },
 };
 
 describe('App', () => {
@@ -68,7 +68,7 @@ describe('App', () => {
 
     it("shows the current user's name and role", () => {
       const header = element.querySelector('header')?.textContent ?? '';
-      expect(header).toContain('Nurse Annie Baines');
+      expect(header).toContain('Nurse Ariel Porter');
       expect(header).toContain('nurse');
     });
 

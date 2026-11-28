@@ -10,13 +10,13 @@ test.describe('Fake login', () => {
 
   for (const { label, name, role } of [
     {
-      label: 'Sign in as Dr Gus Oliveira — doctor',
-      name: 'Dr Gus Oliveira',
+      label: 'Sign in as Dr Nathan Harrison — doctor',
+      name: 'Dr Nathan Harrison',
       role: 'doctor',
     },
     {
-      label: 'Sign in as Nurse Annie Baines — nurse',
-      name: 'Nurse Annie Baines',
+      label: 'Sign in as Nurse Ariel Porter — nurse',
+      name: 'Nurse Ariel Porter',
       role: 'nurse',
     },
   ]) {

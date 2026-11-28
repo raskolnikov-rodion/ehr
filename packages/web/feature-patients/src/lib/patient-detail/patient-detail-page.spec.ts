@@ -61,7 +61,7 @@ const margaretHistory: AuditEvent[] = [
     id: 'evt-2',
     at: '2026-11-28T10:15:30.000Z',
     userId: 'nurse-annie',
-    userName: 'Nurse Annie Baines',
+    userName: 'Nurse Ariel Porter',
     role: 'nurse',
     action: 'view-patient',
     resourceType: 'Patient',
@@ -72,7 +72,7 @@ const margaretHistory: AuditEvent[] = [
     id: 'evt-1',
     at: '2026-11-27T09:00:00.000Z',
     userId: 'dr-gus',
-    userName: 'Dr Gus Oliveira',
+    userName: 'Dr Nathan Harrison',
     role: 'doctor',
     action: 'view-patient',
     resourceType: 'Patient',
@@ -315,13 +315,13 @@ describe('PatientDetailPage', () => {
       expect(historyRows()).toEqual([
         [
           expect.stringContaining('28 Nov 2026'),
-          'Nurse Annie Baines',
+          'Nurse Ariel Porter',
           'Nurse',
           'Viewed the record',
         ],
         [
           expect.stringContaining('27 Nov 2026'),
-          'Dr Gus Oliveira',
+          'Dr Nathan Harrison',
           'Doctor',
           'Viewed the record',
         ],

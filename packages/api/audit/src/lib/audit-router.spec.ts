@@ -9,7 +9,7 @@ describe('auditRouter', () => {
   const app = express().use('/api/audit', auditRouter(audit));
   const nurse = {
     id: 'nurse-annie',
-    name: 'Nurse Annie Baines',
+    name: 'Nurse Ariel Porter',
     role: 'nurse',
   } as const;
   const viewed = createAuditEvent(nurse, {

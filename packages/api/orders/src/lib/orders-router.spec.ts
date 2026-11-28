@@ -75,7 +75,7 @@ describe('ordersRouter', () => {
         id: expect.stringMatching(/^ord-/),
         patientId: 'pat-001',
         ...paracetamol,
-        orderedBy: 'Dr Gus Oliveira',
+        orderedBy: 'Dr Nathan Harrison',
         createdAt: expect.any(String),
       });
       expect(await orders.listByPatient('pat-001')).toEqual([res.body]);
@@ -143,7 +143,7 @@ describe('ordersRouter', () => {
 
       expect(res.body).toMatchObject({
         drug: 'Paracetamol',
-        orderedBy: 'Dr Gus Oliveira',
+        orderedBy: 'Dr Nathan Harrison',
       });
     });
 

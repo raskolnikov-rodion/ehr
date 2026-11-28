@@ -182,7 +182,7 @@ describe('api', () => {
           id: expect.any(String),
           at: expect.any(String),
           userId: 'nurse-annie',
-          userName: 'Nurse Annie Baines',
+          userName: 'Nurse Ariel Porter',
           role: 'nurse',
           action: 'view-patient',
           resourceType: 'Patient',

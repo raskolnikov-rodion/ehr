@@ -17,7 +17,7 @@ import { AuthService } from './auth.service';
 
 const session: LoginResponse = {
   token: 'token-1',
-  user: { id: 'dr-gus', name: 'Dr Gus Oliveira', role: 'doctor' },
+  user: { id: 'dr-gus', name: 'Dr Nathan Harrison', role: 'doctor' },
 };
 
 function setup() {

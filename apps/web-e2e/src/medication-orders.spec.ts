@@ -35,7 +35,7 @@ test.describe('Medication orders', () => {
   const aoife = { id: 'pat-005', name: 'Brennan, Aoife' };
 
   test('a double-clicked order is placed once', async ({ page }) => {
-    await signInAndOpen(page, 'Dr Gus Oliveira — doctor', aoife);
+    await signInAndOpen(page, 'Dr Nathan Harrison — doctor', aoife);
     const drug = uniqueDrug('Ondansetron double-click');
     await fillInOrder(page, drug);
 
@@ -56,7 +56,7 @@ test.describe('Medication orders', () => {
   test('a simulated timeout and retry places the order once', async ({
     page,
   }) => {
-    await signInAndOpen(page, 'Dr Gus Oliveira — doctor', aoife);
+    await signInAndOpen(page, 'Dr Nathan Harrison — doctor', aoife);
     const drug = uniqueDrug('Ondansetron retry');
     await fillInOrder(page, drug);
 
@@ -76,7 +76,7 @@ test.describe('Medication orders', () => {
   });
 
   test('the order shows in the patient’s access history', async ({ page }) => {
-    await signInAndOpen(page, 'Dr Gus Oliveira — doctor', aoife);
+    await signInAndOpen(page, 'Dr Nathan Harrison — doctor', aoife);
     await fillInOrder(page, uniqueDrug('Ondansetron audited'));
     await page.getByRole('button', { name: 'Place order' }).click();
     await expect(page.getByText('Order placed.')).toBeVisible();
@@ -88,11 +88,11 @@ test.describe('Medication orders', () => {
         .getByRole('table', { name: 'Access history' })
         .locator('tbody tr', { hasText: 'Placed a medication order' })
         .first(),
-    ).toContainText('Dr Gus Oliveira');
+    ).toContainText('Dr Nathan Harrison');
   });
 
   test('a nurse sees the orders, but has no order form', async ({ page }) => {
-    await signInAndOpen(page, 'Nurse Annie Baines — nurse', {
+    await signInAndOpen(page, 'Nurse Ariel Porter — nurse', {
       id: 'pat-002',
       name: 'Okonkwo, Daniel',
     });

@@ -38,8 +38,8 @@ describe('LoginPage', () => {
 
   it('shows one button per demo user', () => {
     expect(buttons()).toEqual([
-      'Sign in as Dr Gus Oliveira — doctor',
-      'Sign in as Nurse Annie Baines — nurse',
+      'Sign in as Dr Nathan Harrison — doctor',
+      'Sign in as Nurse Ariel Porter — nurse',
     ]);
   });
 
@@ -51,7 +51,7 @@ describe('LoginPage', () => {
     expect(req.request.body).toEqual({ userId: 'nurse-annie' });
     req.flush({
       token: 't',
-      user: { id: 'nurse-annie', name: 'Nurse Annie Baines', role: 'nurse' },
+      user: { id: 'nurse-annie', name: 'Nurse Ariel Porter', role: 'nurse' },
     });
     await fixture.whenStable();
 

@@ -10,7 +10,7 @@ function order(id: string, patientId = 'pat-001'): MedicationOrder {
     dose: '1 g',
     route: 'Oral',
     frequency: 'Four times daily',
-    orderedBy: 'Dr Gus Oliveira',
+    orderedBy: 'Dr Nathan Harrison',
     createdAt: '2026-11-28T09:00:00.000Z',
   };
 }

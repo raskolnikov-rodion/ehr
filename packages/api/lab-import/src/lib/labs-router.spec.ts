@@ -14,7 +14,11 @@ import {
 import { InMemoryLabImportsRepository } from './lab-imports-repository';
 import { labsRouter } from './labs-router';
 
-const doctor: User = { id: 'dr-gus', name: 'Dr Gus Oliveira', role: 'doctor' };
+const doctor: User = {
+  id: 'dr-gus',
+  name: 'Dr Nathan Harrison',
+  role: 'doctor',
+};
 
 const HEADER = 'nhs_number,sample_id,test_code,result,units,collected_at';
 // Margaret Ashworth is pat-001; Daniel Okonkwo is pat-002.

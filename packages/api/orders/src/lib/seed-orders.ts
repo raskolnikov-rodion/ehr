@@ -13,7 +13,7 @@ export function seedOrders(): MedicationOrder[] {
       dose: '2.5 mg',
       route: 'Oral',
       frequency: 'Once daily',
-      orderedBy: 'Dr Gus Oliveira',
+      orderedBy: 'Dr Nathan Harrison',
       createdAt: '2026-11-26T09:30:00.000Z',
     },
     {
@@ -23,7 +23,7 @@ export function seedOrders(): MedicationOrder[] {
       dose: '80 mg',
       route: 'Oral',
       frequency: 'At night',
-      orderedBy: 'Dr Gus Oliveira',
+      orderedBy: 'Dr Nathan Harrison',
       createdAt: '2026-11-26T09:32:00.000Z',
     },
     {
@@ -33,7 +33,7 @@ export function seedOrders(): MedicationOrder[] {
       dose: '1 g',
       route: 'Oral',
       frequency: 'Four times daily',
-      orderedBy: 'Dr Gus Oliveira',
+      orderedBy: 'Dr Nathan Harrison',
       createdAt: '2026-11-27T08:15:00.000Z',
     },
   ];
