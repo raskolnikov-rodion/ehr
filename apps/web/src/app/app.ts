@@ -16,7 +16,8 @@ export class App {
   protected readonly user = this.auth.currentUser;
 
   protected async logout(): Promise<void> {
-    await this.auth.logout();
+    // Clears the session at once; the API call is best effort, so don't wait for it.
+    void this.auth.logout();
     await this.router.navigateByUrl('/login');
   }
 }

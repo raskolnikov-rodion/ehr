@@ -5,6 +5,7 @@ import {
 } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { AuthService } from '@org/data';
 import type { LoginResponse } from '@org/models';
 import { axe } from 'vitest-axe';
 import { App } from './app';
@@ -67,16 +68,21 @@ describe('App', () => {
       expect(header).toContain('nurse');
     });
 
-    it('logs out and navigates to /login', async () => {
+    it('logs out and navigates to /login without waiting for the API', async () => {
       const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
 
       element.querySelector<HTMLButtonElement>('header button')?.click();
-      TestBed.inject(HttpTestingController)
-        .expectOne('/api/auth/logout')
-        .flush(null, { status: 204, statusText: 'No Content' });
+      const logoutRequest = TestBed.inject(HttpTestingController).expectOne(
+        '/api/auth/logout',
+      );
+
+      // The logout request is still pending.
+      expect(navigate).toHaveBeenCalledWith('/login');
+      expect(TestBed.inject(AuthService).currentUser()).toBeNull();
+
+      logoutRequest.flush(null, { status: 204, statusText: 'No Content' });
       await fixture.whenStable();
 
-      expect(navigate).toHaveBeenCalledWith('/login');
       expect(element.querySelector('header button')).toBeNull();
     });
 
