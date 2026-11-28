@@ -46,7 +46,8 @@ export function labsRouter(
         res.sendStatus(404);
         return;
       }
-      if (!req.user) {
+      const { user } = req;
+      if (!user) {
         throw new Error('labsRouter must be mounted behind requireAuth');
       }
       // A JSON content type is parsed before it gets here, so ask for text.
@@ -101,21 +102,30 @@ export function labsRouter(
         rejected: adapted.rejected,
       };
 
-      // Audit first: if the event can't be recorded, nothing is imported.
-      audit.append(
-        createAuditEvent(req.user, {
+      // One event per patient whose record changed, so the import shows in
+      // their access history. An import that changed no record is still
+      // recorded once, with no patient.
+      const changedPatients = [...new Set(added.map((o) => o.patientId))];
+      const events = (
+        changedPatients.length ? changedPatients : [undefined]
+      ).map((patientId) =>
+        createAuditEvent(user, {
           action: 'import-labs',
           resourceType: 'LabImport',
           resourceId: importId,
+          ...(patientId && { patientId }),
         }),
       );
+
+      // Audit first: if the events can't be recorded, nothing is imported.
+      for (const event of events) audit.append(event);
       observations.addMany(added);
       imports.add(
         {
           id: importId,
           labId,
           importedAt: new Date().toISOString(),
-          importedBy: req.user.id,
+          importedBy: user.id,
           raw: req.body,
           result: body,
         },

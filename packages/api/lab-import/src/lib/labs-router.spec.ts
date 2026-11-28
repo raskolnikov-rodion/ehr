@@ -107,19 +107,59 @@ describe('labsRouter', () => {
     });
   });
 
-  it('records an import-labs audit event', async () => {
-    const { audit, importFile } = setUp();
+  describe('audit', () => {
+    it('records an import-labs event for each patient whose record changed', async () => {
+      const { audit, importFile } = setUp();
 
-    const res = await importFile('lab-a', [HEADER, margaretGlucose].join('\n'));
+      const res = await importFile(
+        'lab-a',
+        [HEADER, margaretGlucose, margaretPotassium, danielGlucose].join('\n'),
+      );
 
-    expect(audit.list({})).toEqual([
-      expect.objectContaining({
+      const importedBy = {
         userId: 'dr-gus',
         action: 'import-labs',
         resourceType: 'LabImport',
         resourceId: res.body.importId,
-      }),
-    ]);
+      };
+      expect(audit.list({})).toHaveLength(2);
+      expect(audit.list({ patientId: 'pat-001' })).toEqual([
+        expect.objectContaining({ ...importedBy, patientId: 'pat-001' }),
+      ]);
+      expect(audit.list({ patientId: 'pat-002' })).toEqual([
+        expect.objectContaining({ ...importedBy, patientId: 'pat-002' }),
+      ]);
+    });
+
+    it("doesn't record an event for a patient whose results were all duplicates", async () => {
+      const { audit, importFile } = setUp();
+      await importFile('lab-a', [HEADER, margaretGlucose].join('\n'));
+
+      await importFile(
+        'lab-a',
+        [HEADER, margaretGlucose, danielGlucose].join('\n'),
+      );
+
+      expect(audit.list({ patientId: 'pat-001' })).toHaveLength(1);
+      expect(audit.list({ patientId: 'pat-002' })).toHaveLength(1);
+    });
+
+    it('records one event with no patient when no record changed', async () => {
+      const { audit, importFile } = setUp();
+
+      const res = await importFile(
+        'lab-a',
+        [HEADER, margaretGlucose.replace('99', 'high')].join('\n'),
+      );
+
+      const [event, ...others] = audit.list({});
+      expect(others).toEqual([]);
+      expect(event).toMatchObject({
+        action: 'import-labs',
+        resourceId: res.body.importId,
+      });
+      expect(event).not.toHaveProperty('patientId');
+    });
   });
 
   describe('duplicates', () => {
