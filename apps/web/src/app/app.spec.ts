@@ -1,33 +1,87 @@
+import { provideHttpClient } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
+import type { LoginResponse } from '@org/models';
 import { axe } from 'vitest-axe';
 import { App } from './app';
-import { appRoutes } from './app.routes';
+
+const session: LoginResponse = {
+  token: 'token-1',
+  user: { id: 'nurse-annie', name: 'Nurse Annie Baines', role: 'nurse' },
+};
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
   let element: HTMLElement;
 
-  beforeEach(async () => {
+  async function render(): Promise<void> {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(appRoutes)],
+      providers: [
+        provideRouter([{ path: 'login', children: [] }]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(App);
     element = fixture.nativeElement;
-    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  beforeEach(() => localStorage.clear());
+
+  describe('signed out', () => {
+    beforeEach(render);
+
+    it('renders the EHR heading', () => {
+      expect(element.querySelector('h1')?.textContent?.trim()).toBe('EHR');
+    });
+
+    it('renders a main landmark with a router outlet', () => {
+      expect(element.querySelector('main router-outlet')).toBeTruthy();
+    });
+
+    it('shows no user or log-out button', () => {
+      expect(element.querySelector('header button')).toBeNull();
+    });
+
+    it('has no accessibility violations', async () => {
+      expect(await axe(element)).toHaveNoViolations();
+    });
   });
 
-  it('renders the EHR heading', () => {
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe('EHR');
-  });
+  describe('signed in', () => {
+    beforeEach(async () => {
+      localStorage.setItem('ehr.session', JSON.stringify(session));
+      await render();
+    });
 
-  it('renders a main landmark with a router outlet', () => {
-    expect(element.querySelector('main router-outlet')).toBeTruthy();
-  });
+    it("shows the current user's name and role", () => {
+      const header = element.querySelector('header')?.textContent ?? '';
+      expect(header).toContain('Nurse Annie Baines');
+      expect(header).toContain('nurse');
+    });
 
-  it('has no accessibility violations', async () => {
-    expect(await axe(element)).toHaveNoViolations();
+    it('logs out and navigates to /login', async () => {
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
+
+      element.querySelector<HTMLButtonElement>('header button')?.click();
+      TestBed.inject(HttpTestingController)
+        .expectOne('/api/auth/logout')
+        .flush(null, { status: 204, statusText: 'No Content' });
+      await fixture.whenStable();
+
+      expect(navigate).toHaveBeenCalledWith('/login');
+      expect(element.querySelector('header button')).toBeNull();
+    });
+
+    it('has no accessibility violations', async () => {
+      expect(await axe(element)).toHaveNoViolations();
+    });
   });
 });
