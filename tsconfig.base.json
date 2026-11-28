@@ -14,7 +14,12 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "paths": {
-      "@org/models": ["./packages/shared/models/src/index.ts"]
+      "@org/models": ["./packages/shared/models/src/index.ts"],
+      "@org/auth": ["./packages/api/auth/src/index.ts"],
+      "@org/patients": ["./packages/api/patients/src/index.ts"],
+      "@org/data": ["./packages/web/data/src/index.ts"],
+      "@org/feature-login": ["./packages/web/feature-login/src/index.ts"],
+      "@org/feature-patients": ["./packages/web/feature-patients/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

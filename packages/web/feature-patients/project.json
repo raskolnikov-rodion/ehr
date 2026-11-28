@@ -1,0 +1,10 @@
+{
+  "name": "feature-patients",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/web/feature-patients/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["scope:web", "type:feature"],
+  "// targets": "to see all targets run: nx show project feature-patients --web",
+  "targets": {}
+}
