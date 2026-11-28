@@ -5,6 +5,7 @@ import {
   InMemoryAuditRepository,
 } from '@org/audit';
 import { authRouter, InMemorySessionStore, requireAuth } from '@org/auth';
+import { InMemoryLabImportsRepository, labsRouter } from '@org/lab-import';
 import {
   InMemoryObservationsRepository,
   InMemoryPatientsRepository,
@@ -40,6 +41,7 @@ export function createApp({
   const observations = new InMemoryObservationsRepository(
     seedObservations(seededPatients),
   );
+  const labImports = new InMemoryLabImportsRepository();
 
   app.use((req, res, next) => {
     res.header('Access-Control-Allow-Origin', '*');
@@ -82,6 +84,11 @@ export function createApp({
       }
     },
     auditRouter(audit),
+  );
+  app.use(
+    '/api/labs',
+    requireAuth(sessions),
+    labsRouter(patients, observations, labImports, audit),
   );
 
   return app;

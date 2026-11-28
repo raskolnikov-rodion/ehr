@@ -287,4 +287,63 @@ describe('api', () => {
       });
     });
   });
+  describe('POST /api/labs/:labId/import', () => {
+    const file = [
+      'nhs_number,sample_id,test_code,result,units,collected_at',
+      '9990000026,A-1,K,4.2,mmol/L,2026-11-28T07:15:00Z',
+    ].join('\n');
+
+    it('returns 401 when signed out', async () => {
+      const res = await request(app)
+        .post('/api/labs/lab-a/import')
+        .set('Content-Type', 'text/plain')
+        .send(file);
+
+      expect(res.status).toBe(401);
+    });
+
+    it('returns 404 for an unknown lab', async () => {
+      const res = await request(app)
+        .post('/api/labs/lab-c/import')
+        .set('Authorization', await signIn())
+        .set('Content-Type', 'text/plain')
+        .send(file);
+
+      expect(res.status).toBe(404);
+    });
+
+    it("adds the results to the patient's page", async () => {
+      const labs = createApp();
+      const auth = await signInAs(labs, 'nurse-annie');
+
+      const imported = await request(labs)
+        .post('/api/labs/lab-a/import')
+        .set('Authorization', auth)
+        .set('Content-Type', 'text/plain')
+        .send(file);
+      const detail = await request(labs)
+        .get('/api/patients/pat-002')
+        .set('Authorization', auth);
+
+      expect(imported.status).toBe(201);
+      expect(imported.body).toMatchObject({ accepted: 1, duplicates: 0 });
+      expect(detail.body.observations[0]).toMatchObject({
+        code: '2823-3',
+        display: 'Potassium',
+        value: 4.2,
+        unit: 'mmol/L',
+        source: 'lab-import',
+      });
+    });
+
+    it('returns 415 for a JSON content type, which it would parse', async () => {
+      const res = await request(app)
+        .post('/api/labs/lab-b/import')
+        .set('Authorization', await signIn())
+        .set('Content-Type', 'application/json')
+        .send('[]');
+
+      expect(res.status).toBe(415);
+    });
+  });
 });
