@@ -97,5 +97,9 @@
     "@nx/angular:component": {
       "style": "css"
     }
+  },
+  "analytics": false,
+  "tui": {
+    "enabled": false
   }
 }
