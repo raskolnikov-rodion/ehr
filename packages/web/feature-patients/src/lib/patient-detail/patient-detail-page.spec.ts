@@ -60,7 +60,7 @@ const margaretHistory: AuditEvent[] = [
   {
     id: 'evt-2',
     at: '2026-11-28T10:15:30.000Z',
-    userId: 'nurse-annie',
+    userId: 'nurse-ariel',
     userName: 'Nurse Ariel Porter',
     role: 'nurse',
     action: 'view-patient',
@@ -71,7 +71,7 @@ const margaretHistory: AuditEvent[] = [
   {
     id: 'evt-1',
     at: '2026-11-27T09:00:00.000Z',
-    userId: 'dr-gus',
+    userId: 'dr-nathan',
     userName: 'Dr Nathan Harrison',
     role: 'doctor',
     action: 'view-patient',

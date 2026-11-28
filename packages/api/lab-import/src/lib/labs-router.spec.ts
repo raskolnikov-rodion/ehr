@@ -15,7 +15,7 @@ import { InMemoryLabImportsRepository } from './lab-imports-repository';
 import { labsRouter } from './labs-router';
 
 const doctor: User = {
-  id: 'dr-gus',
+  id: 'dr-nathan',
   name: 'Dr Nathan Harrison',
   role: 'doctor',
 };
@@ -105,7 +105,7 @@ describe('labsRouter', () => {
       id: res.body.importId,
       labId: 'lab-a',
       importedAt: expect.any(String),
-      importedBy: 'dr-gus',
+      importedBy: 'dr-nathan',
       raw: file,
       result: res.body,
     });
@@ -121,7 +121,7 @@ describe('labsRouter', () => {
       );
 
       const importedBy = {
-        userId: 'dr-gus',
+        userId: 'dr-nathan',
         action: 'import-labs',
         resourceType: 'LabImport',
         resourceId: res.body.importId,

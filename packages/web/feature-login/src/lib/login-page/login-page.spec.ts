@@ -48,14 +48,14 @@ describe('LoginPage', () => {
 
     element.querySelectorAll('button')[1].click();
     const req = httpTesting.expectOne('/api/auth/login');
-    expect(req.request.body).toEqual({ userId: 'nurse-annie' });
+    expect(req.request.body).toEqual({ userId: 'nurse-ariel' });
     req.flush({
       token: 't',
-      user: { id: 'nurse-annie', name: 'Nurse Ariel Porter', role: 'nurse' },
+      user: { id: 'nurse-ariel', name: 'Nurse Ariel Porter', role: 'nurse' },
     });
     await fixture.whenStable();
 
-    expect(TestBed.inject(AuthService).currentUser()?.id).toBe('nurse-annie');
+    expect(TestBed.inject(AuthService).currentUser()?.id).toBe('nurse-ariel');
     expect(navigate).toHaveBeenCalledWith('/patients');
   });
 

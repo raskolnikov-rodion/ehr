@@ -88,7 +88,7 @@ describe('ordersRouter', () => {
 
       expect(audit.list({ patientId: 'pat-001' })).toEqual([
         expect.objectContaining({
-          userId: 'dr-gus',
+          userId: 'dr-nathan',
           action: 'create-order',
           resourceType: 'MedicationOrder',
           resourceId: res.body.id,

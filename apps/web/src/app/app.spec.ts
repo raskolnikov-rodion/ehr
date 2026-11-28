@@ -12,7 +12,7 @@ import { App } from './app';
 
 const session: LoginResponse = {
   token: 'token-1',
-  user: { id: 'nurse-annie', name: 'Nurse Ariel Porter', role: 'nurse' },
+  user: { id: 'nurse-ariel', name: 'Nurse Ariel Porter', role: 'nurse' },
 };
 
 describe('App', () => {

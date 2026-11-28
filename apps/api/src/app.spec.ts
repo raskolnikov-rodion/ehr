@@ -14,7 +14,7 @@ describe('api', () => {
   async function signIn(): Promise<string> {
     const res = await request(app)
       .post('/api/auth/login')
-      .send({ userId: 'dr-gus' });
+      .send({ userId: 'dr-nathan' });
     return `Bearer ${res.body.token}`;
   }
 
@@ -52,10 +52,10 @@ describe('api', () => {
   it('mounts the auth routes', async () => {
     const res = await request(app)
       .post('/api/auth/login')
-      .send({ userId: 'nurse-annie' });
+      .send({ userId: 'nurse-ariel' });
 
     expect(res.status).toBe(200);
-    expect(res.body.user.id).toBe('nurse-annie');
+    expect(res.body.user.id).toBe('nurse-ariel');
   });
 
   describe('GET /api/patients', () => {
@@ -104,7 +104,7 @@ describe('api', () => {
       const delayed = createApp({ searchDelayMs: 200 });
       const login = await request(delayed)
         .post('/api/auth/login')
-        .send({ userId: 'dr-gus' });
+        .send({ userId: 'dr-nathan' });
       const auth = `Bearer ${login.body.token}`;
 
       const timed = async (url: string) => {
@@ -174,14 +174,14 @@ describe('api', () => {
     it('records exactly one view-patient event for viewing a patient', async () => {
       const res = await request(audited)
         .get('/api/patients/pat-002')
-        .set('Authorization', await signInAs(audited, 'nurse-annie'));
+        .set('Authorization', await signInAs(audited, 'nurse-ariel'));
 
       expect(res.status).toBe(200);
       expect(audit.list({})).toEqual([
         {
           id: expect.any(String),
           at: expect.any(String),
-          userId: 'nurse-annie',
+          userId: 'nurse-ariel',
           userName: 'Nurse Ariel Porter',
           role: 'nurse',
           action: 'view-patient',
@@ -195,7 +195,7 @@ describe('api', () => {
     it('records nothing for an unknown patient', async () => {
       const res = await request(audited)
         .get('/api/patients/nope')
-        .set('Authorization', await signInAs(audited, 'dr-gus'));
+        .set('Authorization', await signInAs(audited, 'dr-nathan'));
 
       expect(res.status).toBe(404);
       expect(audit.list({})).toEqual([]);
@@ -212,12 +212,12 @@ describe('api', () => {
       const res = await request(audited)
         .get('/api/patients')
         .query({ search: 'ashworth' })
-        .set('Authorization', await signInAs(audited, 'dr-gus'));
+        .set('Authorization', await signInAs(audited, 'dr-nathan'));
 
       expect(res.status).toBe(200);
       expect(audit.list({})).toEqual([
         expect.objectContaining({
-          userId: 'dr-gus',
+          userId: 'dr-nathan',
           action: 'view-list',
           resourceType: 'Patient',
         }),
@@ -233,8 +233,8 @@ describe('api', () => {
       });
 
       it("lets both roles read a patient's access history, newest first", async () => {
-        const doctor = await signInAs(audited, 'dr-gus');
-        const nurse = await signInAs(audited, 'nurse-annie');
+        const doctor = await signInAs(audited, 'dr-nathan');
+        const nurse = await signInAs(audited, 'nurse-ariel');
         await request(audited)
           .get('/api/patients/pat-002')
           .set('Authorization', doctor);
@@ -257,15 +257,15 @@ describe('api', () => {
               e.action,
             ]),
           ).toEqual([
-            ['nurse-annie', 'view-patient'],
-            ['dr-gus', 'view-patient'],
+            ['nurse-ariel', 'view-patient'],
+            ['dr-nathan', 'view-patient'],
           ]);
         }
       });
 
       it('is delayed when auditDelayMs is set', async () => {
         const delayed = createApp({ auditDelayMs: 200 });
-        const auth = await signInAs(delayed, 'dr-gus');
+        const auth = await signInAs(delayed, 'dr-nathan');
 
         const start = performance.now();
         const res = await request(delayed)
@@ -277,7 +277,7 @@ describe('api', () => {
       });
 
       it('is not delayed by default', async () => {
-        const auth = await signInAs(audited, 'dr-gus');
+        const auth = await signInAs(audited, 'dr-nathan');
 
         const start = performance.now();
         await request(audited)
@@ -290,7 +290,7 @@ describe('api', () => {
       it('returns 400 without a patientId', async () => {
         const res = await request(audited)
           .get('/api/audit')
-          .set('Authorization', await signInAs(audited, 'dr-gus'));
+          .set('Authorization', await signInAs(audited, 'dr-nathan'));
 
         expect(res.status).toBe(400);
       });
@@ -323,7 +323,7 @@ describe('api', () => {
 
     it("adds the results to the patient's page", async () => {
       const labs = createApp();
-      const auth = await signInAs(labs, 'nurse-annie');
+      const auth = await signInAs(labs, 'nurse-ariel');
 
       const imported = await request(labs)
         .post('/api/labs/lab-a/import')
@@ -373,7 +373,7 @@ describe('api', () => {
     it("lists the patient's seeded orders, newest first", async () => {
       const res = await request(app)
         .get('/api/patients/pat-002/orders')
-        .set('Authorization', await signInAs(app, 'nurse-annie'));
+        .set('Authorization', await signInAs(app, 'nurse-ariel'));
 
       expect(res.status).toBe(200);
       expect(res.body.map((o: { drug: string }) => o.drug)).toEqual([
@@ -385,7 +385,7 @@ describe('api', () => {
     it('lets a doctor place an order once per Idempotency-Key, and audits it', async () => {
       const audit = new InMemoryAuditRepository();
       const orders = createApp({ audit });
-      const auth = await signInAs(orders, 'dr-gus');
+      const auth = await signInAs(orders, 'dr-nathan');
       const place = () =>
         request(orders)
           .post('/api/patients/pat-005/orders')
@@ -413,7 +413,7 @@ describe('api', () => {
     it('refuses a nurse with 403', async () => {
       const res = await request(app)
         .post('/api/patients/pat-005/orders')
-        .set('Authorization', await signInAs(app, 'nurse-annie'))
+        .set('Authorization', await signInAs(app, 'nurse-ariel'))
         .set('Idempotency-Key', 'key-1')
         .send(paracetamol);
 

@@ -8,7 +8,7 @@ describe('auditRouter', () => {
   const audit = new InMemoryAuditRepository();
   const app = express().use('/api/audit', auditRouter(audit));
   const nurse = {
-    id: 'nurse-annie',
+    id: 'nurse-ariel',
     name: 'Nurse Ariel Porter',
     role: 'nurse',
   } as const;

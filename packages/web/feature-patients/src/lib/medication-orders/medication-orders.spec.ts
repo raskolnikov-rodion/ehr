@@ -12,12 +12,12 @@ import { axe } from 'vitest-axe';
 import { MedicationOrders } from './medication-orders';
 
 const doctor: User = {
-  id: 'dr-gus',
+  id: 'dr-nathan',
   name: 'Dr Nathan Harrison',
   role: 'doctor',
 };
 const nurse: User = {
-  id: 'nurse-annie',
+  id: 'nurse-ariel',
   name: 'Nurse Ariel Porter',
   role: 'nurse',
 };
