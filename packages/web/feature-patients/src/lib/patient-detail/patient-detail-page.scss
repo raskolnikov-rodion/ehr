@@ -1,0 +1,67 @@
+.patient-detail {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.patient-status {
+  color: #555;
+}
+
+.patient-error {
+  color: #b00020;
+}
+
+.patient-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+.patient-facts dt {
+  color: #555;
+  font-size: 0.875rem;
+}
+
+.patient-facts dd {
+  font-weight: 600;
+}
+
+/* Allergies must be hard to miss. */
+.patient-allergies {
+  padding: 1rem 1.25rem;
+  border: 2px solid #b00020;
+  border-left-width: 0.5rem;
+  border-radius: 0.25rem;
+  background: #fdecee;
+}
+
+.patient-allergies ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.patient-allergies-none {
+  border-color: #888;
+  background: #fff;
+}
+
+.patient-observations {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.patient-observations th,
+.patient-observations td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
