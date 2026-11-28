@@ -12,11 +12,23 @@ import { firstValueFrom } from 'rxjs';
 
 const STORAGE_KEY = 'ehr.session';
 
+/**
+ * The `localStorage` getter throws a SecurityError when browser policy blocks
+ * storage. Fall back to keeping the session in memory only.
+ */
+function getLocalStorage(): Storage | undefined {
+  try {
+    return localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly storage = isPlatformBrowser(inject(PLATFORM_ID))
-    ? localStorage
+    ? getLocalStorage()
     : undefined;
 
   private readonly session = signal<LoginResponse | null>(this.restore());
@@ -52,10 +64,14 @@ export class AuthService {
 
   private setSession(session: LoginResponse | null): void {
     this.session.set(session);
-    if (session) {
-      this.storage?.setItem(STORAGE_KEY, JSON.stringify(session));
-    } else {
-      this.storage?.removeItem(STORAGE_KEY);
+    try {
+      if (session) {
+        this.storage?.setItem(STORAGE_KEY, JSON.stringify(session));
+      } else {
+        this.storage?.removeItem(STORAGE_KEY);
+      }
+    } catch {
+      // Storage is full or blocked: the session still works for this page load.
     }
   }
 

@@ -81,6 +81,33 @@ describe('auth (web)', () => {
       expect(auth.currentUser()).toBeNull();
     });
 
+    describe('when storage is unavailable', () => {
+      afterEach(() => vi.restoreAllMocks());
+
+      it('works in memory if the localStorage getter throws', async () => {
+        vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+          throw new DOMException('Access denied', 'SecurityError');
+        });
+
+        const { auth, httpTesting } = setup();
+        expect(auth.currentUser()).toBeNull();
+
+        await signIn(auth, httpTesting);
+        expect(auth.currentUser()).toEqual(session.user);
+      });
+
+      it('still signs in if saving the session throws', async () => {
+        vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+          throw new DOMException('Quota exceeded', 'QuotaExceededError');
+        });
+
+        const { auth, httpTesting } = setup();
+        await signIn(auth, httpTesting);
+
+        expect(auth.currentUser()).toEqual(session.user);
+      });
+    });
+
     it('logout clears the session and tells the API with the old token', async () => {
       const { auth, httpTesting } = setup();
       await signIn(auth, httpTesting);
