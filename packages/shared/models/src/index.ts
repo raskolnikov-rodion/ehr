@@ -1,1 +1,1 @@
-export * from './lib/product.model';
+export {};
