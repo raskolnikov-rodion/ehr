@@ -42,6 +42,12 @@
       }
     },
     {
+      "plugin": "./tools/nx-plugins/stylelint.ts",
+      "options": {
+        "targetName": "stylelint"
+      }
+    },
+    {
       "plugin": "@nx/docker",
       "options": {
         "buildTarget": "docker:build",
@@ -87,15 +93,16 @@
     "@nx/angular:application": {
       "e2eTestRunner": "playwright",
       "linter": "eslint",
-      "style": "css",
+      "style": "scss",
       "unitTestRunner": "vitest-analog"
     },
     "@nx/angular:library": {
       "linter": "eslint",
-      "unitTestRunner": "vitest-analog"
+      "unitTestRunner": "vitest-analog",
+      "style": "scss"
     },
     "@nx/angular:component": {
-      "style": "css"
+      "style": "scss"
     }
   },
   "analytics": false,

@@ -21,7 +21,8 @@
             "input": "apps/shop/public"
           }
         ],
-        "styles": ["apps/shop/src/styles.css"],
+        "inlineStyleLanguage": "scss",
+        "styles": ["apps/shop/src/styles.scss"],
         "server": "apps/shop/src/main.server.ts",
         "ssr": {
           "entry": "apps/shop/src/server.ts"
