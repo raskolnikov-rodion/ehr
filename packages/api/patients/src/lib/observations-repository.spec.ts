@@ -37,6 +37,21 @@ describe('InMemoryObservationsRepository', () => {
     expect(repo.listByPatient('nobody')).toEqual([]);
   });
 
+  it('sorts by instant, not by text, when times have offsets', () => {
+    const repo = new InMemoryObservationsRepository([
+      // 08:00Z, although it reads as later than 08:30Z.
+      observation('a', 'pat-1', '2026-11-27T09:00:00.000+01:00'),
+      observation('b', 'pat-1', '2026-11-27T08:30:00.000Z'),
+      observation('c', 'pat-1', '2026-11-27T07:45:00.000Z'),
+    ]);
+
+    expect(repo.listByPatient('pat-1').map((o) => o.id)).toEqual([
+      'b',
+      'a',
+      'c',
+    ]);
+  });
+
   it('adds observations', () => {
     const repo = new InMemoryObservationsRepository();
 

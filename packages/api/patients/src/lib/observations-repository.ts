@@ -14,9 +14,12 @@ export class InMemoryObservationsRepository implements ObservationsRepository {
   }
 
   listByPatient(patientId: string): Observation[] {
-    return this.observations
-      .filter((observation) => observation.patientId === patientId)
-      .sort((a, b) => b.effectiveAt.localeCompare(a.effectiveAt));
+    return (
+      this.observations
+        .filter((observation) => observation.patientId === patientId)
+        // Compare instants, not strings: ISO datetimes may carry an offset.
+        .sort((a, b) => Date.parse(b.effectiveAt) - Date.parse(a.effectiveAt))
+    );
   }
 
   addMany(observations: readonly Observation[]): void {
