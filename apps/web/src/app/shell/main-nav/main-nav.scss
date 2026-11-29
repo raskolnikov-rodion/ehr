@@ -1,0 +1,116 @@
+// SPEC §3: the bottom tab bar on mobile, the dark rail from 768px.
+// The tab bar's padding comes from `--shell-tabbar-*` (see app.scss), which
+// the top bar's Log out button uses to sit in the third column.
+
+.nav-pip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+@media (width < 768px) {
+  :host {
+    position: sticky;
+    inset-block-end: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--shell-tabbar-padding);
+    background: var(--color-bg-surface);
+    border-block-start: 1px solid var(--color-border-light);
+  }
+
+  .rail-logo,
+  .rail-end {
+    display: none;
+  }
+
+  // A tab: the icon in a pill above its label.
+  .nav-item {
+    gap: calc(var(--space-100) * 0.75);
+    min-block-size: var(--shell-tab-height);
+    color: var(--color-text-muted);
+
+    &.is-active {
+      color: var(--color-link);
+    }
+  }
+
+  .nav-pip {
+    inline-size: 56px;
+    block-size: 28px;
+    border-radius: var(--radius-pill);
+
+    .is-active > & {
+      background: var(--color-nav-active-bg);
+    }
+  }
+}
+
+@media (width >= 768px) {
+  :host {
+    position: sticky;
+    inset-block-start: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+    align-items: center;
+    block-size: 100dvh;
+    padding: var(--space-400) 0;
+    background: var(--color-chrome-bg);
+  }
+
+  .rail-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin-block-end: var(--space-400);
+    color: var(--color-secondary-300-default);
+    background: color-mix(in srgb, var(--color-chrome-text) 8%, transparent);
+    border-radius: var(--radius-control);
+  }
+
+  .nav-item {
+    gap: var(--space-100);
+    inline-size: 72px;
+    min-block-size: 60px;
+    padding: calc(var(--space-100) * 1.5) var(--space-100);
+    color: color-mix(in srgb, var(--color-chrome-text) 72%, transparent);
+    text-align: center;
+
+    &:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--color-chrome-text) 8%, transparent);
+    }
+
+    &.is-active {
+      color: var(--color-chrome-text);
+      background: color-mix(in srgb, var(--color-chrome-text) 12%, transparent);
+    }
+  }
+
+  .is-active > .nav-pip {
+    color: var(--color-secondary-300-default);
+  }
+
+  .rail-end {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+    align-items: center;
+    margin-block-start: auto;
+  }
+}

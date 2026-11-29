@@ -19,6 +19,7 @@ import { Chip, Count, DemoPill } from './chip';
     <p>
       <ehr-avatar initials="NH" />
       <ehr-avatar initials="AP" [size]="72" tone="teal" />
+      <ehr-avatar initials="NH" [size]="32" tone="chrome" />
       Dr Nathan Harrison
     </p>
   `,
@@ -80,6 +81,7 @@ describe('Chip, Demo pill, Count and Avatar', () => {
     ).toEqual([
       ['NH', '36', 'blue', 'true'],
       ['AP', '72', 'teal', 'true'],
+      ['NH', '32', 'chrome', 'true'],
     ]);
   });
 

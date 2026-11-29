@@ -1,0 +1,35 @@
+<span class="rail-logo" aria-hidden="true">
+  <ehr-icon name="pulse" [size]="24" />
+</span>
+<a
+  class="nav-item"
+  routerLink="/patients"
+  routerLinkActive="is-active"
+  ariaCurrentWhenActive="page"
+>
+  <span class="nav-pip"><ehr-icon name="users" [size]="20" /></span>
+  Patients
+</a>
+<a
+  class="nav-item"
+  routerLink="/labs/import"
+  routerLinkActive="is-active"
+  ariaCurrentWhenActive="page"
+>
+  <span class="nav-pip"><ehr-icon name="flask" [size]="20" /></span>
+  Lab results
+</a>
+<!-- Mobile: the top bar's Log out button takes the third tab here. -->
+<div class="rail-end">
+  <button
+    type="button"
+    ehrIconButton
+    tone="chrome"
+    [label]="themeLabel()"
+    [ehrTooltip]="themeLabel()"
+    (click)="theme.toggle()"
+  >
+    <ehr-icon [name]="themeIcon()" [size]="18" />
+  </button>
+  <ehr-avatar [initials]="initials()" [size]="32" tone="chrome" />
+</div>

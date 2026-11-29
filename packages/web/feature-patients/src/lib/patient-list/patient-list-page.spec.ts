@@ -6,6 +6,7 @@ import {
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { Patient } from '@org/models';
+import { PageHeader } from '@org/ui';
 import { axe } from 'vitest-axe';
 import { PatientListPage, SEARCH_DEBOUNCE_MS } from './patient-list-page';
 
@@ -178,6 +179,12 @@ describe('PatientListPage', () => {
     expect(element.querySelector('[role="alert"]')?.textContent).toContain(
       'Could not load patients',
     );
+  });
+
+  it("sets the shell's title", () => {
+    loadAll();
+
+    expect(TestBed.inject(PageHeader).heading()).toEqual({ title: 'Patients' });
   });
 
   it('has no accessibility violations', async () => {

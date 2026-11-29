@@ -5,6 +5,7 @@ import {
 } from '@angular/common/http/testing';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import type { LabImportResult } from '@org/models';
+import { PageHeader } from '@org/ui';
 import { axe } from 'vitest-axe';
 import { LabImportPage } from './lab-import-page';
 
@@ -239,6 +240,13 @@ describe('LabImportPage', () => {
     expect(element.querySelector('[role="alert"]')?.textContent).toContain(
       'Could not import the file. Please try again.',
     );
+  });
+
+  it("sets the shell's title", () => {
+    expect(TestBed.inject(PageHeader).heading()).toEqual({
+      title: 'Import lab results',
+      mobileTitle: 'Lab results',
+    });
   });
 
   it('has no accessibility violations', async () => {

@@ -1,63 +1,52 @@
+// SPEC §3 shell layout. Mobile: the app bar, the page, then the tab bar.
+// From 768px, signed in: the rail beside the top bar and the page.
+
 :host {
+  // The tab bar's padding and tab height. The top bar's Log out button uses
+  // them to take the tab bar's third column.
+  --shell-tabbar-padding-inline: var(--space-200);
+  --shell-tabbar-padding-end: calc(var(--space-100) * 3.5);
+  --shell-tabbar-padding: calc(var(--space-100) * 1.5)
+    var(--shell-tabbar-padding-inline) var(--shell-tabbar-padding-end);
+  --shell-tab-height: 52px;
+
+  display: grid;
+  grid-template:
+    'header' auto
+    'main' 1fr
+    'nav' auto / minmax(0, 1fr);
+  min-block-size: 100dvh;
+}
+
+.shell-nav {
+  z-index: 10;
+  grid-area: nav;
+}
+
+.shell-header {
+  grid-area: header;
+}
+
+.shell-main {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  grid-area: main;
+  gap: var(--space-400);
+  min-inline-size: 0;
+  padding: var(--space-400);
 }
 
-.app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
-  background: #2c3e50;
-  color: #fff;
-}
+@media (width >= 768px) {
+  :host(.is-signed-in) {
+    grid-template:
+      'nav header' var(--size-topbar)
+      'nav main' 1fr / var(--size-rail) minmax(0, 1fr);
+  }
 
-.app-header h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.app-nav {
-  display: flex;
-  gap: 1.5rem;
-  margin-right: auto;
-  margin-left: 1rem;
-}
-
-.app-nav a {
-  padding-bottom: 0.125rem;
-  border-bottom: 2px solid transparent;
-  color: #fff;
-  text-decoration: none;
-}
-
-.app-nav a:hover,
-.app-nav .app-nav-active {
-  border-bottom-color: #fff;
-}
-
-.app-user {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.app-user-name {
-  font-weight: 600;
-}
-
-.app-user-role {
-  margin-left: 0.5rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 1rem;
-  background: rgb(255 255 255 / 15%);
-  font-size: 0.875rem;
-  text-transform: capitalize;
-}
-
-.app-main {
-  flex: 1;
+  .shell-main {
+    gap: var(--space-500);
+    inline-size: 100%;
+    max-inline-size: 100rem;
+    padding: var(--space-600);
+  }
 }

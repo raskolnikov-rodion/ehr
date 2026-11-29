@@ -10,6 +10,7 @@ export * from './lib/flagged/flagged';
 export * from './lib/icon/icon';
 export * from './lib/icon/icons';
 export * from './lib/message/message';
+export * from './lib/page-header/page-header';
 export * from './lib/panel/panel';
 export * from './lib/segmented-control/segmented-control';
 export * from './lib/split-bar/split-bar';

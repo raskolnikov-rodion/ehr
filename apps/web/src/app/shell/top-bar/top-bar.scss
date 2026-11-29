@@ -1,0 +1,174 @@
+// SPEC §3: the app bar on mobile, the top bar from 768px.
+
+:host {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  color: var(--color-secondary-300-default);
+  background: var(--color-chrome-bg);
+  border-radius: var(--radius-control-sm);
+}
+
+.surname {
+  text-transform: uppercase;
+}
+
+.role {
+  text-transform: capitalize;
+}
+
+.logout-pip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Signed out: the lockup and the pill, on the page's background.
+:host(:not(.is-signed-in)) {
+  justify-content: space-between;
+  padding: var(--space-400);
+}
+
+.lockup {
+  display: flex;
+  gap: calc(var(--space-100) * 2.5);
+  align-items: center;
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+:host(.is-signed-in) {
+  background: var(--color-bg-surface);
+  border-block-end: 1px solid var(--color-border-light);
+}
+
+@media (width < 768px) {
+  :host(.is-signed-in) {
+    gap: var(--space-300);
+    min-block-size: var(--size-appbar);
+    padding: 0 var(--space-400);
+  }
+
+  .title {
+    display: none;
+  }
+
+  .back {
+    margin-inline-start: calc(var(--space-100) * -2.5);
+  }
+
+  .mobile-title {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Kept for assistive technology; the initials show on screen.
+  .who {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // Log out as the tab bar's third tab (see main-nav.scss), over the bar.
+  // The `.logout.ehr-btn` pair outranks the button's own variant styles.
+  .logout.ehr-btn {
+    position: fixed;
+    inset-block-end: var(--shell-tabbar-padding-end);
+    inset-inline-end: var(--shell-tabbar-padding-inline);
+    z-index: 11;
+    flex-direction: column;
+    gap: calc(var(--space-100) * 0.75);
+    inline-size: calc((100% - 2 * var(--shell-tabbar-padding-inline)) / 3);
+    block-size: var(--shell-tab-height);
+    padding: 0;
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-control);
+
+    &:hover,
+    &:active {
+      background: transparent;
+    }
+  }
+
+  .logout-pip {
+    inline-size: 56px;
+    block-size: 28px;
+  }
+}
+
+@media (width >= 768px) {
+  :host(.is-signed-in) {
+    gap: var(--space-400);
+    padding: 0 var(--space-600);
+  }
+
+  :host(:not(.is-signed-in)) {
+    padding: var(--space-500) var(--space-700);
+  }
+
+  :host(.is-signed-in) .logo,
+  .back,
+  .mobile-title,
+  .avatar {
+    display: none;
+  }
+
+  .title {
+    display: flex;
+    gap: var(--space-200);
+    align-items: center;
+    min-inline-size: 0;
+    font-size: var(--font-size-300);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  strong.title,
+  .title strong {
+    font-size: var(--font-size-400);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+
+  .demo {
+    margin-inline-start: auto;
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .name {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .role {
+    font-size: var(--font-size-300);
+    color: var(--color-text-muted);
+  }
+}
