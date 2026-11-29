@@ -38,3 +38,4 @@ To try lab imports, use the sample files in [fixtures/labs](fixtures/labs).
 Architecture decisions are recorded in [docs/ADR](docs/ADR):
 
 - [1. Who can read the audit log](docs/ADR/0001-who-can-read-the-audit-log.md)
+- [2. How the access history is shown](docs/ADR/0002-how-the-access-history-is-shown.md)
