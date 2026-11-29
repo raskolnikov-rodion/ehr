@@ -16,13 +16,13 @@ export default [
           style: 'camelCase',
         },
       ],
+      // Attribute selectors keep native landmarks, as in `<nav appMainNav>`.
       '@angular-eslint/component-selector': [
         'error',
-        {
-          type: 'element',
-          prefix: 'app',
-          style: 'kebab-case',
-        },
+        [
+          { type: 'element', prefix: 'app', style: 'kebab-case' },
+          { type: 'attribute', prefix: 'app', style: 'camelCase' },
+        ],
       ],
     },
   },
