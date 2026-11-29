@@ -1,0 +1,49 @@
+// SPEC §4 Timeline item.
+:is(ol, ul):has(> .ehr-timeline-item) {
+  list-style: none;
+}
+
+.ehr-timeline-item {
+  display: flex;
+  gap: var(--space-300);
+  padding-block-end: var(--space-300);
+}
+
+.ehr-timeline-dot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  color: var(--color-primary-700);
+  background: var(--color-primary-100);
+  border-radius: var(--radius-pill);
+}
+
+.ehr-timeline-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-50);
+  min-inline-size: 0;
+  padding-block-start: var(--space-100);
+
+  strong {
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.ehr-timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  align-items: center;
+
+  > time {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-300);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+  }
+}

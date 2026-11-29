@@ -17,6 +17,28 @@ body {
   background: var(--color-bg-app);
 }
 
+// SPEC §1 type scale: the page h1 is 24px on mobile and 32px on desktop
+// (font-size-700 steps up at md); section headings are 17px. Sentence case
+// always: never uppercase in the markup.
+h1 {
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+h3 {
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
 a {
   color: var(--color-link);
   text-decoration: none;

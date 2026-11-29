@@ -1,0 +1,183 @@
+// SPEC §4 Data table, whole-row link, mobile table cards and row number.
+// Mobile first: 10px cells and 16px outer padding below 768px.
+.ehr-table-scroll {
+  overflow-x: auto;
+
+  // Run to the edges of a padded panel.
+  .ehr-panel:not(.ehr-panel-flush) > & {
+    margin-inline: calc(var(--ehr-panel-padding) * -1);
+  }
+}
+
+.ehr-table {
+  --ehr-table-cell-x: calc(var(--space-100) * 2.5);
+  --ehr-table-edge: var(--space-400);
+
+  inline-size: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+
+  @media (width >= 768px) {
+    --ehr-table-cell-x: var(--space-400);
+    --ehr-table-edge: var(--space-500);
+  }
+
+  th,
+  td {
+    padding: calc(var(--space-100) * 2.5) var(--ehr-table-cell-x);
+    vertical-align: middle;
+    border-block-end: 1px solid var(--color-border-light);
+
+    &:first-child {
+      padding-inline-start: var(--ehr-table-edge);
+    }
+
+    &:last-child {
+      padding-inline-end: var(--ehr-table-edge);
+    }
+  }
+
+  th {
+    font-size: var(--font-size-300);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  td {
+    block-size: 52px;
+  }
+
+  tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  tbody tr:hover td {
+    background: var(--color-hover-overlay);
+  }
+}
+
+.ehr-num,
+.ehr-date {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ehr-date {
+  @media (width < 768px) {
+    font-size: var(--font-size-300);
+    white-space: normal;
+  }
+}
+
+.ehr-unit {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-300);
+  color: var(--color-text-muted);
+}
+
+.ehr-table .ehr-align-end {
+  text-align: end;
+}
+
+.ehr-row-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  block-size: 26px;
+  padding: 0 var(--space-200);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-300);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-pill);
+}
+
+// Whole-row link: the link's ::after covers its row.
+.ehr-table tr:has(.ehr-row-link) {
+  position: relative;
+  cursor: pointer;
+
+  &:hover .ehr-row-link {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  &:has(.ehr-row-link:focus-visible) td {
+    background: var(--color-hover-overlay);
+
+    &:first-child {
+      box-shadow: inset 3px 0 0 var(--color-focus-ring);
+    }
+  }
+}
+
+.ehr-row-link {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// Mobile cards: the same table, each row a grid.
+@media (width < 768px) {
+  .ehr-table-cards {
+    thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    tbody,
+    tr {
+      display: block;
+    }
+
+    tbody tr {
+      display: grid;
+      gap: var(--space-100) var(--space-300);
+      align-items: center;
+      padding: var(--space-300) var(--space-400);
+      border-block-end: 1px solid var(--color-border-light);
+
+      &:last-child {
+        border-block-end: 0;
+      }
+
+      &:hover {
+        background: var(--color-hover-overlay);
+      }
+    }
+
+    tbody td {
+      display: block;
+      block-size: auto;
+      padding: 0;
+      border: 0;
+
+      &:first-child,
+      &:last-child {
+        padding: 0;
+      }
+    }
+
+    tbody tr:hover td {
+      background: none;
+    }
+  }
+}

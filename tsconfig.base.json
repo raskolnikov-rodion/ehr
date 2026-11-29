@@ -23,7 +23,8 @@
       "@org/audit": ["./packages/api/audit/src/index.ts"],
       "@org/lab-import": ["./packages/api/lab-import/src/index.ts"],
       "@org/feature-labs": ["./packages/web/feature-labs/src/index.ts"],
-      "@org/orders": ["./packages/api/orders/src/index.ts"]
+      "@org/orders": ["./packages/api/orders/src/index.ts"],
+      "@org/ui": ["./packages/web/ui/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

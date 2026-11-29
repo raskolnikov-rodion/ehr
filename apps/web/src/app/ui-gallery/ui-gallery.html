@@ -1,0 +1,332 @@
+<div class="gallery">
+  <div class="gallery-title">
+    <h1>UI gallery</h1>
+    <button type="button" ehrButton size="sm" (click)="theme.toggle()">
+      <ehr-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+      {{ themeLabel() }}
+    </button>
+    <button type="button" ehrButton size="sm" (click)="busy.set(!busy())">
+      {{ busy() ? 'Stop busy' : 'Make buttons busy' }}
+    </button>
+  </div>
+
+  <section ehrPanel aria-labelledby="g-icons">
+    <div ehrSectionHeading>
+      <h2 id="g-icons">Icons <ehr-count>{{ icons.length }}</ehr-count></h2>
+    </div>
+    <ul class="gallery-icons">
+      @for (name of icons; track name) {
+      <li><ehr-icon [name]="name" [size]="24" /><span>{{ name }}</span></li>
+      }
+    </ul>
+  </section>
+
+  <section ehrPanel aria-labelledby="g-buttons">
+    <div ehrSectionHeading>
+      <h2 id="g-buttons">Buttons</h2>
+      <p class="ehr-section-meta">
+        Busy uses aria-disabled; disabled uses disabled
+      </p>
+    </div>
+    <div class="gallery-row">
+      <button
+        type="button"
+        ehrButton="primary"
+        [attr.aria-disabled]="busy() || null"
+      >
+        <ehr-icon name="upload" />Import
+      </button>
+      <button
+        type="button"
+        ehrButton="secondary"
+        [attr.aria-disabled]="busy() || null"
+      >
+        Use example file
+      </button>
+      <button
+        type="button"
+        ehrButton="tertiary"
+        [attr.aria-disabled]="busy() || null"
+      >
+        Refresh
+      </button>
+      <button type="button" ehrButton="primary" disabled>Disabled</button>
+    </div>
+    <div class="gallery-row">
+      <button type="button" ehrButton="primary" size="sm">Small primary</button>
+      <button type="button" ehrButton="secondary" size="sm">
+        Small secondary
+      </button>
+      <button type="button" ehrButton size="sm">
+        <ehr-icon name="log-out" [size]="14" />Log out
+      </button>
+      <a href="#g-buttons" ehrButton="secondary" size="sm"
+        >A link as a button</a
+      >
+    </div>
+    <div class="gallery-row">
+      <button type="button" ehrIconButton label="Back to patients">
+        <ehr-icon name="arrow-left" [size]="20" />
+      </button>
+      <span class="gallery-chrome">
+        <button
+          type="button"
+          ehrIconButton
+          tone="chrome"
+          [label]="themeLabel()"
+          [ehrTooltip]="themeLabel()"
+          (click)="theme.toggle()"
+        >
+          <ehr-icon
+            [name]="theme.theme() === 'dark' ? 'sun' : 'moon'"
+            [size]="18"
+          />
+        </button>
+      </span>
+      <span class="ehr-section-meta"
+        >Hover or tab to the rail button for its tooltip; Escape hides it</span
+      >
+    </div>
+  </section>
+
+  <section ehrPanel aria-labelledby="g-chips">
+    <div ehrSectionHeading>
+      <h2 id="g-chips">Chips, pill, count and avatars</h2>
+    </div>
+    <div class="gallery-row">
+      <ehr-chip>Female</ehr-chip>
+      <ehr-chip>85 years</ehr-chip>
+      <ehr-chip tone="blue">doctor</ehr-chip>
+      <ehr-chip tone="teal">nurse</ehr-chip>
+      <ehr-chip tone="amber">Demo</ehr-chip>
+      <ehr-chip tone="red">Rejected</ehr-chip>
+      <ehr-chip tone="green">Accepted</ehr-chip>
+      <ehr-chip tone="teal" size="sm">nurse (22px)</ehr-chip>
+      <ehr-demo-pill>Demo environment</ehr-demo-pill>
+    </div>
+    <div class="gallery-row">
+      <ehr-avatar initials="NH" [size]="32" />
+      <ehr-avatar initials="AM" />
+      <ehr-avatar initials="AM" [size]="56" />
+      <ehr-avatar initials="NH" [size]="72" />
+      <ehr-avatar initials="AP" [size]="72" tone="teal" />
+    </div>
+  </section>
+
+  <div class="gallery-columns">
+    <div ehrPanel flush class="gallery-profile">
+      <section aria-labelledby="g-allergies" ehrAllergyAlert tone="alert">
+        <h2 id="g-allergies">Allergies</h2>
+        <ul>
+          <li>Penicillin</li>
+          <li>Latex</li>
+        </ul>
+      </section>
+      <div ehrAllergyAlert tone="neutral">
+        <h2>Allergies</h2>
+        <p>No known allergies</p>
+      </div>
+    </div>
+
+    <section ehrPanel aria-labelledby="g-messages">
+      <div ehrSectionHeading>
+        <h2 id="g-messages">Messages</h2>
+      </div>
+      <div class="gallery-stack">
+        <p ehrMessage="error">Could not load patients. Please try again.</p>
+        <p ehrMessage="success">Order placed.</p>
+        <p ehrMessage="info">No medication orders.</p>
+      </div>
+    </section>
+  </div>
+
+  <section ehrPanel aria-labelledby="g-fields">
+    <div ehrSectionHeading>
+      <h2 id="g-fields">Fields</h2>
+    </div>
+    <div class="gallery-fields">
+      <div>
+        <label ehrLabel for="g-search">Search by name or NHS number</label>
+        <ehr-search-field softOnMobile>
+          <input
+            ehrInput
+            id="g-search"
+            type="search"
+            placeholder="For example Ashworth or 999 000 0018"
+          />
+        </ehr-search-field>
+      </div>
+      <div>
+        <label ehrLabel for="g-drug">Drug</label>
+        <input ehrInput id="g-drug" placeholder="e.g. Paracetamol" />
+      </div>
+      <div>
+        <label ehrLabel for="g-dose">Dose</label>
+        <input
+          ehrInput
+          id="g-dose"
+          placeholder="e.g. 1 g"
+          aria-invalid="true"
+          aria-describedby="g-dose-error"
+        />
+        <p id="g-dose-error" ehrFieldError>Enter a dose.</p>
+      </div>
+      <div>
+        <label ehrLabel for="g-soft">Soft variant</label>
+        <input ehrInput id="g-soft" variant="soft" placeholder="Soft" />
+      </div>
+    </div>
+  </section>
+
+  <section ehrPanel aria-labelledby="g-import">
+    <div ehrSectionHeading>
+      <h2 id="g-import">Segmented control, steps and file field</h2>
+      <button type="button" ehrButton size="sm" (click)="toggleFile()">
+        {{ fileName() ? 'Clear the file' : 'Choose a file' }}
+      </button>
+    </div>
+    <div class="gallery-steps">
+      <fieldset>
+        <legend [ehrStepLabel]="1">Choose the lab</legend>
+        <div ehrSegmentedControl>
+          <label>
+            <input type="radio" name="g-lab" value="lab-a" checked />
+            Lab A <span class="ehr-segment-hint">CSV</span>
+          </label>
+          <label>
+            <input type="radio" name="g-lab" value="lab-b" />
+            Lab B <span class="ehr-segment-hint">JSON</span>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend [ehrStepLabel]="2">Choose a CSV file</legend>
+        <ehr-file-field
+          inputId="g-file"
+          [fileName]="fileName()"
+          hint="Example file for Lab A"
+        >
+          <input
+            id="g-file"
+            type="file"
+            accept=".csv"
+            aria-label="Choose a CSV file"
+          />
+        </ehr-file-field>
+      </fieldset>
+    </div>
+  </section>
+
+  <section ehrPanel aria-labelledby="g-table">
+    <div ehrSectionHeading>
+      <h2 id="g-table">Table <ehr-count>{{ patients.length }}</ehr-count></h2>
+      <p class="ehr-section-meta">Whole-row links; cards below 768px</p>
+    </div>
+    <div class="ehr-table-scroll">
+      <table ehrTable cards class="gallery-patients">
+        <thead>
+          <tr>
+            <th scope="col">Patient</th>
+            <th scope="col">NHS number</th>
+            <th scope="col">Date of birth</th>
+            <th scope="col" class="ehr-align-end">Age</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (patient of patients; track patient.id) {
+          <tr>
+            <td>
+              <span class="gallery-who">
+                <ehr-avatar [initials]="patient.initials" />
+                <a class="ehr-row-link" href="#g-table">{{ patient.name }}</a>
+              </span>
+            </td>
+            <td class="ehr-num">{{ patient.nhs }}</td>
+            <td class="ehr-date">{{ patient.dob }}</td>
+            <td class="ehr-num ehr-align-end">{{ patient.age }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section ehrPanel aria-labelledby="g-results">
+    <div ehrSectionHeading>
+      <h2 id="g-results">Split bar and rejected rows</h2>
+    </div>
+    <ehr-split-bar [segments]="summary" />
+    <div class="ehr-table-scroll gallery-rejected">
+      <table ehrTable aria-label="Rejected rows">
+        <thead>
+          <tr>
+            <th scope="col">Row</th>
+            <th scope="col">Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rejected; track row.row) {
+          <tr>
+            <td><span class="ehr-row-number">{{ row.row }}</span></td>
+            <td>
+              @for (part of row.reason | flagged; track $index) { @if
+              (part.flagged) {
+              <mark class="flagged">{{ part.text }}</mark>
+              } @else {
+              <span>{{ part.text }}</span>
+              } }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <details ehrDisclosure>
+    <summary>
+      <ehr-icon
+        class="ehr-disclosure-chevron"
+        name="chevron-right"
+        [size]="18"
+      />
+      <h2>Access history</h2>
+    </summary>
+    <div class="ehr-disclosure-body">
+      <div class="ehr-disclosure-toolbar">
+        <p>Last updated at 10:15:02</p>
+        <button
+          type="button"
+          ehrButton
+          size="sm"
+          [attr.aria-disabled]="busy() || null"
+        >
+          Refresh
+        </button>
+      </div>
+      <ol aria-label="Access history">
+        <li ehrTimelineItem icon="eye">
+          <p><strong>Ariel Park</strong> viewed the record</p>
+          <p class="ehr-timeline-meta">
+            <ehr-chip tone="teal" size="sm">nurse</ehr-chip>
+            <time>12 Nov 2026, 10:15:02</time>
+          </p>
+        </li>
+        <li ehrTimelineItem icon="clipboard-list">
+          <p><strong>Dr Nathan Harrison</strong> placed a medication order</p>
+          <p class="ehr-timeline-meta">
+            <ehr-chip tone="blue" size="sm">doctor</ehr-chip>
+            <time>12 Nov 2026, 09:58:41</time>
+          </p>
+        </li>
+        <li ehrTimelineItem icon="flask">
+          <p><strong>Dr Nathan Harrison</strong> imported lab results</p>
+          <p class="ehr-timeline-meta">
+            <ehr-chip tone="blue" size="sm">doctor</ehr-chip>
+            <time>11 Nov 2026, 16:20:05</time>
+          </p>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>

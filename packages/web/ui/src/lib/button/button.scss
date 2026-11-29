@@ -1,0 +1,119 @@
+// SPEC §4 Button. Mobile first: 48px (40px small) below 768px.
+.ehr-btn {
+  display: inline-flex;
+  gap: var(--space-200);
+  align-items: center;
+  justify-content: center;
+  block-size: 48px;
+  padding: 0 calc(var(--space-100) * 4.5);
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  transition:
+    background-color 120ms,
+    border-color 120ms,
+    color 120ms;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &[data-size='sm'] {
+    block-size: 40px;
+    padding: 0 var(--space-300);
+    font-size: var(--font-size-300);
+  }
+
+  @media (width >= 768px) {
+    block-size: 40px;
+
+    &[data-size='sm'] {
+      block-size: 34px;
+    }
+  }
+
+  &[data-variant='primary'] {
+    color: var(--color-text-on-primary);
+    background: var(--color-primary-500);
+
+    &:hover {
+      background: var(--color-btn-primary-hover);
+    }
+
+    &:active {
+      background: var(--color-btn-primary-active);
+    }
+  }
+
+  &[data-variant='secondary'] {
+    color: var(--color-btn-secondary-text);
+    background: var(--color-btn-secondary-bg);
+    border-color: var(--color-btn-secondary-border);
+
+    &:hover {
+      background: var(--color-btn-secondary-hover);
+    }
+
+    &:active {
+      background: var(--color-btn-secondary-active);
+    }
+  }
+
+  &[data-variant='tertiary'] {
+    color: var(--color-text-primary);
+    background: var(--color-btn-tertiary-bg);
+    border-color: var(--color-btn-tertiary-border);
+
+    &:hover {
+      background: var(--color-btn-tertiary-hover);
+    }
+
+    &:active {
+      background: var(--color-btn-tertiary-active);
+    }
+  }
+
+  // Busy: keeps the variant's colours and focus; a spinner before the label.
+  &[aria-disabled='true'] {
+    cursor: progress;
+
+    &::before {
+      inline-size: 14px;
+      block-size: 14px;
+      content: '';
+      border: 2px solid currentcolor;
+      border-inline-end-color: transparent;
+      border-radius: var(--radius-pill);
+      animation: ehr-btn-spin 0.65s linear infinite;
+    }
+  }
+
+  // Disabled, for every variant and state. Never opacity.
+  &:disabled {
+    &,
+    &:hover,
+    &:active {
+      color: var(--color-text-muted);
+      cursor: not-allowed;
+      background: transparent;
+      border: 1px dashed var(--color-border-strong);
+    }
+  }
+}
+
+@keyframes ehr-btn-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ehr-btn[aria-disabled='true']::before {
+    animation: none;
+  }
+}

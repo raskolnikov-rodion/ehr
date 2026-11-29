@@ -1,0 +1,45 @@
+// SPEC §4 Tooltip: 12px to the right of its trigger, centred vertically.
+.ehr-has-tooltip {
+  position: relative;
+}
+
+.ehr-tooltip {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + var(--space-300));
+  z-index: 20;
+  padding: calc(var(--space-100) * 1.5) calc(var(--space-100) * 2.5);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  color: var(--color-tooltip-text);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--color-tooltip-bg);
+  border-radius: var(--radius-control-sm);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition: opacity 120ms;
+  translate: 0 -50%;
+
+  // The 8px arrow, pointing at the trigger.
+  &::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: -4px;
+    inline-size: 8px;
+    block-size: 8px;
+    content: '';
+    background: inherit;
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+}
+
+.ehr-has-tooltip:is(:hover, :focus-visible) > .ehr-tooltip {
+  opacity: 1;
+}
+
+.ehr-has-tooltip.ehr-tooltip-dismissed > .ehr-tooltip {
+  opacity: 0;
+}
