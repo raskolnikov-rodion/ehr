@@ -1,0 +1,75 @@
+// SPEC §4 Split bar with legend.
+.ehr-split-bar {
+  display: block;
+
+  [data-tone='success'] {
+    --ehr-split-colour: var(--color-success);
+  }
+
+  [data-tone='neutral'] {
+    --ehr-split-colour: var(--color-border-strong);
+  }
+
+  [data-tone='error'] {
+    --ehr-split-colour: var(--color-error);
+  }
+}
+
+.ehr-split-bar-track {
+  display: flex;
+  gap: 3px;
+  block-size: 12px;
+  margin-block: var(--space-400) var(--space-300);
+  overflow: hidden;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-pill);
+
+  > span {
+    flex-basis: 0;
+    background: var(--ehr-split-colour);
+  }
+}
+
+.ehr-split-bar-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-300);
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-50);
+  }
+
+  dt {
+    display: flex;
+    gap: var(--space-200);
+    align-items: center;
+    font-size: var(--font-size-300);
+    color: var(--color-text-secondary);
+
+    &::before {
+      inline-size: 10px;
+      block-size: 10px;
+      content: '';
+      background: var(--ehr-split-colour);
+      border-radius: var(--radius-button);
+    }
+  }
+
+  dd {
+    font-family: var(--font-family-mono);
+    font-size: 1.375rem;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-tight);
+
+    @media (width >= 768px) {
+      font-size: 1.75rem;
+    }
+  }
+
+  [data-tone='error'] dd {
+    color: var(--color-error);
+  }
+}

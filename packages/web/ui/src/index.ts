@@ -12,6 +12,7 @@ export * from './lib/icon/icons';
 export * from './lib/message/message';
 export * from './lib/panel/panel';
 export * from './lib/segmented-control/segmented-control';
+export * from './lib/split-bar/split-bar';
 export * from './lib/table/table';
 export * from './lib/theme/theme.service';
 export * from './lib/timeline/timeline-item';
