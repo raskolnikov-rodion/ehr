@@ -1,12 +1,5 @@
-import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import {
-  computed,
-  inject,
-  Injectable,
-  PLATFORM_ID,
-  signal,
-} from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import type { LoginResponse, User } from '@org/models';
 import { firstValueFrom } from 'rxjs';
 
@@ -27,9 +20,7 @@ function getLocalStorage(): Storage | undefined {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly storage = isPlatformBrowser(inject(PLATFORM_ID))
-    ? getLocalStorage()
-    : undefined;
+  private readonly storage = getLocalStorage();
 
   private readonly session = signal<LoginResponse | null>(this.restore());
 
