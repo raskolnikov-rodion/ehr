@@ -1,0 +1,16 @@
+// SPEC §4 Flagged value. On mobile it may break anywhere, so a long value
+// never makes the page scroll sideways.
+mark.flagged {
+  padding: var(--space-50) calc(var(--space-100) * 1.5);
+  font-family: var(--font-family-mono);
+  font-size: 0.875em;
+  color: var(--color-error);
+  word-break: break-all;
+  background: var(--color-error-bg);
+  border-radius: var(--radius-button);
+
+  @media (width >= 768px) {
+    word-break: normal;
+    white-space: nowrap;
+  }
+}
