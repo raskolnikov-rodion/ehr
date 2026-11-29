@@ -71,8 +71,9 @@ test.describe('Lab result import', () => {
       await page.getByText('Access history', { exact: true }).click();
       await expect(
         page
-          .getByRole('table', { name: 'Access history' })
-          .locator('tbody tr', { hasText: 'Imported lab results' })
+          .getByRole('list', { name: 'Access history' })
+          .getByRole('listitem')
+          .filter({ hasText: 'Imported lab results' })
           .first(),
       ).toContainText('Dr Nathan Harrison');
     });

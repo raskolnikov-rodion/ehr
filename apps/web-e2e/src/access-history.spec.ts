@@ -16,15 +16,15 @@ test('the access history shows a visit by the doctor, then by the nurse', async 
 }) => {
   await openAccessHistoryAs(page, 'Dr Nathan Harrison — doctor');
   await expect(
-    page.getByRole('table', { name: 'Access history' }),
+    page.getByRole('list', { name: 'Access history' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Log out' }).click();
 
   await openAccessHistoryAs(page, 'Nurse Ariel Porter — nurse');
 
   const rows = page
-    .getByRole('table', { name: 'Access history' })
-    .locator('tbody tr');
+    .getByRole('list', { name: 'Access history' })
+    .getByRole('listitem');
   // The API keeps the log while it runs, so earlier runs may have added rows.
   await expect(rows.nth(1)).toBeVisible();
   await expect(rows.nth(0)).toContainText('Nurse Ariel Porter');
