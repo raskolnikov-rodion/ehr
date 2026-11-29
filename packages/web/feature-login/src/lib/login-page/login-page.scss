@@ -1,26 +1,169 @@
+// SCREENS §1 Sign in. Mobile first: the block sits at the top and the cards
+// are full-width rows; from 768px it's centred, with two cards side by side.
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .login {
-  max-width: 28rem;
-  margin: 3rem auto;
-  padding: 2rem;
-  background: #fff;
-  border-radius: 0.5rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-500);
+  align-items: center;
+
+  // Start at the top of the main area, as the design spaces it from the
+  // header, not from the main area's padding.
+  margin-block-start: calc(-1 * var(--shell-main-padding));
+  padding-block: var(--space-100) var(--space-600);
+  text-align: center;
+}
+
+.login-lead {
+  margin-block-start: var(--space-200);
+  color: var(--color-text-secondary);
 }
 
 .login-options {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: var(--space-300);
+  inline-size: 100%;
   list-style: none;
 }
 
-.login-options button {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
+// The card is the whole button. Disabled while signing in, as the button's
+// disabled style: a dashed border and muted text (SPEC §4).
+.login-card {
+  display: flex;
+  gap: var(--space-300);
+  align-items: center;
+  inline-size: 100%;
+  padding: var(--space-400);
+  color: var(--color-text-primary);
+  text-align: start;
   cursor: pointer;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-panel);
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
+
+  &:hover:enabled {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px var(--color-primary-100);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    background: transparent;
+    border: 1px dashed var(--color-border-strong);
+  }
 }
 
-.login-error {
-  margin-top: 1rem;
-  color: #b00020;
+.login-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--space-100) * 1.5);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.login-card-name {
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+// The role is lower case in the DOM, as the label is.
+.login-card-role {
+  text-transform: capitalize;
+}
+
+.login-card-go {
+  display: none;
+  gap: calc(var(--space-100) * 1.5);
+  align-items: center;
+  margin-block-start: var(--space-100);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-link);
+}
+
+.login-card-chevron {
+  color: var(--color-text-muted);
+}
+
+.login-card:disabled .login-card-go {
+  color: inherit;
+}
+
+// The footer runs to the main area's edges and sits at its bottom.
+.login-footer {
+  padding: var(--space-400);
+  margin-inline: calc(-1 * var(--shell-main-padding));
+  margin-block-end: calc(-1 * var(--shell-main-padding));
+  font-size: var(--font-size-300);
+  color: var(--color-text-muted);
+  border-block-start: 1px solid var(--color-border-light);
+
+  p {
+    display: flex;
+    gap: var(--space-200);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ehr-icon {
+    flex: none;
+  }
+}
+
+@media (width >= 768px) {
+  .login {
+    gap: var(--space-600);
+    justify-content: center;
+
+    // Sit a little above the middle, as the design does.
+    padding-block: 0 var(--space-900);
+  }
+
+  .login-options {
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    gap: var(--space-400);
+    inline-size: auto;
+  }
+
+  .login-card {
+    flex-direction: column;
+    padding: var(--space-600) var(--space-500) var(--space-500);
+    text-align: center;
+  }
+
+  .login-card-text {
+    align-items: center;
+  }
+
+  // SCREENS §1: a 72px avatar on desktop, 56px on mobile.
+  .login-card .login-card-avatar {
+    inline-size: 72px;
+    block-size: 72px;
+    font-size: 1.375rem;
+  }
+
+  .login-card-go {
+    display: inline-flex;
+  }
+
+  .login-card-chevron {
+    display: none;
+  }
+
+  .login-footer {
+    padding: var(--space-400) var(--space-500) var(--space-500);
+  }
 }

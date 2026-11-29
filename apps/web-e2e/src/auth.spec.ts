@@ -5,7 +5,10 @@ test.describe('Fake login', () => {
     await page.goto('/');
 
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+    // TC-6: the sign-in page's heading.
+    await expect(
+      page.getByRole('heading', { name: "Who's signing in?" }),
+    ).toBeVisible();
   });
 
   for (const { label, name, role } of [
