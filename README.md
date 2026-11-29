@@ -1,6 +1,6 @@
 # EHR
 
-EHR demo project
+EHR demo project.
 
 ## Features
 
