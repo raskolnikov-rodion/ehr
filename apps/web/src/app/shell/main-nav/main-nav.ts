@@ -16,9 +16,9 @@ import {
 } from '@org/ui';
 
 /**
- * The main navigation (SPEC §3): the dark rail on desktop, with the theme
+ * The main navigation: the dark rail on desktop, with the theme
  * button and the user's initials; the bottom tab bar on mobile, with no theme
- * control (PLAN D7). The record's `/patients/:id` keeps Patients active.
+ * control. The record's `/patients/:id` keeps Patients active.
  *
  *     <nav appMainNav aria-label="Main"></nav>
  */
