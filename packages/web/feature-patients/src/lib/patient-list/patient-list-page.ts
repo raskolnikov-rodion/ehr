@@ -9,7 +9,18 @@ import {
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { PatientsService } from '@org/data';
-import { PageHeader } from '@org/ui';
+import {
+  Avatar,
+  Count,
+  FieldInput,
+  FieldLabel,
+  Icon,
+  InlineMessage,
+  PageHeader,
+  Panel,
+  SearchField,
+  Table,
+} from '@org/ui';
 import type { Patient } from '@org/models';
 import {
   catchError,
@@ -32,7 +43,19 @@ type ListState =
 
 @Component({
   selector: 'lib-patient-list-page',
-  imports: [DatePipe, RouterLink],
+  imports: [
+    Avatar,
+    Count,
+    DatePipe,
+    FieldInput,
+    FieldLabel,
+    Icon,
+    InlineMessage,
+    Panel,
+    RouterLink,
+    SearchField,
+    Table,
+  ],
   templateUrl: './patient-list-page.html',
   styleUrl: './patient-list-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,7 +98,9 @@ export class PatientListPage {
     if (state.status !== 'loaded') return [];
     return state.patients.map((patient) => ({
       id: patient.id,
-      name: `${patient.familyName}, ${patient.givenName}`,
+      familyName: patient.familyName,
+      givenName: patient.givenName,
+      initials: (patient.familyName[0] + patient.givenName[0]).toUpperCase(),
       nhsNumber: formatNhsNumber(patient.nhsNumber),
       dateOfBirth: patient.dateOfBirth,
       age: ageOn(patient.dateOfBirth, this.today),
