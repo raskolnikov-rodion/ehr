@@ -144,7 +144,7 @@ describe('MedicationOrders', () => {
       ]);
       expect(rows()).toEqual([
         [
-          expect.stringContaining('28 Nov 2026'),
+          '28 Nov 2026, 09:30',
           'Ibuprofen',
           '1 g',
           'Oral',
@@ -152,7 +152,7 @@ describe('MedicationOrders', () => {
           'Dr Nathan Harrison',
         ],
         [
-          expect.stringContaining('28 Nov 2026'),
+          '28 Nov 2026, 09:30',
           'Paracetamol',
           '1 g',
           'Oral',
