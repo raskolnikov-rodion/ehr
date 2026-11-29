@@ -50,7 +50,7 @@ describe('PatientListPage', () => {
     settle();
   }
 
-  // TC-8: the first cell also holds the aria-hidden initials avatar, so its
+  // The first cell also holds the aria-hidden initials avatar, so its
   // value is the name link's text.
   const rows = () =>
     Array.from(element.querySelectorAll('tbody tr')).map((tr) =>

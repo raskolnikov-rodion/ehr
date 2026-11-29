@@ -1,4 +1,4 @@
-// SCREENS §1 Sign in. Mobile first: the block sits at the top and the cards
+// Sign in. Mobile first: the block sits at the top and the cards
 // are full-width rows; from 768px it's centred, with two cards side by side.
 
 :host {
@@ -34,7 +34,7 @@
 }
 
 // The card is the whole button. Disabled while signing in, as the button's
-// disabled style: a dashed border and muted text (SPEC §4).
+// disabled style: a dashed border and muted text.
 .login-card {
   display: flex;
   gap: var(--space-300);
@@ -148,7 +148,7 @@
     align-items: center;
   }
 
-  // SCREENS §1: a 72px avatar on desktop, 56px on mobile.
+  // A 72px avatar on desktop, 56px on mobile.
   .login-card .login-card-avatar {
     inline-size: 72px;
     block-size: 72px;
