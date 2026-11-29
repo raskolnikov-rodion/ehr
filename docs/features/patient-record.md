@@ -22,7 +22,7 @@ Placing an order is safe to retry. Each order is sent with an idempotency key, s
 
 ## Access history
 
-Who has opened this record, and when, newest first: views, imported lab results and placed orders. Doctors and nurses can both read it (see [Who can read the audit log](../../README.md#who-can-read-the-audit-log)).
+Who has opened this record, and when, newest first: views, imported lab results and placed orders. Doctors and nurses can both read it (see [Who can read the audit log](../ADR/0001-who-can-read-the-audit-log.md)).
 
 The panel is collapsed by default and loads only the first time you open it. **Refresh** fetches it again.
 
