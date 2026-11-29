@@ -9,6 +9,9 @@
 // Reset
 @use './styles/reset';
 
+// Breakpoints
+@use './styles/breakpoints';
+
 /* Global Styles */
 * {
   margin: 0;
