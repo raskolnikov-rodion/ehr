@@ -1,3 +1,11 @@
+// Self-hosted fonts
+@use '@fontsource/ibm-plex-sans/400' as plex-400;
+@use '@fontsource/ibm-plex-sans/500' as plex-500;
+@use '@fontsource/ibm-plex-sans/600' as plex-600;
+@use '@fontsource/ibm-plex-sans/700' as plex-700;
+@use '@fontsource/ibm-plex-mono/400' as plex-mono-400;
+@use '@fontsource/ibm-plex-mono/500' as plex-mono-500;
+
 /* Global Styles */
 * {
   margin: 0;
