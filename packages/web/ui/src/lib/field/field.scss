@@ -1,0 +1,67 @@
+// SPEC §4 Text field and search field.
+.ehr-label {
+  display: block;
+  margin-block-end: calc(var(--space-100) * 1.5);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-primary);
+}
+
+@mixin soft {
+  background: var(--color-bg-muted);
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+}
+
+.ehr-input {
+  inline-size: 100%;
+  block-size: 44px;
+  padding: 0 calc(var(--space-100) * 3.5);
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-control);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    border-color: var(--color-focus-ring);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-primary-100);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  &[data-variant='soft'] {
+    @include soft;
+  }
+}
+
+.ehr-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  > .ehr-search-field-icon {
+    position: absolute;
+    inset-inline-start: calc(var(--space-100) * 3.5);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  > .ehr-input {
+    padding-inline-start: calc(var(--space-100) * 10.5);
+  }
+
+  @media (width < 768px) {
+    &.ehr-search-field-soft-mobile > .ehr-input {
+      @include soft;
+    }
+  }
+}
