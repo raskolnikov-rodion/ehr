@@ -1,0 +1,86 @@
+.orders-status {
+  color: #555;
+}
+
+.orders-error {
+  color: #b00020;
+}
+
+.orders-table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.orders-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+.orders-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.orders-field {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.orders-field label {
+  font-weight: 600;
+}
+
+.orders-field .orders-error {
+  font-size: 0.875rem;
+}
+
+.orders-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.orders-actions button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.orders-simulate {
+  font-size: 0.875rem;
+}
+
+.orders-simulated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 0.5rem;
+}
+
+.orders-simulated dt {
+  color: #555;
+  font-size: 0.875rem;
+}
+
+.orders-simulated dd {
+  font-family: monospace;
+}
+
+.orders-outcome:empty {
+  display: none;
+}

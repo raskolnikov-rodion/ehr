@@ -4,7 +4,7 @@ test.describe('Patient details', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
     await page
-      .getByRole('button', { name: 'Sign in as Dr Gus Oliveira — doctor' })
+      .getByRole('button', { name: 'Sign in as Dr Nathan Harrison — doctor' })
       .click();
   });
 

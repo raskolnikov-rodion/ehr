@@ -27,13 +27,13 @@ describe('auth', () => {
   });
 
   it('logs in a known user and requireAuth accepts the token', async () => {
-    const res = await login(app, 'dr-gus');
+    const res = await login(app, 'dr-nathan');
 
     expect(res.status).toBe(200);
     expect(res.body.token).toEqual(expect.any(String));
     expect(res.body.user).toEqual({
-      id: 'dr-gus',
-      name: 'Dr Gus Oliveira',
+      id: 'dr-nathan',
+      name: 'Dr Nathan Harrison',
       role: 'doctor',
     });
 
@@ -46,7 +46,7 @@ describe('auth', () => {
   });
 
   it('logs in the nurse', async () => {
-    const res = await login(app, 'nurse-annie');
+    const res = await login(app, 'nurse-ariel');
 
     expect(res.status).toBe(200);
     expect(res.body.user.role).toBe('nurse');
@@ -78,7 +78,7 @@ describe('auth', () => {
   });
 
   it('requireAuth rejects a non-Bearer scheme with 401', async () => {
-    const { body } = await login(app, 'dr-gus');
+    const { body } = await login(app, 'dr-nathan');
     const res = await request(app)
       .get('/protected')
       .set('Authorization', `Basic ${body.token}`);
@@ -87,7 +87,7 @@ describe('auth', () => {
   });
 
   it('rejects the old token after logout', async () => {
-    const { body } = await login(app, 'dr-gus');
+    const { body } = await login(app, 'dr-nathan');
     const auth = `Bearer ${body.token}`;
 
     const logoutRes = await request(app)
@@ -100,8 +100,8 @@ describe('auth', () => {
   });
 
   it('logout only ends the session for its own token', async () => {
-    const doctor = await login(app, 'dr-gus');
-    const nurse = await login(app, 'nurse-annie');
+    const doctor = await login(app, 'dr-nathan');
+    const nurse = await login(app, 'nurse-ariel');
 
     await request(app)
       .post('/api/auth/logout')

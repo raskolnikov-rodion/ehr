@@ -17,7 +17,7 @@ import { AuthService } from './auth.service';
 
 const session: LoginResponse = {
   token: 'token-1',
-  user: { id: 'dr-gus', name: 'Dr Gus Oliveira', role: 'doctor' },
+  user: { id: 'dr-nathan', name: 'Dr Nathan Harrison', role: 'doctor' },
 };
 
 function setup() {
@@ -40,7 +40,7 @@ async function signIn(
   auth: AuthService,
   httpTesting: HttpTestingController,
 ): Promise<void> {
-  const login = auth.login('dr-gus');
+  const login = auth.login('dr-nathan');
   httpTesting.expectOne('/api/auth/login').flush(session);
   await login;
 }
@@ -52,9 +52,9 @@ describe('auth (web)', () => {
     it('stores the session after login', async () => {
       const { auth, httpTesting } = setup();
 
-      const login = auth.login('dr-gus');
+      const login = auth.login('dr-nathan');
       const req = httpTesting.expectOne('/api/auth/login');
-      expect(req.request.body).toEqual({ userId: 'dr-gus' });
+      expect(req.request.body).toEqual({ userId: 'dr-nathan' });
       req.flush(session);
 
       await expect(login).resolves.toEqual(session.user);

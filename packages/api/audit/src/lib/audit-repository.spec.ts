@@ -2,10 +2,14 @@ import type { AuditEvent, User } from '@org/models';
 import { createAuditEvent } from './audit-event';
 import { InMemoryAuditRepository } from './audit-repository';
 
-const doctor: User = { id: 'dr-gus', name: 'Dr Gus Oliveira', role: 'doctor' };
+const doctor: User = {
+  id: 'dr-nathan',
+  name: 'Dr Nathan Harrison',
+  role: 'doctor',
+};
 const nurse: User = {
-  id: 'nurse-annie',
-  name: 'Nurse Annie Baines',
+  id: 'nurse-ariel',
+  name: 'Nurse Ariel Porter',
   role: 'nurse',
 };
 
@@ -102,8 +106,8 @@ describe('createAuditEvent', () => {
     expect(event).toEqual({
       id: expect.any(String),
       at: '2026-11-28T09:30:00.000Z',
-      userId: 'nurse-annie',
-      userName: 'Nurse Annie Baines',
+      userId: 'nurse-ariel',
+      userName: 'Nurse Ariel Porter',
       role: 'nurse',
       action: 'view-patient',
       resourceType: 'Patient',

@@ -7,6 +7,12 @@ import {
 import { authRouter, InMemorySessionStore, requireAuth } from '@org/auth';
 import { InMemoryLabImportsRepository, labsRouter } from '@org/lab-import';
 import {
+  InMemoryIdempotencyStore,
+  InMemoryOrdersRepository,
+  ordersRouter,
+  seedOrders,
+} from '@org/orders';
+import {
   InMemoryObservationsRepository,
   InMemoryPatientsRepository,
   patientsRouter,
@@ -42,11 +48,16 @@ export function createApp({
     seedObservations(seededPatients),
   );
   const labImports = new InMemoryLabImportsRepository();
+  const orders = new InMemoryOrdersRepository(seedOrders());
+  const idempotency = new InMemoryIdempotencyStore();
 
   app.use((req, res, next) => {
     res.header('Access-Control-Allow-Origin', '*');
     res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.header(
+      'Access-Control-Allow-Headers',
+      'Content-Type, Authorization, Idempotency-Key',
+    );
     if (req.method === 'OPTIONS') {
       res.sendStatus(204);
       return;
@@ -61,6 +72,11 @@ export function createApp({
   });
 
   app.use('/api/auth', authRouter(sessions));
+  app.use(
+    '/api/patients/:id/orders',
+    requireAuth(sessions),
+    ordersRouter(patients, orders, idempotency, audit),
+  );
   app.use(
     '/api/patients',
     requireAuth(sessions),

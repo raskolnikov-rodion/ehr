@@ -77,6 +77,8 @@
     }
   </section>
 
+  <lib-medication-orders [patientId]="patient.id" />
+
   <details class="patient-history-details" (toggle)="historyToggled($event)">
     <summary>Access history</summary>
     @if (history(); as history) { @if (history.status !== 'idle') {

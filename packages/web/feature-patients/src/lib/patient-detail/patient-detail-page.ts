@@ -23,6 +23,7 @@ import {
   switchMap,
   take,
 } from 'rxjs';
+import { MedicationOrders } from '../medication-orders/medication-orders';
 import { ageOn, auditActionLabel, formatNhsNumber } from '../patient-display';
 
 type DetailState =
@@ -39,7 +40,7 @@ type HistoryState =
 
 @Component({
   selector: 'lib-patient-detail-page',
-  imports: [DatePipe, RouterLink, TitleCasePipe],
+  imports: [DatePipe, MedicationOrders, RouterLink, TitleCasePipe],
   templateUrl: './patient-detail-page.html',
   styleUrl: './patient-detail-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

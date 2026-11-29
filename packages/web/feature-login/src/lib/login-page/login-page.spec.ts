@@ -38,8 +38,8 @@ describe('LoginPage', () => {
 
   it('shows one button per demo user', () => {
     expect(buttons()).toEqual([
-      'Sign in as Dr Gus Oliveira — doctor',
-      'Sign in as Nurse Annie Baines — nurse',
+      'Sign in as Dr Nathan Harrison — doctor',
+      'Sign in as Nurse Ariel Porter — nurse',
     ]);
   });
 
@@ -48,14 +48,14 @@ describe('LoginPage', () => {
 
     element.querySelectorAll('button')[1].click();
     const req = httpTesting.expectOne('/api/auth/login');
-    expect(req.request.body).toEqual({ userId: 'nurse-annie' });
+    expect(req.request.body).toEqual({ userId: 'nurse-ariel' });
     req.flush({
       token: 't',
-      user: { id: 'nurse-annie', name: 'Nurse Annie Baines', role: 'nurse' },
+      user: { id: 'nurse-ariel', name: 'Nurse Ariel Porter', role: 'nurse' },
     });
     await fixture.whenStable();
 
-    expect(TestBed.inject(AuthService).currentUser()?.id).toBe('nurse-annie');
+    expect(TestBed.inject(AuthService).currentUser()?.id).toBe('nurse-ariel');
     expect(navigate).toHaveBeenCalledWith('/patients');
   });
 

@@ -3,12 +3,23 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
+import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import type { AuditEvent, PatientDetail } from '@org/models';
 import { axe } from 'vitest-axe';
+import { MedicationOrders } from '../medication-orders/medication-orders';
 import { PatientDetailPage } from './patient-detail-page';
+
+/** Stands in for the orders section, which has its own tests. */
+@Component({
+  selector: 'lib-medication-orders',
+  template: '',
+})
+class MedicationOrdersStub {
+  readonly patientId = input.required<string>();
+}
 
 const margaret: PatientDetail = {
   patient: {
@@ -49,8 +60,8 @@ const margaretHistory: AuditEvent[] = [
   {
     id: 'evt-2',
     at: '2026-11-28T10:15:30.000Z',
-    userId: 'nurse-annie',
-    userName: 'Nurse Annie Baines',
+    userId: 'nurse-ariel',
+    userName: 'Nurse Ariel Porter',
     role: 'nurse',
     action: 'view-patient',
     resourceType: 'Patient',
@@ -60,8 +71,8 @@ const margaretHistory: AuditEvent[] = [
   {
     id: 'evt-1',
     at: '2026-11-27T09:00:00.000Z',
-    userId: 'dr-gus',
-    userName: 'Dr Gus Oliveira',
+    userId: 'dr-nathan',
+    userName: 'Dr Nathan Harrison',
     role: 'doctor',
     action: 'view-patient',
     resourceType: 'Patient',
@@ -146,6 +157,10 @@ describe('PatientDetailPage', () => {
         provideHttpClientTesting(),
       ],
     });
+    TestBed.overrideComponent(PatientDetailPage, {
+      remove: { imports: [MedicationOrders] },
+      add: { imports: [MedicationOrdersStub] },
+    });
     httpTesting = TestBed.inject(HttpTestingController);
     harness = await RouterTestingHarness.create();
   });
@@ -209,6 +224,16 @@ describe('PatientDetailPage', () => {
     expect(text('.patient-allergies p')).toBe('No known allergies');
     expect(element().querySelector('table')).toBeNull();
     expect(element().textContent).toContain('No observations recorded.');
+  });
+
+  it("shows the patient's medication orders", async () => {
+    await open('pat-001');
+    respond('pat-001', margaret);
+
+    const orders = harness.routeDebugElement?.query(
+      (el) => el.componentInstance instanceof MedicationOrdersStub,
+    );
+    expect(orders?.componentInstance.patientId()).toBe('pat-001');
   });
 
   it('links back to the list', async () => {
@@ -290,13 +315,13 @@ describe('PatientDetailPage', () => {
       expect(historyRows()).toEqual([
         [
           expect.stringContaining('28 Nov 2026'),
-          'Nurse Annie Baines',
+          'Nurse Ariel Porter',
           'Nurse',
           'Viewed the record',
         ],
         [
           expect.stringContaining('27 Nov 2026'),
-          'Dr Gus Oliveira',
+          'Dr Nathan Harrison',
           'Doctor',
           'Viewed the record',
         ],

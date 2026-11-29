@@ -14,7 +14,11 @@ import {
 import { InMemoryLabImportsRepository } from './lab-imports-repository';
 import { labsRouter } from './labs-router';
 
-const doctor: User = { id: 'dr-gus', name: 'Dr Gus Oliveira', role: 'doctor' };
+const doctor: User = {
+  id: 'dr-nathan',
+  name: 'Dr Nathan Harrison',
+  role: 'doctor',
+};
 
 const HEADER = 'nhs_number,sample_id,test_code,result,units,collected_at';
 // Margaret Ashworth is pat-001; Daniel Okonkwo is pat-002.
@@ -101,7 +105,7 @@ describe('labsRouter', () => {
       id: res.body.importId,
       labId: 'lab-a',
       importedAt: expect.any(String),
-      importedBy: 'dr-gus',
+      importedBy: 'dr-nathan',
       raw: file,
       result: res.body,
     });
@@ -117,7 +121,7 @@ describe('labsRouter', () => {
       );
 
       const importedBy = {
-        userId: 'dr-gus',
+        userId: 'dr-nathan',
         action: 'import-labs',
         resourceType: 'LabImport',
         resourceId: res.body.importId,

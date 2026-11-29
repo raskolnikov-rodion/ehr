@@ -23,8 +23,8 @@ export class LoginPage {
   private readonly router = inject(Router);
 
   protected readonly options: readonly LoginOption[] = [
-    { userId: 'dr-gus', label: 'Sign in as Dr Gus Oliveira — doctor' },
-    { userId: 'nurse-annie', label: 'Sign in as Nurse Annie Baines — nurse' },
+    { userId: 'dr-nathan', label: 'Sign in as Dr Nathan Harrison — doctor' },
+    { userId: 'nurse-ariel', label: 'Sign in as Nurse Ariel Porter — nurse' },
   ];
   protected readonly pending = signal(false);
   protected readonly error = signal(false);

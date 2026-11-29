@@ -11,7 +11,7 @@ test.describe('Lab result import', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
     await page
-      .getByRole('button', { name: 'Sign in as Dr Gus Oliveira — doctor' })
+      .getByRole('button', { name: 'Sign in as Dr Nathan Harrison — doctor' })
       .click();
     await expect(page).toHaveURL(/\/patients$/);
     await page.getByRole('link', { name: 'Import lab results' }).click();
@@ -73,7 +73,7 @@ test.describe('Lab result import', () => {
           .getByRole('table', { name: 'Access history' })
           .locator('tbody tr', { hasText: 'Imported lab results' })
           .first(),
-      ).toContainText('Dr Gus Oliveira');
+      ).toContainText('Dr Nathan Harrison');
     });
   }
 });

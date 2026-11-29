@@ -9,7 +9,7 @@ function labImport(id: string): LabImport {
     id,
     labId: 'lab-a',
     importedAt: '2026-11-28T09:00:00.000Z',
-    importedBy: 'dr-gus',
+    importedBy: 'dr-nathan',
     raw: 'nhs_number,sample_id,test_code,result,units,collected_at\n',
     result: { importId: id, accepted: 0, duplicates: 0, rejected: [] },
   };
