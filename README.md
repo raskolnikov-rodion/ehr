@@ -24,6 +24,15 @@ npm start
 
 To try lab imports, use the sample files in [fixtures/labs](fixtures/labs).
 
+## Technology stack
+
+- **Web app** ([apps/web](apps/web)): Angular 22 with TypeScript 6, styled with SCSS.
+- **API** ([apps/api](apps/api)): Node.js with Express. Data is kept in memory and seeded at startup, so there is no database.
+- **Monorepo:** Nx 24. Feature code lives in libraries under [packages](packages), split into `web`, `api` and `shared` (models used by both sides).
+- **Testing:** Vitest for unit tests (with vitest-axe for accessibility checks and Supertest for API routes) and Playwright for end-to-end tests ([apps/web-e2e](apps/web-e2e)).
+- **Code quality:** ESLint, Stylelint and Prettier, run on commit by Husky and lint-staged. Commit messages are checked by commitlint (Conventional Commits).
+- **CI:** GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
 ## Decisions
 
 Architecture decisions are recorded in [docs/ADR](docs/ADR):
