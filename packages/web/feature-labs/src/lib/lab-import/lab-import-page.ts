@@ -9,7 +9,22 @@ import {
   viewChild,
 } from '@angular/core';
 import { LabsService } from '@org/data';
-import { PageHeader } from '@org/ui';
+import {
+  Button,
+  FieldError,
+  FileField,
+  FlaggedPipe,
+  Icon,
+  InlineMessage,
+  PageHeader,
+  Panel,
+  SectionHeading,
+  SegmentedControl,
+  type SplitSegment,
+  SplitBar,
+  StepLabel,
+  Table,
+} from '@org/ui';
 import type { LabId, LabImportResult } from '@org/models';
 import { firstValueFrom } from 'rxjs';
 
@@ -19,6 +34,8 @@ interface LabOption {
   format: string;
   /** For the file picker. */
   accept: string;
+  /** The name of the lab's example file. */
+  example: string;
 }
 
 /** The file to import: one the user chose, or the lab's example file. */
@@ -32,6 +49,20 @@ type ImportState =
 
 @Component({
   selector: 'lib-lab-import-page',
+  imports: [
+    Button,
+    FieldError,
+    FileField,
+    FlaggedPipe,
+    Icon,
+    InlineMessage,
+    Panel,
+    SectionHeading,
+    SegmentedControl,
+    SplitBar,
+    StepLabel,
+    Table,
+  ],
   templateUrl: './lab-import-page.html',
   styleUrl: './lab-import-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,12 +80,19 @@ export class LabImportPage {
     viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
 
   protected readonly labOptions: readonly LabOption[] = [
-    { id: 'lab-a', name: 'Lab A', format: 'CSV', accept: '.csv,text/csv' },
+    {
+      id: 'lab-a',
+      name: 'Lab A',
+      format: 'CSV',
+      accept: '.csv,text/csv',
+      example: 'lab-a.csv',
+    },
     {
       id: 'lab-b',
       name: 'Lab B',
       format: 'JSON',
       accept: '.json,application/json',
+      example: 'lab-b.json',
     },
   ];
 
@@ -68,6 +106,32 @@ export class LabImportPage {
   /** Set when Import is pressed with no file chosen. */
   protected readonly missingFile = signal(false);
   protected readonly state = signal<ImportState>({ status: 'idle' });
+
+  /** What the file field shows: the chosen file, or the example's name. */
+  protected readonly chosen = computed(() => {
+    const source = this.source();
+    if (!source) return undefined;
+    return source.kind === 'file'
+      ? { name: source.file.name, hint: 'Ready to import' }
+      : {
+          name: this.lab().example,
+          hint: `Example file for ${this.lab().name}`,
+        };
+  });
+
+  /** The finished import's summary, with its split bar and row total. */
+  protected readonly summary = computed(() => {
+    const state = this.state();
+    if (state.status !== 'done') return undefined;
+    const { result, fileName } = state;
+    const segments: SplitSegment[] = [
+      { label: 'Accepted', count: result.accepted, tone: 'success' },
+      { label: 'Duplicates', count: result.duplicates, tone: 'neutral' },
+      { label: 'Rejected', count: result.rejected.length, tone: 'error' },
+    ];
+    const total = segments.reduce((sum, segment) => sum + segment.count, 0);
+    return { fileName, rejected: result.rejected, segments, total };
+  });
 
   protected chooseLab(labId: LabId): void {
     this.labId.set(labId);

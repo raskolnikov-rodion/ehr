@@ -96,6 +96,18 @@ describe('LabImportPage', () => {
     );
   }
 
+  function expectSummaryOf(fileName: string): void {
+    const result = element.querySelector<HTMLElement>(
+      'section[aria-labelledby]',
+    );
+    const heading = result?.querySelector(
+      `#${result.getAttribute('aria-labelledby')}`,
+    );
+    expect(heading?.tagName).toBe('H2');
+    expect(heading?.textContent?.trim()).toBe('Import finished');
+    expect(result?.textContent).toContain(`Summary of ${fileName}`);
+  }
+
   function counts(): Record<string, string> {
     return Object.fromEntries(
       [...element.querySelectorAll('dl div')].map((pair) => [
@@ -106,14 +118,14 @@ describe('LabImportPage', () => {
   }
 
   it('starts with Lab A chosen, and asks for a CSV file', () => {
-    expect(radio('Lab A (CSV)').checked).toBe(true);
-    expect(radio('Lab B (JSON)').checked).toBe(false);
+    expect(radio('Lab A').checked).toBe(true);
+    expect(radio('Lab B').checked).toBe(false);
     expect(fileInput().accept).toBe('.csv,text/csv');
     expect(element.textContent).toContain('Choose a CSV file');
   });
 
   it('asks for a JSON file once Lab B is chosen', () => {
-    radio('Lab B (JSON)').click();
+    radio('Lab B').click();
     fixture.detectChanges();
 
     expect(fileInput().accept).toBe('.json,application/json');
@@ -139,25 +151,42 @@ describe('LabImportPage', () => {
     req.flush(summary);
     await settle();
 
-    expect(element.querySelector('h3')?.textContent).toContain(
-      'Summary of lab-a.csv',
-    );
+    // TC-18: the results section's heading is "Import finished".
+    expectSummaryOf('lab-a.csv');
     expect(counts()).toEqual({
       Accepted: '8',
       Duplicates: '1',
       Rejected: '2',
     });
+    // TC-20: the quotes are removed, and the value is highlighted.
     expect(cells()).toEqual([
-      ['10', 'Unknown test code "CRP"'],
-      ['12', 'Value "haemolysed" is not a number'],
+      ['10', 'Unknown test code CRP'],
+      ['12', 'Value haemolysed is not a number'],
     ]);
+    expect(
+      [...element.querySelectorAll('tbody mark.flagged')].map(
+        (mark) => mark.textContent,
+      ),
+    ).toEqual(['CRP', 'haemolysed']);
     expect(element.querySelector('[role="status"]')?.textContent).toContain(
       'Import finished.',
     );
   });
 
+  it('shows a reason with no quoted value unchanged', async () => {
+    await importExample('lab-a.csv', 'csv');
+    httpTesting.expectOne('/api/labs/lab-a/import').flush({
+      ...summary,
+      rejected: [{ row: 3, reason: 'Expected 8 columns, found 5' }],
+    });
+    await settle();
+
+    expect(cells()).toEqual([['3', 'Expected 8 columns, found 5']]);
+    expect(element.querySelector('tbody mark')).toBeNull();
+  });
+
   it("uses Lab B's example file when Lab B is chosen", async () => {
-    radio('Lab B (JSON)').click();
+    radio('Lab B').click();
     fixture.detectChanges();
 
     await importExample('lab-b.json', '[]');
@@ -177,9 +206,8 @@ describe('LabImportPage', () => {
     req.flush({ ...summary, rejected: [] });
     await settle();
 
-    expect(element.querySelector('h3')?.textContent).toContain(
-      'Summary of results.csv',
-    );
+    // TC-18
+    expectSummaryOf('results.csv');
     expect(counts()['Rejected']).toBe('0');
     expect(element.querySelector('table')).toBeNull();
   });
@@ -191,7 +219,10 @@ describe('LabImportPage', () => {
     fixture.detectChanges();
 
     expect(fileInput().value).toBe('');
-    expect(element.textContent).toContain('Using the example file for Lab A.');
+    // TC-21: the file field shows the example file.
+    const field = element.querySelector('ehr-file-field');
+    expect(field?.textContent).toContain('lab-a.csv');
+    expect(field?.textContent).toContain('Example file for Lab A');
   });
 
   it('ignores Import while an import is in flight', async () => {

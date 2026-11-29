@@ -22,8 +22,9 @@ test.describe('Lab result import', () => {
   // The API keeps results while it runs, so an earlier run may already have
   // imported the example. Importing it again always gives the same summary.
   for (const { lab, results, rejected, patient, observations } of [
+    // TC-16: the segments are labelled "Lab A" and "Lab B".
     {
-      lab: 'Lab A (CSV)',
+      lab: 'Lab A',
       // 8 accepted and 1 duplicate the first time.
       results: 9,
       rejected: 6,
@@ -32,7 +33,7 @@ test.describe('Lab result import', () => {
       observations: ['7.9 mmol/L', '58 mmol/mol', '5.1 mmol/L'],
     },
     {
-      lab: 'Lab B (JSON)',
+      lab: 'Lab B',
       // 7 accepted and 1 duplicate the first time.
       results: 8,
       rejected: 6,
@@ -47,7 +48,8 @@ test.describe('Lab result import', () => {
       await importExample(page, lab);
 
       // Accepted, duplicates, rejected.
-      const summary = page.getByRole('region', { name: /^Summary of/ });
+      // TC-19: the results region is named by its "Import finished" heading.
+      const summary = page.getByRole('region', { name: 'Import finished' });
       await expect(summary.getByRole('definition')).toHaveText([
         '0',
         String(results),
