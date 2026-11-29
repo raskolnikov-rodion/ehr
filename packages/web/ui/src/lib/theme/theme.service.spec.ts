@@ -1,4 +1,3 @@
-import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { THEME_STORAGE_KEY, ThemeService } from './theme.service';
 
@@ -120,18 +119,5 @@ describe('ThemeService', () => {
 
     expect(theme.theme()).toBe('dark');
     expect(htmlTheme()).toBe('dark');
-  });
-
-  it('leaves the document alone on the server', () => {
-    TestBed.configureTestingModule({
-      providers: [{ provide: PLATFORM_ID, useValue: 'server' }],
-    });
-    const theme = TestBed.inject(ThemeService);
-
-    theme.toggle();
-
-    expect(theme.theme()).toBe('dark');
-    expect(htmlTheme()).toBeNull();
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
   });
 });

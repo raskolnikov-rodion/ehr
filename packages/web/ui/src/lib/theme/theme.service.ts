@@ -1,11 +1,5 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import {
-  DestroyRef,
-  inject,
-  Injectable,
-  PLATFORM_ID,
-  signal,
-} from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 
@@ -40,11 +34,9 @@ function isTheme(value: unknown): value is Theme {
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly root = inject(DOCUMENT).documentElement;
-  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly storage = this.browser ? getLocalStorage() : undefined;
-  private readonly media = this.browser
-    ? globalThis.matchMedia?.(DARK_QUERY)
-    : undefined;
+  private readonly storage = getLocalStorage();
+  /** Missing where `matchMedia` is unsupported, such as jsdom. */
+  private readonly media = globalThis.matchMedia?.(DARK_QUERY);
 
   private readonly current = signal<Theme>(this.saved() ?? this.device());
   readonly theme = this.current.asReadonly();
@@ -78,7 +70,7 @@ export class ThemeService {
   }
 
   private apply(theme: Theme): void {
-    if (this.browser) this.root.setAttribute('data-theme', theme);
+    this.root.setAttribute('data-theme', theme);
   }
 
   private saved(): Theme | null {
