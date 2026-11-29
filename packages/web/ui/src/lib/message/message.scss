@@ -1,0 +1,45 @@
+// SPEC §4 Inline message and field error.
+.ehr-message {
+  display: flex;
+  gap: var(--space-300);
+  align-items: flex-start;
+  padding: var(--space-300) var(--space-400);
+  color: var(--color-text-primary);
+  background: var(--color-info-bg);
+  border-radius: var(--radius-control);
+
+  > .ehr-message-icon {
+    // Centre the 16px icon on the first line of text.
+    margin-block-start: calc((1lh - 16px) / 2);
+    color: var(--color-info);
+  }
+
+  &[data-tone='error'] {
+    background: var(--color-error-bg);
+
+    > .ehr-message-icon {
+      color: var(--color-error);
+    }
+  }
+
+  &[data-tone='success'] {
+    background: var(--color-success-bg);
+
+    > .ehr-message-icon {
+      color: var(--color-success);
+    }
+  }
+}
+
+.ehr-message-text {
+  min-inline-size: 0;
+}
+
+.ehr-field-error {
+  display: flex;
+  gap: calc(var(--space-100) * 1.5);
+  align-items: center;
+  margin-block-start: calc(var(--space-100) * 1.5);
+  font-size: var(--font-size-300);
+  color: var(--color-error);
+}

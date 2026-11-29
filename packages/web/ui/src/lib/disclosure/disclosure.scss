@@ -1,0 +1,72 @@
+// SPEC §4 Disclosure panel: the panel look, with no padding of its own.
+.ehr-disclosure {
+  --ehr-panel-padding: var(--space-400);
+
+  min-inline-size: 0;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-panel);
+
+  @media (width >= 768px) {
+    --ehr-panel-padding: var(--space-500);
+  }
+
+  > summary {
+    display: flex;
+    gap: calc(var(--space-100) * 2.5);
+    align-items: center;
+    min-block-size: 56px;
+    padding: 0 var(--ehr-panel-padding);
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-panel);
+
+    @media (width >= 768px) {
+      min-block-size: 64px;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--color-hover-overlay);
+    }
+  }
+
+  &[open] > summary {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
+
+.ehr-disclosure-chevron {
+  color: var(--color-text-secondary);
+  transition: rotate 120ms;
+
+  .ehr-disclosure[open] > summary > & {
+    rotate: 90deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.ehr-disclosure-body {
+  padding: 0 var(--ehr-panel-padding) var(--ehr-panel-padding);
+}
+
+.ehr-disclosure-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--space-400);
+
+  > p {
+    font-size: var(--font-size-300);
+    color: var(--color-text-muted);
+  }
+}

@@ -1,0 +1,33 @@
+// SPEC §4 Panel and section heading.
+.ehr-panel {
+  --ehr-panel-padding: var(--space-400);
+
+  min-inline-size: 0;
+  padding: var(--ehr-panel-padding);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-panel);
+
+  @media (width >= 768px) {
+    --ehr-panel-padding: var(--space-500);
+  }
+
+  // Children pad themselves with --ehr-panel-padding.
+  &.ehr-panel-flush {
+    padding: 0;
+  }
+}
+
+.ehr-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200) var(--space-300);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--space-400);
+}
+
+.ehr-section-meta {
+  font-size: var(--font-size-300);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,50 @@
+// SPEC §4 Allergy alert.
+.ehr-allergy-alert {
+  display: flex;
+  gap: var(--space-300);
+  align-items: flex-start;
+  padding: var(--space-400);
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-control);
+
+  &[data-tone='neutral'] {
+    color: var(--color-text-secondary);
+    background: var(--color-bg-muted);
+  }
+}
+
+.ehr-allergy-alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  min-inline-size: 0;
+
+  // The "Allergies" label.
+  > :is(h2, h3, h4) {
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  > :is(ul, p) {
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+
+  // The allergies, inline and comma-separated. The commas are CSS only, so
+  // each item's text is just the allergy.
+  > ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+
+    > li:not(:last-child)::after {
+      white-space: pre;
+      content: ', ';
+    }
+  }
+}
