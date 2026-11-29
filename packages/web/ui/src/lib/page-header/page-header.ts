@@ -19,7 +19,7 @@ export interface PageTitleName {
   readonly givenName: string;
 }
 
-/** What the shell's header shows for the current page (SPEC §3). */
+/** What the shell's header shows for the current page. */
 export interface PageHeading {
   /** The desktop top bar's title, or the breadcrumb's last item. */
   readonly title: string | PageTitleName;

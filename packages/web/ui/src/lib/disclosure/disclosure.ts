@@ -18,9 +18,8 @@ import { StyleLoader } from '../style-loader';
 export class DisclosureStyles {}
 
 /**
- * Styles a native `<details>` as a collapsible panel (SPEC §4 Disclosure
- * panel). The browser keeps handling the keyboard, the open state and the
- * `toggle` event.
+ * Styles a native `<details>` as a collapsible panel. The browser keeps
+ * handling the keyboard, the open state and the `toggle` event.
  *
  *     <details ehrDisclosure (toggle)="…">
  *       <summary>

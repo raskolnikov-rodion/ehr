@@ -8,7 +8,7 @@ import {
 
 /**
  * A tooltip to the right of a button or link, shown on hover and on keyboard
- * focus; Escape hides it (SPEC §4 Tooltip).
+ * focus; Escape hides it.
  *
  * It repeats the trigger's accessible name, so it is `aria-hidden` and never
  * announced twice. Give the trigger its own `aria-label`.

@@ -14,7 +14,7 @@ export type ChipTone = 'neutral' | 'blue' | 'teal' | 'amber' | 'red' | 'green';
 /** `sm` is the 22px role chip in timelines. */
 export type ChipSize = 'md' | 'sm';
 
-/** A small pill of text (SPEC §4 Chip). */
+/** A small pill of text. */
 @Component({
   selector: 'ehr-chip',
   template: '<ng-content />',
@@ -33,7 +33,7 @@ export class Chip {
 }
 
 /**
- * The amber "Demo" pill with a dot before its text (SPEC §4 Demo pill).
+ * The amber "Demo" pill with a dot before its text.
  *
  *     <ehr-demo-pill>Demo environment</ehr-demo-pill>
  */
@@ -49,7 +49,7 @@ export class DemoPill {}
 
 /**
  * A count beside a heading. It's `aria-hidden`: announce the number another
- * way, such as the page's status region (SPEC §4 Count).
+ * way, such as the page's status region.
  */
 @Component({
   selector: 'ehr-count',

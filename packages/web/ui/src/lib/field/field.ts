@@ -23,7 +23,7 @@ export type FieldInputVariant = 'default' | 'soft';
 })
 export class FieldStyles {}
 
-/** A field's label, 6px above it (SPEC §4 Text field). */
+/** A field's label, 6px above it. */
 @Directive({
   selector: 'label[ehrLabel]',
   host: { class: 'ehr-label' },
@@ -35,7 +35,7 @@ export class FieldLabel {
 }
 
 /**
- * Styles a native text or search input (SPEC §4 Text field). An input with
+ * Styles a native text or search input. An input with
  * `aria-invalid="true"` gets the error border.
  *
  *     <label ehrLabel for="drug">Drug</label>
@@ -54,7 +54,7 @@ export class FieldInput {
 }
 
 /**
- * Puts a search icon inside the input it wraps (SPEC §4 Search field).
+ * Puts a search icon inside the input it wraps.
  * `softOnMobile` switches to the soft variant below 768px.
  *
  *     <ehr-search-field softOnMobile>

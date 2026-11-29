@@ -1,6 +1,6 @@
 # @org/ui
 
-The EHR redesign's shared components (SPEC §4). Features use these rather than copying looks into their own stylesheets.
+The EHR redesign's shared components. Features use these rather than copying looks into their own stylesheets.
 
 ## Conventions
 
@@ -38,4 +38,4 @@ Each component's doc comment has a full usage example.
 
 ## Tests
 
-`nx test ui`. Every component has an axe check in both themes. jsdom can't compute colours, and this setup doesn't load component stylesheets, so contrast and the rendered look are checked in a real browser (PLAN T5).
+`nx test ui`. Every component has an axe check in both themes. jsdom can't compute colours, and this setup doesn't load component stylesheets, so contrast and the rendered look are checked in a real browser.

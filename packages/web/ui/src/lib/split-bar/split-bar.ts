@@ -16,8 +16,8 @@ export interface SplitSegment {
 }
 
 /**
- * A bar split by count, with a legend `<dl>` that carries the numbers (SPEC §4
- * Split bar with legend). The bar is `aria-hidden`; each legend pair is a
+ * A bar split by count, with a legend `<dl>` that carries the numbers. The
+ * bar is `aria-hidden`; each legend pair is a
  * `<div>` holding its `<dt>` and `<dd>`.
  *
  *     <ehr-split-bar [segments]="[

@@ -19,7 +19,7 @@ import { StyleLoader } from '../style-loader';
 export class SegmentedControlStyles {}
 
 /**
- * Styles a group of native radios as segments (SPEC §4 Segmented control).
+ * Styles a group of native radios as segments.
  * Each radio sits inside its label as an invisible layer over the whole
  * segment, so it stays the click target and arrow keys work natively. Put a
  * hint, such as the file format, in `ehr-segment-hint`.
@@ -46,8 +46,8 @@ export class SegmentedControl {
 }
 
 /**
- * A numbered step title, as the `<legend>` of the step's fieldset (SPEC §4
- * Step label). The number is `aria-hidden`, so the group's name is the title.
+ * A numbered step title, as the `<legend>` of the step's fieldset. The
+ * number is `aria-hidden`, so the group's name is the title.
  */
 @Component({
   selector: 'legend[ehrStepLabel]',

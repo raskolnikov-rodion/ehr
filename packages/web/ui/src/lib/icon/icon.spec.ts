@@ -22,7 +22,7 @@ describe('Icon', () => {
     return { fixture, icon, svg: icon.querySelector('svg') as SVGElement };
   }
 
-  it('has all 20 icons from the handoff', () => {
+  it('has all 20 icons', () => {
     expect(Object.keys(ICONS)).toHaveLength(20);
   });
 

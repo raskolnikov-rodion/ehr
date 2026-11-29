@@ -10,7 +10,7 @@ import { Icon } from '../icon/icon';
 import { StyleLoader } from '../style-loader';
 
 /**
- * A file row around a native file input (SPEC §4 File field).
+ * A file row around a native file input.
  *
  * The projected input keeps its `id`, `accept`, label and
  * `aria-describedby`, and stays the control keyboard and screen reader users

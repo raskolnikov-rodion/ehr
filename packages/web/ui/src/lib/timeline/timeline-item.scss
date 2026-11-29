@@ -1,4 +1,4 @@
-// SPEC §4 Timeline item.
+// Timeline item.
 :is(ol, ul):has(> .ehr-timeline-item) {
   list-style: none;
 }

@@ -8,7 +8,7 @@ import {
 
 /**
  * A surface with a border and rounded corners, on the element that carries
- * the content's semantics (SPEC §4 Panel).
+ * the content's semantics.
  *
  *     <section ehrPanel aria-labelledby="observations-heading">…</section>
  *     <div ehrPanel flush>…</div>  <!-- no padding: children pad themselves -->
@@ -30,7 +30,7 @@ export class Panel {
 
 /**
  * The row above a panel's content: the heading on the left, and meta text or
- * a small button on the right (SPEC §4 Section heading). Mark meta text with
+ * a small button on the right. Mark meta text with
  * `ehr-section-meta`.
  *
  *     <div ehrSectionHeading>

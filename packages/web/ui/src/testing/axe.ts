@@ -4,7 +4,7 @@ import { axe } from 'vitest-axe';
 /**
  * Runs axe with the page in each theme. jsdom can't compute colours, so this
  * catches structure and naming problems only; contrast is checked in a real
- * browser (PLAN T5).
+ * browser.
  */
 export async function expectAccessibleInBothThemes(
   element: Element,

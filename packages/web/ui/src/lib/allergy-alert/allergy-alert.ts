@@ -10,7 +10,7 @@ import { Icon } from '../icon/icon';
 export type AllergyAlertTone = 'alert' | 'neutral';
 
 /**
- * The allergies box in the profile (SPEC §4 Allergy alert). Use it on the
+ * The allergies box in the profile. Use it on the
  * existing region, so it stays a region named by its heading; the heading is
  * the "Allergies" label, and the allergies stay a list, shown comma-separated.
  * Never hide the box: with none recorded, use the neutral tone.

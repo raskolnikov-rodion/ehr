@@ -1,5 +1,5 @@
 /**
- * The redesign's icons (handoff `assets/icons/`): a 24-unit grid, round caps
+ * The app's icons: a 24-unit grid, round caps
  * and joins, drawn in `currentColor`. Each icon is stored as path data only,
  * with lines, polylines, circles and rects converted to paths, so the
  * `ehr-icon` component renders them without `innerHTML`.
@@ -104,5 +104,5 @@ export const ICONS = {
 
 export type IconName = keyof typeof ICONS;
 
-/** The sizes the design uses, in px (SPEC §5). */
+/** The sizes the design uses, in px. */
 export type IconSize = 12 | 14 | 16 | 18 | 20 | 24;
