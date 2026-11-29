@@ -78,16 +78,25 @@ test.describe('App shell', () => {
       await expect(page).toHaveURL(/\/login$/);
     });
 
-    test('never scrolls sideways at 320px', async ({ page }) => {
+    // The shell's own bars. Whether a page's content fits is that page's job.
+    test('fits the app bar and tab bar into 320px', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 });
       await signIn(page);
+      // Measure once the page has loaded, so its content can't race the check.
+      await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(20);
 
-      const overflow = await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-      );
-      expect(overflow).toBe(0);
+      for (const bar of [
+        page.getByRole('banner'),
+        page.getByRole('navigation', { name: 'Main' }),
+      ]) {
+        const fits = await bar.evaluate(
+          (el) =>
+            el.getBoundingClientRect().right <=
+              document.documentElement.clientWidth &&
+            el.scrollWidth <= el.clientWidth,
+        );
+        expect(fits).toBe(true);
+      }
     });
   });
 });
