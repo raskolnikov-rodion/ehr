@@ -135,28 +135,28 @@ describe('MedicationOrders', () => {
       expect(
         [...element.querySelectorAll('th')].map((th) => th.textContent?.trim()),
       ).toEqual([
-        'Ordered',
         'Drug',
         'Dose',
         'Route',
         'Frequency',
+        'Ordered',
         'Ordered by',
       ]);
       expect(rows()).toEqual([
         [
-          '28 Nov 2026, 09:30',
           'Ibuprofen',
           '1 g',
           'Oral',
           'Four times daily',
+          '28 Nov 2026, 09:30',
           'Dr Nathan Harrison',
         ],
         [
-          '28 Nov 2026, 09:30',
           'Paracetamol',
           '1 g',
           'Oral',
           'Four times daily',
+          '28 Nov 2026, 09:30',
           'Dr Nathan Harrison',
         ],
       ]);
@@ -207,7 +207,7 @@ describe('MedicationOrders', () => {
     });
 
     it('is shown to a doctor', () => {
-      expect(text('form h4')).toBe('Place an order');
+      expect(text('form h3')).toBe('Place an order');
       expect(
         [...element.querySelectorAll('form label')].map((l) =>
           l.textContent?.trim(),
