@@ -14,7 +14,7 @@ test.describe('Lab result import', () => {
       .getByRole('button', { name: 'Sign in as Dr Nathan Harrison — doctor' })
       .click();
     await expect(page).toHaveURL(/\/patients$/);
-    // TC-17: the nav link is now "Lab results".
+    // The nav link is now "Lab results".
     await page.getByRole('link', { name: 'Lab results' }).click();
     await expect(page).toHaveURL(/\/labs\/import$/);
   });
@@ -22,7 +22,7 @@ test.describe('Lab result import', () => {
   // The API keeps results while it runs, so an earlier run may already have
   // imported the example. Importing it again always gives the same summary.
   for (const { lab, results, rejected, patient, observations } of [
-    // TC-16: the segments are labelled "Lab A" and "Lab B".
+    // The segments are labelled "Lab A" and "Lab B".
     {
       lab: 'Lab A',
       // 8 accepted and 1 duplicate the first time.
@@ -48,7 +48,7 @@ test.describe('Lab result import', () => {
       await importExample(page, lab);
 
       // Accepted, duplicates, rejected.
-      // TC-19: the results region is named by its "Import finished" heading.
+      // The results region is named by its "Import finished" heading.
       const summary = page.getByRole('region', { name: 'Import finished' });
       await expect(summary.getByRole('definition')).toHaveText([
         '0',

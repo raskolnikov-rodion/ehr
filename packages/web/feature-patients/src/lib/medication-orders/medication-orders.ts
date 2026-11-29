@@ -35,7 +35,7 @@ import { firstValueFrom } from 'rxjs';
 
 type OrderField = keyof NewMedicationOrder;
 
-// Plain text, as the API takes them: no drug lookup (PLAN D8).
+// Plain text, as the API takes them: no drug lookup.
 const FIELDS: readonly {
   key: OrderField;
   label: string;

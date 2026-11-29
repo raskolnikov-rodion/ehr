@@ -15,8 +15,8 @@ export interface FlaggedPart {
 }
 
 /**
- * Splits a rejection reason at its first quoted value and drops the quotes
- * (PLAN D6, TC-20). A reason with no quoted value comes back whole.
+ * Splits a rejection reason at its first quoted value and drops the quotes.
+ * A reason with no quoted value comes back whole.
  *
  *     splitFlagged('Value "haemolysed" is not a number')
  *     // [{ text: 'Value ', flagged: false },

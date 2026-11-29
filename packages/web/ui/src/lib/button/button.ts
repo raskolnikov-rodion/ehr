@@ -23,7 +23,7 @@ export class ButtonStyles {}
 
 /**
  * Styles a native `<button>` or `<a>` as a button, so forms, focus and tests
- * keep working with the native element (SPEC §4 Button).
+ * keep working with the native element.
  *
  *     <button type="submit" ehrButton="primary">Place order</button>
  *     <button type="button" ehrButton size="sm">Refresh</button>

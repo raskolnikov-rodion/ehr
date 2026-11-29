@@ -151,14 +151,14 @@ describe('LabImportPage', () => {
     req.flush(summary);
     await settle();
 
-    // TC-18: the results section's heading is "Import finished".
+    // The results section's heading is "Import finished".
     expectSummaryOf('lab-a.csv');
     expect(counts()).toEqual({
       Accepted: '8',
       Duplicates: '1',
       Rejected: '2',
     });
-    // TC-20: the quotes are removed, and the value is highlighted.
+    // The quotes are removed, and the value is highlighted.
     expect(cells()).toEqual([
       ['10', 'Unknown test code CRP'],
       ['12', 'Value haemolysed is not a number'],
@@ -206,7 +206,6 @@ describe('LabImportPage', () => {
     req.flush({ ...summary, rejected: [] });
     await settle();
 
-    // TC-18
     expectSummaryOf('results.csv');
     expect(counts()['Rejected']).toBe('0');
     expect(element.querySelector('table')).toBeNull();
@@ -219,7 +218,7 @@ describe('LabImportPage', () => {
     fixture.detectChanges();
 
     expect(fileInput().value).toBe('');
-    // TC-21: the file field shows the example file.
+    // The file field shows the example file.
     const field = element.querySelector('ehr-file-field');
     expect(field?.textContent).toContain('lab-a.csv');
     expect(field?.textContent).toContain('Example file for Lab A');

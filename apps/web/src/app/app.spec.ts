@@ -77,7 +77,7 @@ describe('App', () => {
   describe('signed out', () => {
     beforeEach(render);
 
-    // TC-1: each page owns its h1; the shell shows the brand.
+    // Each page owns its h1; the shell shows the brand.
     it('renders the EHR brand', () => {
       expect(element.querySelector('header')?.textContent).toContain('EHR');
       expect(element.querySelector('h1')).toBeNull();
@@ -91,7 +91,7 @@ describe('App', () => {
       expect(element.querySelector('header button')).toBeNull();
     });
 
-    // TC-2: the main nav sits outside the header.
+    // The main nav sits outside the header.
     it('shows no navigation', () => {
       expect(mainNav()).toBeNull();
     });
@@ -113,7 +113,7 @@ describe('App', () => {
       expect(header).toContain('nurse');
     });
 
-    // TC-3: the nav is outside the header, and the lab link is "Lab results".
+    // The nav is outside the header, and the lab link is "Lab results".
     it('links to the patient list and the lab import page', () => {
       const links = [
         ...element.querySelectorAll<HTMLAnchorElement>(
@@ -127,7 +127,7 @@ describe('App', () => {
       ]);
     });
 
-    // TC-4: one button at every width; CSS moves it, never duplicates it.
+    // One button at every width; CSS moves it, never duplicates it.
     it('has exactly one Log out button, in the header', () => {
       expect(logOutButtons()).toHaveLength(1);
       expect(logOutButtons()[0].closest('header')).toBeTruthy();
@@ -136,7 +136,7 @@ describe('App', () => {
     it('logs out and navigates to /login without waiting for the API', async () => {
       const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
 
-      // TC-4: find Log out by its text.
+      // Find Log out by its text.
       logOutButtons()[0].click();
       const logoutRequest = TestBed.inject(HttpTestingController).expectOne(
         '/api/auth/logout',

@@ -33,7 +33,7 @@ describe('LoginPage', () => {
 
   const buttons = () => Array.from(element.querySelectorAll('button'));
 
-  // TC-7: the cards' accessible names are the old labels; their visible text
+  // The cards' accessible names are the old labels; their visible text
   // shows the name and the role.
   it('shows one button per demo user', () => {
     expect(buttons().map((b) => b.getAttribute('aria-label'))).toEqual([

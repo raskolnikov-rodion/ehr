@@ -19,7 +19,7 @@ import {
 } from '@org/ui';
 
 /**
- * The banner (SPEC §3). Signed in: the top bar on desktop (the page's title or
+ * The banner. Signed in: the top bar on desktop (the page's title or
  * breadcrumb, the Demo pill, the user and Log out) and the app bar on mobile
  * (the logo or a back arrow, the page's mobile title, Demo and initials).
  * Signed out: the EHR lockup and the "Demo environment" pill.

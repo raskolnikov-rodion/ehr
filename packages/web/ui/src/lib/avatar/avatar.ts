@@ -30,7 +30,7 @@ export function userInitials(name: string): string {
 
 /**
  * A circle of initials. Always `aria-hidden`: the name it stands for is
- * written next to it (SPEC §4 Avatar).
+ * written next to it.
  */
 @Component({
   selector: 'ehr-avatar',

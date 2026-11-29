@@ -17,7 +17,7 @@ const ICON_FOR: Record<MessageTone, IconName | null> = {
 };
 
 /**
- * An inline message inside the panel it belongs to (SPEC §4 Inline message).
+ * An inline message inside the panel it belongs to.
  * Put it on the existing alert or status element, so its role and text stay:
  *
  *     <p role="alert" ehrMessage="error">Could not load patients. …</p>

@@ -20,7 +20,7 @@ import { StyleLoader } from '../style-loader';
 export class TableStyles {}
 
 /**
- * Styles a native data table (SPEC §4 Data table). Wrap it in
+ * Styles a native data table. Wrap it in
  * `ehr-table-scroll` so a wide table scrolls inside its panel, never the page.
  *
  *     <div class="ehr-table-scroll">

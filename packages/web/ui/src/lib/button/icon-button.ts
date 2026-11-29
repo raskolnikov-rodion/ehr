@@ -22,7 +22,7 @@ export type IconButtonTone = 'default' | 'chrome';
 export class IconButtonStyles {}
 
 /**
- * A 44px round button holding only an icon (SPEC §4 Icon button). The label
+ * A 44px round button holding only an icon. The label
  * is required: it becomes the `aria-label`.
  *
  *     <a routerLink="/patients" ehrIconButton label="Back to patients">
