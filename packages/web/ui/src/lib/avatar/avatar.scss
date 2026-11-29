@@ -34,4 +34,10 @@
     color: var(--color-secondary-900);
     background: var(--color-secondary-100);
   }
+
+  // On the dark rail: the chrome text colour, on a 14% wash of it.
+  &[data-tone='chrome'] {
+    color: var(--color-chrome-text);
+    background: color-mix(in srgb, var(--color-chrome-text) 14%, transparent);
+  }
 }

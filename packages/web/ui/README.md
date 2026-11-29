@@ -19,7 +19,7 @@ The EHR redesign's shared components (SPEC §4). Features use these rather than 
 | Icon button            | `<button ehrIconButton label="…" tone="chrome">`                                                                                                                      |
 | Tooltip                | `<button … ehrTooltip="Same text as the aria-label">`                                                                                                                 |
 | Chip, Demo pill, count | `<ehr-chip tone="blue" size="sm">`, `<ehr-demo-pill>`, `<ehr-count>` (`aria-hidden`)                                                                                  |
-| Avatar                 | `<ehr-avatar initials="NH" [size]="72" tone="teal" />` (`aria-hidden`)                                                                                                |
+| Avatar                 | `<ehr-avatar initials="NH" [size]="72" tone="teal\|chrome" />` (`aria-hidden`); `userInitials(name)`                                                                  |
 | Panel                  | `<section ehrPanel>`, or `flush` for no padding; `ehrSectionHeading` with `.ehr-section-meta`                                                                         |
 | Messages               | `<p role="alert" ehrMessage="error">`, `<p id="…-error" ehrFieldError>`                                                                                               |
 | Fields                 | `<label ehrLabel>`, `<input ehrInput variant="soft">`, `<ehr-search-field softOnMobile>`                                                                              |
