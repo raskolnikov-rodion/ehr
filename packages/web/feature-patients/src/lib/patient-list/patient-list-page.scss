@@ -1,55 +1,190 @@
+// SCREENS §2 Patients. Mobile first: the title is visually hidden, the search
+// and status sit on the page, and the table shows card rows in its own
+// surface. From 768px the title shows and everything sits in one panel.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+}
+
+// Hidden on mobile, where the app bar shows the title; still in the DOM.
+.patient-intro {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.patient-lead {
+  margin-block-start: var(--space-200);
+  color: var(--color-text-secondary);
+}
+
+// On mobile the panel lends its surface to the table alone.
 .patient-list {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 1.5rem;
+  --ehr-panel-padding: 0;
+
+  background: none;
+  border: 0;
 }
 
-.patient-search {
-  display: grid;
-  gap: 0.25rem;
-  max-width: 24rem;
-  margin-top: 1rem;
+.patient-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
 }
 
-.patient-search input {
-  padding: 0.5rem 0.75rem;
-  font-size: 1rem;
+.patient-search label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .patient-status {
-  margin: 1rem 0 0.5rem;
-  color: #555;
+  font-size: var(--font-size-300);
+  color: var(--color-text-muted);
 }
 
 .patient-error {
-  color: #b00020;
+  margin-block-start: var(--space-400);
 }
 
-.patient-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
+.patient-table-scroll {
+  margin-block-start: var(--space-300);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-panel);
 }
 
-.patient-table th,
-.patient-table td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
+.patient-surname {
+  text-transform: uppercase;
 }
 
-/* The name link is stretched over the whole row, so the row is clickable. */
-.patient-table tbody tr {
-  position: relative;
+// Card rows: the avatar and chevron sit in the row's padding, and the name
+// sits above a meta line that wraps between its values.
+@media (width < 768px) {
+  .patient-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-100) 0;
+    align-items: baseline;
+    padding-inline: calc(var(--space-400) + 36px + var(--space-300))
+      calc(var(--space-400) + 18px + var(--space-300));
+  }
+
+  .patient-name-cell {
+    flex-basis: 100%;
+  }
+
+  .patient-avatar,
+  .patient-chevron {
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+
+  .patient-avatar {
+    inset-inline-start: var(--space-400);
+  }
+
+  .patient-chevron {
+    inset-inline-end: var(--space-400);
+    color: var(--color-text-muted);
+  }
+
+  .patient-table td:not(.patient-name-cell) {
+    font-size: var(--font-size-300);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  // "[NHS] · [DOB] · [age]y": the separators and unit are decoration, as
+  // the hidden header row already names each value. Only the NHS number and
+  // date are Mono.
+  .patient-table td:nth-child(n + 3)::before {
+    padding-inline: var(--space-100);
+    font-family: var(--font-family-body);
+    content: '·' / '';
+  }
+
+  .patient-table .patient-age {
+    font-family: var(--font-family-body);
+  }
+
+  .patient-age::after {
+    content: 'y' / '';
+  }
 }
 
-.patient-table tbody tr:hover,
-.patient-table tbody tr:focus-within {
-  background: #eef4fa;
-}
+@media (width >= 768px) {
+  :host {
+    gap: var(--space-500);
+  }
 
-.patient-table a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+  .patient-intro {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .patient-list {
+    --ehr-panel-padding: var(--space-500);
+
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .patient-tools {
+    flex-direction: row;
+    gap: var(--space-500);
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .patient-search {
+    flex: 1;
+    max-inline-size: 30rem;
+
+    label {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+  }
+
+  .patient-status {
+    text-align: end;
+  }
+
+  // The table runs to the panel's edges and bottom, under a rule.
+  .patient-table-scroll {
+    margin-block: var(--space-400) calc(var(--ehr-panel-padding) * -1);
+    background: none;
+    border: 0;
+    border-block-start: 1px solid var(--color-border-light);
+    border-radius: 0;
+  }
+
+  .patient-avatar {
+    inline-size: 32px;
+    block-size: 32px;
+    margin-inline-end: var(--space-300);
+    font-size: var(--font-size-200);
+  }
+
+  .patient-chevron {
+    display: none;
+  }
 }

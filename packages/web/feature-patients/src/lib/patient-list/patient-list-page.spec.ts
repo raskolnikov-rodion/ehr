@@ -50,9 +50,13 @@ describe('PatientListPage', () => {
     settle();
   }
 
+  // TC-8: the first cell also holds the aria-hidden initials avatar, so its
+  // value is the name link's text.
   const rows = () =>
     Array.from(element.querySelectorAll('tbody tr')).map((tr) =>
-      Array.from(tr.querySelectorAll('td')).map((td) => td.textContent?.trim()),
+      Array.from(tr.querySelectorAll('td')).map((td, index) =>
+        (index === 0 ? td.querySelector('a') : td)?.textContent?.trim(),
+      ),
     );
   const status = () =>
     element.querySelector('[role="status"]')?.textContent?.trim();

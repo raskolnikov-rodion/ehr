@@ -1,46 +1,79 @@
-<section class="patient-list" aria-labelledby="patients-heading">
-  <h2 id="patients-heading">Patients</h2>
+<div class="patient-intro">
+  <h1 id="patients-heading">
+    Patients @if (state().status === 'loaded') {
+    <ehr-count>{{ rows().length }}</ehr-count>
+    }
+  </h1>
+  <p class="patient-lead">Choose a patient to open their record.</p>
+</div>
 
-  <div class="patient-search">
-    <label for="patient-search">Search by name or NHS number</label>
-    <input
-      #searchBox
-      id="patient-search"
-      type="search"
-      autocomplete="off"
-      [value]="search()"
-      (input)="search.set(searchBox.value)"
-    />
+<section ehrPanel class="patient-list" aria-labelledby="patients-heading">
+  <div class="patient-tools">
+    <div class="patient-search">
+      <label ehrLabel for="patient-search">Search by name or NHS number</label>
+      <ehr-search-field softOnMobile>
+        <input
+          #searchBox
+          ehrInput
+          id="patient-search"
+          type="search"
+          autocomplete="off"
+          placeholder="For example Ashworth or 999 000 0018"
+          [value]="search()"
+          (input)="search.set(searchBox.value)"
+        />
+      </ehr-search-field>
+    </div>
+
+    <!-- Only the status text is live; the sort note isn't announced. -->
+    <p class="patient-status">
+      <span role="status">{{ statusMessage() }}</span>
+      @if (rows().length) {<span>, sorted by surname A to Z</span>}
+    </p>
   </div>
 
-  <p class="patient-status" role="status">{{ statusMessage() }}</p>
-
   @if (state().status === 'error') {
-  <p class="patient-error" role="alert">
+  <p class="patient-error" role="alert" ehrMessage="error">
     Could not load patients. Please try again.
   </p>
   } @if (rows().length) {
-  <table class="patient-table" aria-labelledby="patients-heading">
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">NHS number</th>
-        <th scope="col">Date of birth</th>
-        <th scope="col">Age</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (row of rows(); track row.id) {
-      <tr>
-        <td>
-          <a [routerLink]="['/patients', row.id]">{{ row.name }}</a>
-        </td>
-        <td>{{ row.nhsNumber }}</td>
-        <td>{{ row.dateOfBirth | date: 'd MMM y' }}</td>
-        <td>{{ row.age }}</td>
-      </tr>
-      }
-    </tbody>
-  </table>
+  <div class="ehr-table-scroll patient-table-scroll">
+    <table
+      ehrTable
+      cards
+      class="patient-table"
+      aria-labelledby="patients-heading"
+    >
+      <thead>
+        <tr>
+          <th scope="col">Patient</th>
+          <th scope="col">NHS number</th>
+          <th scope="col">Date of birth</th>
+          <th scope="col" class="ehr-align-end">Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.id) {
+        <tr>
+          <td class="patient-name-cell">
+            <ehr-avatar class="patient-avatar" [initials]="row.initials" />
+            <a class="ehr-row-link" [routerLink]="['/patients', row.id]"
+              ><span class="patient-surname">{{ row.familyName }}</span>, {{
+              row.givenName }}</a
+            >
+            <ehr-icon
+              class="patient-chevron"
+              name="chevron-right"
+              [size]="18"
+            />
+          </td>
+          <td class="ehr-num">{{ row.nhsNumber }}</td>
+          <td class="ehr-date">{{ row.dateOfBirth | date: 'd MMM y' }}</td>
+          <td class="ehr-num ehr-align-end patient-age">{{ row.age }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
   }
 </section>
