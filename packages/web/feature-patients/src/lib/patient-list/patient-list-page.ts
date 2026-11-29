@@ -9,6 +9,7 @@ import {
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { PatientsService } from '@org/data';
+import { PageHeader } from '@org/ui';
 import type { Patient } from '@org/models';
 import {
   catchError,
@@ -38,6 +39,10 @@ type ListState =
 })
 export class PatientListPage {
   private readonly patients = inject(PatientsService);
+
+  constructor() {
+    inject(PageHeader).show({ title: 'Patients' });
+  }
   private readonly today = new Date();
 
   protected readonly search = signal('');
