@@ -11,6 +11,19 @@ Every screen works at desktop and mobile widths, in light and dark themes. The t
 - [Patient record](docs/features/patient-record.md): profile, allergies, observations, medication orders (doctors can place them, safely retried) and access history.
 - [Import lab results](docs/features/lab-import.md): import a Lab A CSV or Lab B JSON file and see what was accepted, skipped or rejected.
 
+## How to run locally
+
+You need Node.js 26.13.1 (the version in [.nvmrc](.nvmrc); run `nvm use` if you use nvm).
+
+```sh
+npm install
+npm start
+```
+
+`npm start` runs `nx serve web`, which also starts the API. Open http://localhost:4200. The web app forwards `/api` requests to the API on http://localhost:3333.
+
+To try lab imports, use the sample files in [fixtures/labs](fixtures/labs).
+
 ## Decisions
 
 Architecture decisions are recorded in [docs/ADR](docs/ADR):
