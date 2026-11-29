@@ -14,7 +14,8 @@ test.describe('Lab result import', () => {
       .getByRole('button', { name: 'Sign in as Dr Nathan Harrison — doctor' })
       .click();
     await expect(page).toHaveURL(/\/patients$/);
-    await page.getByRole('link', { name: 'Import lab results' }).click();
+    // TC-17: the nav link is now "Lab results".
+    await page.getByRole('link', { name: 'Lab results' }).click();
     await expect(page).toHaveURL(/\/labs\/import$/);
   });
 

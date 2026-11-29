@@ -1,0 +1,59 @@
+@if (user(); as user) {
+<!-- Mobile: the back arrow on child pages, otherwise the logo. -->
+@if (heading()?.back; as back) {
+<a class="back" ehrIconButton [routerLink]="back.link" [label]="back.label">
+  <ehr-icon name="arrow-left" [size]="20" />
+</a>
+} @else {
+<span class="logo" aria-hidden="true">
+  <ehr-icon name="pulse" [size]="18" />
+</span>
+}
+
+<!-- Desktop: the title, or a breadcrumb ending in it. Mobile: its own title. -->
+@if (heading(); as heading) {
+<!-- prettier-ignore -->
+<ng-template #title>@if (heading.name; as name) {<span class="surname">{{ name.familyName }}</span>, {{ name.givenName }}} @else { {{ heading.text }} }</ng-template>
+@if (heading.parents.length) {
+<nav class="title" aria-label="Breadcrumb">
+  @for (parent of heading.parents; track parent.link) {
+  <a [routerLink]="parent.link">{{ parent.label }}</a>
+  <ehr-icon name="chevron-right" [size]="14" />
+  }
+  <strong aria-current="page"
+    ><ng-container [ngTemplateOutlet]="title"
+  /></strong>
+</nav>
+} @else {
+<strong class="title"><ng-container [ngTemplateOutlet]="title" /></strong>
+}
+<span class="mobile-title">{{ heading.mobileTitle }}</span>
+}
+
+<ehr-demo-pill class="demo">Demo</ehr-demo-pill>
+<!-- On mobile, the initials stand in for the name and role on screen. -->
+<span class="who">
+  <span class="name">{{ user.name }}</span>&ngsp;<span class="role"
+    >{{ user.role }}</span
+  >
+</span>
+<ehr-avatar
+  class="avatar"
+  [initials]="initials()"
+  [size]="32"
+  [tone]="user.role === 'nurse' ? 'teal' : 'blue'"
+/>
+<!-- The only Log out button. On mobile, CSS moves it into the tab bar. -->
+<button type="button" class="logout" ehrButton size="sm" (click)="logout()">
+  <span class="logout-pip"><ehr-icon name="log-out" [size]="14" /></span>
+  Log out
+</button>
+} @else {
+<span class="lockup">
+  <span class="logo" aria-hidden="true">
+    <ehr-icon name="pulse" [size]="18" />
+  </span>
+  EHR
+</span>
+<ehr-demo-pill>Demo environment</ehr-demo-pill>
+}
