@@ -31,16 +31,20 @@ describe('LoginPage', () => {
     await fixture.whenStable();
   });
 
-  const buttons = () =>
-    Array.from(element.querySelectorAll('button')).map((b) =>
-      b.textContent?.trim(),
-    );
+  const buttons = () => Array.from(element.querySelectorAll('button'));
 
+  // TC-7: the cards' accessible names are the old labels; their visible text
+  // shows the name and the role.
   it('shows one button per demo user', () => {
-    expect(buttons()).toEqual([
+    expect(buttons().map((b) => b.getAttribute('aria-label'))).toEqual([
       'Sign in as Dr Nathan Harrison — doctor',
       'Sign in as Nurse Ariel Porter — nurse',
     ]);
+    const [doctor, nurse] = buttons().map((b) => b.textContent ?? '');
+    expect(doctor).toContain('Dr Nathan Harrison');
+    expect(doctor).toContain('doctor');
+    expect(nurse).toContain('Nurse Ariel Porter');
+    expect(nurse).toContain('nurse');
   });
 
   it('signs in as the chosen user and navigates to the patient list', async () => {
