@@ -40,7 +40,10 @@ test.describe('Patient details', () => {
       await expect(vitals.filter({ hasText: vital }).first()).toBeVisible();
     }
 
-    await page.getByRole('link', { name: 'Back to patients' }).click();
+    await page
+      .getByRole('navigation', { name: 'Breadcrumb' })
+      .getByRole('link', { name: 'Patients' })
+      .click();
     await expect(page).toHaveURL(/\/patients$/);
   });
 

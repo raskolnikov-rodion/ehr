@@ -1,86 +1,183 @@
-.orders-status {
-  color: #555;
+// SCREENS §3 Medication orders. The order form's layout follows the panel's
+// width, not the viewport's, as the panel shares the page with the profile.
+
+.orders {
+  container: orders / inline-size;
 }
 
-.orders-error {
-  color: #b00020;
+.orders-status,
+.orders-empty,
+.orders-sending {
+  color: var(--color-text-secondary);
 }
 
-.orders-table {
-  width: 100%;
-  margin-top: 0.5rem;
-  border-collapse: collapse;
-  background: #fff;
+.orders-drug {
+  font-weight: var(--font-weight-semibold);
 }
 
-.orders-table th,
-.orders-table td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
+// Mobile: each order is a card. "[Drug] [dose]", "[Route] · [Frequency]",
+// then "[ordered] · [ordered by]": the row's ::before and ::after break the
+// lines, and `order` puts the cells between them.
+@media (width < 768px) {
+  .orders > .orders-table-scroll.ehr-table-scroll {
+    margin-inline: 0;
+  }
+
+  .orders-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+  }
+
+  .orders-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-100) var(--space-200);
+    align-items: baseline;
+    background: var(--color-bg-muted);
+    border: 0;
+    border-radius: var(--radius-control);
+
+    &::before,
+    &::after {
+      flex-basis: 100%;
+      content: '';
+    }
+
+    &::before {
+      order: 1;
+    }
+
+    &::after {
+      order: 3;
+    }
+
+    td {
+      font-size: var(--font-size-300);
+      color: var(--color-text-secondary);
+    }
+
+    td:nth-child(-n + 2) {
+      font-size: var(--font-size-400);
+      color: var(--color-text-primary);
+    }
+
+    td:nth-child(n + 3) {
+      order: 2;
+    }
+
+    td:nth-child(n + 5) {
+      order: 4;
+    }
+
+    .orders-frequency::before,
+    .orders-by::before {
+      padding-inline-end: var(--space-200);
+      font-family: var(--font-family-body);
+      content: '·' / '';
+    }
+  }
 }
 
+// Place an order.
 .orders-form {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid #ccc;
-  border-radius: 0.25rem;
-  background: #fff;
+  gap: var(--space-300);
+  padding: var(--space-400);
+  margin-block-start: var(--space-400);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-control);
 }
 
 .orders-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 0.75rem 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-300);
 }
 
-.orders-field {
-  display: grid;
-  gap: 0.25rem;
-  align-content: start;
-}
-
-.orders-field label {
-  font-weight: 600;
-}
-
-.orders-field .orders-error {
-  font-size: 0.875rem;
+.orders-field[data-field='drug'],
+.orders-field[data-field='frequency'] {
+  grid-column: 1 / -1;
 }
 
 .orders-actions {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.orders-demo {
+  display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-200);
+  align-items: center;
 }
 
-.orders-actions button[aria-disabled='true'] {
-  cursor: progress;
-  opacity: 0.6;
+// Wide: the four fields and Place order on one row, their inputs aligned
+// whatever errors show under them; the demo row under it.
+@container orders (width >= 40rem) {
+  .orders-form {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) auto;
+    gap: 0 var(--space-300);
+  }
+
+  .orders-form h3,
+  .orders-demo {
+    grid-column: 1 / -1;
+  }
+
+  .orders-form h3 {
+    margin-block-end: var(--space-300);
+  }
+
+  .orders-fields,
+  .orders-actions {
+    display: contents;
+  }
+
+  .orders-field,
+  .orders-field[data-field] {
+    display: grid;
+    grid-row: 2 / span 3;
+    grid-column: auto;
+    grid-template-rows: subgrid;
+  }
+
+  .orders-place {
+    grid-row: 3;
+    grid-column: 5;
+    align-self: center;
+  }
+
+  .orders-demo {
+    grid-row: 5;
+    margin-block-start: var(--space-300);
+  }
 }
 
-.orders-simulate {
-  font-size: 0.875rem;
+// Outcome.
+.orders-outcome:empty {
+  display: none;
+}
+
+.orders-outcome,
+.orders-failed {
+  margin-block-start: var(--space-400);
 }
 
 .orders-simulated {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  margin-top: 0.5rem;
-}
+  gap: var(--space-200) var(--space-600);
+  margin-block-start: var(--space-300);
+  font-size: var(--font-size-300);
 
-.orders-simulated dt {
-  color: #555;
-  font-size: 0.875rem;
-}
+  dt {
+    color: var(--color-text-muted);
+  }
 
-.orders-simulated dd {
-  font-family: monospace;
-}
-
-.orders-outcome:empty {
-  display: none;
+  dd {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+  }
 }

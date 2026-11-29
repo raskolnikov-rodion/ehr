@@ -18,16 +18,33 @@ import {
   validate,
 } from '@angular/forms/signals';
 import { AuthService, OrdersService } from '@org/data';
+import {
+  Button,
+  Chip,
+  Count,
+  FieldError,
+  FieldInput,
+  FieldLabel,
+  InlineMessage,
+  Panel,
+  SectionHeading,
+  Table,
+} from '@org/ui';
 import type { MedicationOrder, NewMedicationOrder } from '@org/models';
 import { firstValueFrom } from 'rxjs';
 
 type OrderField = keyof NewMedicationOrder;
 
-const FIELDS: readonly { key: OrderField; label: string }[] = [
-  { key: 'drug', label: 'Drug' },
-  { key: 'dose', label: 'Dose' },
-  { key: 'route', label: 'Route' },
-  { key: 'frequency', label: 'Frequency' },
+// Plain text, as the API takes them: no drug lookup (PLAN D8).
+const FIELDS: readonly {
+  key: OrderField;
+  label: string;
+  placeholder: string;
+}[] = [
+  { key: 'drug', label: 'Drug', placeholder: 'e.g. Paracetamol' },
+  { key: 'dose', label: 'Dose', placeholder: 'e.g. 1 g' },
+  { key: 'route', label: 'Route', placeholder: 'e.g. Oral' },
+  { key: 'frequency', label: 'Frequency', placeholder: 'e.g. Twice daily' },
 ];
 
 const EMPTY_ORDER: NewMedicationOrder = {
@@ -51,7 +68,20 @@ type Outcome =
  */
 @Component({
   selector: 'lib-medication-orders',
-  imports: [DatePipe, FormField],
+  imports: [
+    Button,
+    Chip,
+    Count,
+    DatePipe,
+    FieldError,
+    FieldInput,
+    FieldLabel,
+    FormField,
+    InlineMessage,
+    Panel,
+    SectionHeading,
+    Table,
+  ],
   templateUrl: './medication-orders.html',
   styleUrl: './medication-orders.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

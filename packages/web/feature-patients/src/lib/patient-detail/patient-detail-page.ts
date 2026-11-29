@@ -7,9 +7,25 @@ import {
   inject,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { AuditService, PatientsService } from '@org/data';
-import type { AuditEvent, PatientDetail } from '@org/models';
+import type { AuditAction, AuditEvent, PatientDetail } from '@org/models';
+import {
+  AllergyAlert,
+  Avatar,
+  Button,
+  Chip,
+  Disclosure,
+  Icon,
+  type IconName,
+  InlineMessage,
+  PageHeader,
+  type PageHeading,
+  Panel,
+  SectionHeading,
+  Table,
+  TimelineItem,
+} from '@org/ui';
 import {
   catchError,
   exhaustMap,
@@ -38,9 +54,34 @@ type HistoryState =
   | { status: 'error' }
   | { status: 'loaded'; events: AuditEvent[]; updatedAt: Date };
 
+const AUDIT_ACTION_ICONS: Record<AuditAction, IconName> = {
+  'view-list': 'eye',
+  'view-patient': 'eye',
+  'import-labs': 'flask',
+  'create-order': 'clipboard-list',
+};
+
+const PATIENTS_LINK = { label: 'Patients', link: '/patients' };
+const BACK_LINK = { label: 'Back to patients', link: '/patients' };
+
 @Component({
   selector: 'lib-patient-detail-page',
-  imports: [DatePipe, MedicationOrders, RouterLink, TitleCasePipe],
+  imports: [
+    AllergyAlert,
+    Avatar,
+    Button,
+    Chip,
+    DatePipe,
+    Disclosure,
+    Icon,
+    InlineMessage,
+    MedicationOrders,
+    Panel,
+    SectionHeading,
+    Table,
+    TimelineItem,
+    TitleCasePipe,
+  ],
   templateUrl: './patient-detail-page.html',
   styleUrl: './patient-detail-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -117,6 +158,7 @@ export class PatientDetailPage {
     return history.events.map((event) => ({
       ...event,
       actionLabel: auditActionLabel(event.action),
+      icon: AUDIT_ACTION_ICONS[event.action],
     }));
   });
 
@@ -126,12 +168,32 @@ export class PatientDetailPage {
     const { patient, observations } = state.detail;
     return {
       ...patient,
-      name: `${patient.familyName}, ${patient.givenName}`,
+      initials: (patient.familyName[0] + patient.givenName[0]).toUpperCase(),
       nhsNumber: formatNhsNumber(patient.nhsNumber),
       age: ageOn(patient.dateOfBirth, this.today),
       observations,
     };
   });
+
+  constructor() {
+    // The shell shows "Patients › [SURNAME], [Given]" on desktop, and
+    // "Patient record" with a back arrow on mobile.
+    inject(PageHeader).show((): PageHeading => {
+      const state = this.state();
+      let title: PageHeading['title'] = 'Patient record';
+      if (state.status === 'loaded') {
+        const { familyName, givenName } = state.detail.patient;
+        title = { familyName, givenName };
+      }
+      if (state.status === 'not-found') title = 'Patient not found';
+      return {
+        title,
+        parents: [PATIENTS_LINK],
+        mobileTitle: 'Patient record',
+        back: BACK_LINK,
+      };
+    });
+  }
 
   protected historyToggled(event: Event): void {
     this.historyOpen$.next((event.target as HTMLDetailsElement).open);

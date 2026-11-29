@@ -8,6 +8,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import type { AuditEvent, PatientDetail } from '@org/models';
+import { PageHeader } from '@org/ui';
 import { axe } from 'vitest-axe';
 import { MedicationOrders } from '../medication-orders/medication-orders';
 import { PatientDetailPage } from './patient-detail-page';
@@ -178,7 +179,7 @@ describe('PatientDetailPage', () => {
     respond('pat-001', margaret);
 
     expect(element().querySelector('[role="status"]')).toBeNull();
-    expect(text('h2')).toBe('Ashworth, Margaret');
+    expect(text('h1')).toBe('Ashworth, Margaret');
   });
 
   it("shows the patient's details", async () => {
@@ -186,11 +187,15 @@ describe('PatientDetailPage', () => {
     respond('pat-001', margaret);
 
     expect(facts()).toEqual([
-      ['NHS number', '999 000 0018'],
-      ['Date of birth', '14 Jun 1941 (age 85)'],
-      ['Sex', 'Female'],
+      ['Date of birth', '14 Jun 1941'],
       ['Ward', 'Ward 7 — Elderly Care'],
     ]);
+    expect(text('.patient-nhs')).toBe('999 000 0018');
+    expect(
+      Array.from(element().querySelectorAll('.patient-chips ehr-chip')).map(
+        (chip) => chip.textContent?.trim(),
+      ),
+    ).toEqual(['Female', '85 years']);
   });
 
   it('shows the allergies', async () => {
@@ -240,16 +245,19 @@ describe('PatientDetailPage', () => {
     await open('pat-001');
     respond('pat-001', margaret);
 
-    expect(
-      element().querySelector('a[href="/patients"]')?.textContent,
-    ).toContain('Back to patients');
+    expect(TestBed.inject(PageHeader).heading()).toEqual({
+      title: { familyName: 'Ashworth', givenName: 'Margaret' },
+      parents: [{ label: 'Patients', link: '/patients' }],
+      mobileTitle: 'Patient record',
+      back: { label: 'Back to patients', link: '/patients' },
+    });
   });
 
   it('shows a not-found message for an unknown id', async () => {
     await open('nope');
     respond('nope', null, { status: 404, statusText: 'Not Found' });
 
-    expect(text('h2')).toBe('Patient not found');
+    expect(text('h1')).toBe('Patient not found');
     expect(element().querySelector('[role="alert"]')).toBeNull();
   });
 
@@ -269,16 +277,13 @@ describe('PatientDetailPage', () => {
     await open('pat-002');
     respond('pat-002', daniel);
 
-    expect(text('h2')).toBe('Okonkwo, Daniel');
+    expect(text('h1')).toBe('Okonkwo, Daniel');
   });
 
   describe('access history', () => {
     const historyRows = () =>
-      Array.from(element().querySelectorAll('.patient-history tbody tr')).map(
-        (tr) =>
-          Array.from(tr.querySelectorAll('td')).map((td) =>
-            td.textContent?.trim(),
-          ),
+      Array.from(element().querySelectorAll('.patient-history > li')).map(
+        (li) => li.textContent?.replace(/\s+/g, ' ').trim(),
       );
 
     it('is collapsed, and not requested, until it is opened', async () => {
@@ -308,24 +313,28 @@ describe('PatientDetailPage', () => {
       respondHistory('pat-001', margaretHistory);
 
       expect(
-        Array.from(element().querySelectorAll('.patient-history th')).map(
-          (th) => th.textContent?.trim(),
-        ),
-      ).toEqual(['When', 'Who', 'Role', 'Action']);
-      expect(historyRows()).toEqual([
-        [
-          expect.stringContaining('28 Nov 2026'),
-          'Nurse Ariel Porter',
-          'Nurse',
-          'Viewed the record',
-        ],
-        [
-          expect.stringContaining('27 Nov 2026'),
-          'Dr Nathan Harrison',
-          'Doctor',
-          'Viewed the record',
-        ],
-      ]);
+        element()
+          .querySelector('ol.patient-history')
+          ?.getAttribute('aria-label'),
+      ).toBe('Access history');
+      const items = historyRows();
+      expect(items).toHaveLength(2);
+      for (const part of [
+        'Nurse Ariel Porter',
+        'Nurse',
+        'Viewed the record',
+        '28 Nov 2026',
+      ]) {
+        expect(items[0]).toContain(part);
+      }
+      for (const part of [
+        'Dr Nathan Harrison',
+        'Doctor',
+        'Viewed the record',
+        '27 Nov 2026',
+      ]) {
+        expect(items[1]).toContain(part);
+      }
     });
 
     const refreshButton = () =>
@@ -445,7 +454,7 @@ describe('PatientDetailPage', () => {
       expect(text('[role="alert"]')).toBe(
         'Could not load the access history. Please try again.',
       );
-      expect(text('h2')).toBe('Ashworth, Margaret');
+      expect(text('h1')).toBe('Ashworth, Margaret');
     });
 
     it('starts collapsed again for the next patient', async () => {

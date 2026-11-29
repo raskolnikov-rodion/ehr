@@ -82,8 +82,8 @@ test.describe('Medication orders', () => {
       id: 'pat-008',
       name: 'Desai, Rahul',
     });
-    const history = page.getByRole('table', { name: 'Access history' });
-    const orderEvents = history.locator('tbody tr', {
+    const history = page.getByRole('list', { name: 'Access history' });
+    const orderEvents = history.getByRole('listitem').filter({
       hasText: 'Placed a medication order',
     });
     await page.getByText('Access history', { exact: true }).click();
