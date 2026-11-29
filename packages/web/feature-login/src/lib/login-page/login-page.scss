@@ -14,9 +14,9 @@
   gap: var(--space-500);
   align-items: center;
 
-  // Start at the top of the main area, as the design spaces it from the
-  // header, not from the main area's padding.
-  margin-block-start: calc(-1 * var(--shell-main-padding));
+  // Spaced from the header by the main area's gap, not its padding, as the
+  // design places it.
+  margin-block-start: calc(var(--shell-main-gap) - var(--shell-main-padding));
   padding-block: var(--space-100) var(--space-600);
   text-align: center;
 }

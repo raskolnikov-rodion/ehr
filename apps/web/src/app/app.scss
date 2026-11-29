@@ -28,16 +28,23 @@
 }
 
 // Pages read --shell-main-padding to bleed a strip to the main area's edges,
-// such as the sign-in page's footer.
+// such as the sign-in page's footer, and --shell-main-gap to match its rhythm.
 .shell-main {
   --shell-main-padding: var(--space-400);
+  --shell-main-gap: var(--space-400);
 
   display: flex;
   flex-direction: column;
   grid-area: main;
-  gap: var(--space-400);
+  gap: var(--shell-main-gap);
   min-inline-size: 0;
   padding: var(--shell-main-padding);
+
+  // The outlet is an empty marker before the routed page; as a flex item it
+  // would add a gap above every page.
+  > router-outlet {
+    display: none;
+  }
 }
 
 @media (width >= 768px) {
@@ -49,8 +56,8 @@
 
   .shell-main {
     --shell-main-padding: var(--space-600);
+    --shell-main-gap: var(--space-500);
 
-    gap: var(--space-500);
     inline-size: 100%;
     max-inline-size: 100rem;
   }
