@@ -179,5 +179,18 @@
     tbody tr:hover td {
       background: none;
     }
+
+    // Keyboard focus shades the card and marks its left edge, not the first
+    // cell's (as specific as the desktop rule above, so this one wins).
+    tr:has(.ehr-row-link):has(.ehr-row-link:focus-visible) {
+      background: var(--color-hover-overlay);
+      box-shadow: inset 3px 0 0 var(--color-focus-ring);
+
+      td,
+      td:first-child {
+        background: none;
+        box-shadow: none;
+      }
+    }
   }
 }
