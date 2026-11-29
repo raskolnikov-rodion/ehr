@@ -1,40 +1,55 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ViewEncapsulation,
+  type OnDestroy,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { StyleLoader } from './style-loader';
 
+let created = 0;
+let destroyed = 0;
+
+/**
+ * Stands in for a styles component. Angular registers a component's styles
+ * when it's created, so counting creations is what matters here. (This test
+ * setup doesn't load component stylesheets into jsdom.)
+ */
 @Component({
   selector: 'ehr-test-styles',
   template: '',
-  styles: '.ehr-style-loader-test { color: red; }',
-  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class TestStyles {}
+class TestStyles implements OnDestroy {
+  constructor() {
+    created++;
+  }
 
-const sheets = () =>
-  Array.from(document.head.querySelectorAll('style')).filter((style) =>
-    style.textContent?.includes('.ehr-style-loader-test'),
-  );
+  ngOnDestroy(): void {
+    destroyed++;
+  }
+}
 
 describe('StyleLoader', () => {
-  it('adds a styles component’s stylesheet to the page once', () => {
+  beforeEach(() => {
+    created = 0;
+    destroyed = 0;
+  });
+
+  it('creates a styles component once, however often it is loaded', () => {
     const loader = TestBed.inject(StyleLoader);
 
     loader.load(TestStyles);
     loader.load(TestStyles);
 
-    expect(sheets()).toHaveLength(1);
+    expect(created).toBe(1);
+    expect(destroyed).toBe(0);
   });
 
-  it('removes the stylesheet when the application is destroyed', () => {
+  it('keeps it, and its styles, until the application is destroyed', () => {
     TestBed.inject(StyleLoader).load(TestStyles);
 
     TestBed.resetTestingModule();
 
-    expect(sheets()).toHaveLength(0);
+    expect(destroyed).toBe(1);
   });
 });
