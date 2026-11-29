@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { LabsService } from '@org/data';
+import { PageHeader } from '@org/ui';
 import type { LabId, LabImportResult } from '@org/models';
 import { firstValueFrom } from 'rxjs';
 
@@ -37,6 +38,13 @@ type ImportState =
 })
 export class LabImportPage {
   private readonly labs = inject(LabsService);
+
+  constructor() {
+    inject(PageHeader).show({
+      title: 'Import lab results',
+      mobileTitle: 'Lab results',
+    });
+  }
   private readonly fileInput =
     viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
 
