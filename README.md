@@ -1,6 +1,8 @@
 # EHR
 
-EHR demo project.
+A demo electronic health record (EHR) for hospital ward staff. Doctors and nurses sign in, find patients, review their records and access history, and import lab results; doctors can also place medication orders. Built with Angular and Nx, backed by an Express API seeded with fictional patients.
+
+![A doctor searches for a patient, places a medication order, imports lab results and switches to the dark theme](docs/assets/demo.gif)
 
 ## Features
 
