@@ -5,7 +5,7 @@ test.describe('Fake login', () => {
     await page.goto('/');
 
     await expect(page).toHaveURL(/\/login$/);
-    // TC-6: the sign-in page's heading.
+    // The sign-in page's heading.
     await expect(
       page.getByRole('heading', { name: "Who's signing in?" }),
     ).toBeVisible();

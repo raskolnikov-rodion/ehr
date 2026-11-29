@@ -19,7 +19,7 @@ test.describe('App shell', () => {
     await page.goto('/');
 
     await expect(page).toHaveTitle('EHR');
-    // TC-5: the brand is in the banner; each page owns its h1.
+    // The brand is in the banner; each page owns its h1.
     await expect(page.getByRole('banner')).toContainText('EHR');
     await expect(page.getByRole('main')).toBeAttached();
   });
@@ -69,7 +69,7 @@ test.describe('App shell', () => {
       expect(button.x).toBeGreaterThanOrEqual(labs.x + labs.width);
       expect(button.x + button.width).toBeLessThanOrEqual(bar.x + bar.width);
 
-      // No theme control on mobile (PLAN D7).
+      // No theme control on mobile.
       await expect(
         page.getByRole('button', { name: /^Switch to .* theme$/ }),
       ).toBeHidden();
