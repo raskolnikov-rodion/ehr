@@ -1,0 +1,28 @@
+// SPEC §4 Icon button.
+.ehr-icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+
+  &:hover {
+    background: var(--color-hover-overlay);
+  }
+
+  // On the dark rail: the chrome text colour at 80%, hover at 10%.
+  &[data-tone='chrome'] {
+    color: color-mix(in srgb, var(--color-chrome-text) 80%, transparent);
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-chrome-text) 10%, transparent);
+    }
+  }
+}
