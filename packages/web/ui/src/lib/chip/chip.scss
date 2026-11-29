@@ -1,0 +1,82 @@
+// SPEC §4 Chip and count. Shared by Chip, DemoPill and Count; Angular adds a
+// stylesheet to the page once however many components use it.
+.ehr-chip,
+.ehr-demo-pill,
+.ehr-count {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  border-radius: var(--radius-pill);
+}
+
+.ehr-chip {
+  gap: calc(var(--space-100) * 1.5);
+  block-size: 26px;
+  padding: 0 calc(var(--space-100) * 2.5);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-muted);
+
+  &[data-size='sm'] {
+    block-size: 22px;
+    padding: 0 var(--space-200);
+  }
+
+  &[data-tone='blue'] {
+    color: var(--color-primary-700);
+    background: var(--color-primary-100);
+  }
+
+  &[data-tone='teal'] {
+    color: var(--color-secondary-900);
+    background: var(--color-secondary-100);
+  }
+
+  &[data-tone='amber'] {
+    color: var(--color-warning);
+    background: var(--color-warning-bg);
+  }
+
+  &[data-tone='red'] {
+    color: var(--color-error);
+    background: var(--color-error-bg);
+  }
+
+  &[data-tone='green'] {
+    color: var(--color-success);
+    background: var(--color-success-bg);
+  }
+}
+
+.ehr-demo-pill {
+  gap: calc(var(--space-100) * 1.5);
+  block-size: 24px;
+  padding: 0 calc(var(--space-100) * 2.5);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+
+  &::before {
+    inline-size: 6px;
+    block-size: 6px;
+    content: '';
+    background: currentcolor;
+    border-radius: var(--radius-pill);
+  }
+}
+
+.ehr-count {
+  block-size: 24px;
+  padding: 0 calc(var(--space-100) * 2.5);
+  margin-inline-start: var(--space-200);
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-muted);
+}
