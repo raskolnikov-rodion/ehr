@@ -14,6 +14,7 @@ The EHR redesign's shared components (SPEC §4). Features use these rather than 
 | Need                   | Use                                                                                                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Theme                  | `ThemeService`: `theme()` signal, `toggle()`, `set()`                                                                                                                 |
+| Page header            | `inject(PageHeader).show({ title, parents, mobileTitle, back })` from a page's constructor, or a function of its signals                                              |
 | Icon                   | `<ehr-icon name="search" [size]="16" />`, or with `label` when it isn't decorative                                                                                    |
 | Button                 | `<button ehrButton="primary\|secondary\|tertiary" size="sm">`. Busy: `aria-disabled="true"`. Disabled: `disabled`                                                     |
 | Icon button            | `<button ehrIconButton label="…" tone="chrome">`                                                                                                                      |
