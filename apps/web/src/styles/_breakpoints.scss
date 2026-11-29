@@ -1,0 +1,47 @@
+// Breakpoints
+// EHR apps are primarily used on clinical workstations and tablets.
+// Breakpoint scale: xs → sm → md → lg → xl → 2xl
+// Usage:
+//   @use 'breakpoints' as bp;
+//   @include bp.up(md) { … }   // min-width: 768px
+// Mobile-first: write base styles for the smallest screen and override upwards.
+
+@use 'sass:map';
+
+$breakpoints: (
+  xs: 0px,
+  // phones (rare in clinical settings, but supported)
+  sm: 576px,
+  // large phones / small tablets in portrait
+  md: 768px,
+  // tablets (iPad, bedside devices)
+  lg: 1024px,
+  // small desktops / tablets in landscape
+  xl: 1280px,
+  // standard clinical workstations
+  2xl: 1536px, // large / dual-monitor workstations
+) !default;
+
+// Returns the lower bound for a named breakpoint.
+@function bp-min($name) {
+  $value: map.get($breakpoints, $name);
+
+  @if not $value {
+    @error 'Unknown breakpoint: #{$name}. Available: #{map.keys($breakpoints)}';
+  }
+
+  @return $value;
+}
+
+// min-width — styles apply at this breakpoint and wider.
+@mixin up($name) {
+  $min: bp-min($name);
+
+  @if $min == 0 {
+    @content;
+  } @else {
+    @media (min-width: $min) {
+      @content;
+    }
+  }
+}

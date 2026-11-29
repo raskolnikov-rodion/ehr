@@ -1,39 +1,24 @@
-/* Global Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+// Self-hosted fonts (latin subset only)
+@use '@fontsource/ibm-plex-sans/latin-400' as plex-400;
+@use '@fontsource/ibm-plex-sans/latin-500' as plex-500;
+@use '@fontsource/ibm-plex-sans/latin-600' as plex-600;
+@use '@fontsource/ibm-plex-sans/latin-700' as plex-700;
+@use '@fontsource/ibm-plex-mono/latin-400' as plex-mono-400;
+@use '@fontsource/ibm-plex-mono/latin-500' as plex-mono-500;
 
-body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
-    Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  line-height: 1.6;
-  color: #333;
-  background: #f5f5f5;
-}
+// Reset
+@use './styles/reset';
 
-a {
-  color: #3498db;
-  text-decoration: none;
-}
+// Breakpoints
+@use './styles/breakpoints';
 
-a:hover {
-  text-decoration: underline;
-}
+// Variables
+@use './styles/border';
+@use './styles/colors';
+@use './styles/dimensions';
+@use './styles/shadows';
+@use './styles/spacing';
+@use './styles/typography';
 
-button {
-  font-family: inherit;
-}
-
-input,
-select,
-textarea {
-  font-family: inherit;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
+// Global base
+@use './styles/base';
