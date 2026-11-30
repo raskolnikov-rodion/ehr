@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  font-size: var(--font-size-300);
+  color: var(--color-text-muted);
+}
+
+@media (width >= 768px) {
+  :host {
+    text-align: end;
+  }
+}
