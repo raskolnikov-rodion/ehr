@@ -1,0 +1,75 @@
+<form ehrPanel (submit)="submitted($event)">
+  <div class="lab-import-steps">
+    <fieldset>
+      <legend [ehrStepLabel]="1">Choose the lab</legend>
+      <div ehrSegmentedControl>
+        @for (option of labs(); track option.id) {
+        <label>
+          <input
+            type="radio"
+            name="lab"
+            [value]="option.id"
+            [checked]="option.id === lab().id"
+            (change)="labChosen.emit(option.id)"
+          />
+          {{ option.name }}
+          <span class="ehr-segment-hint">{{ option.format }}</span>
+        </label>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend [ehrStepLabel]="2">
+        <span id="lab-import-file-label">Choose a {{ lab().format }} file</span>
+      </legend>
+      <ehr-file-field
+        inputId="lab-import-file"
+        [fileName]="file()?.name"
+        [hint]="file()?.hint ?? ''"
+      >
+        <input
+          #fileInput
+          id="lab-import-file"
+          type="file"
+          aria-labelledby="lab-import-file-label"
+          [accept]="lab().accept"
+          [attr.aria-invalid]="missingFile() || null"
+          [attr.aria-describedby]="missingFile() ? 'lab-import-missing' : null"
+          (change)="fileChanged($event)"
+        />
+      </ehr-file-field>
+      @if (missingFile()) {
+      <p id="lab-import-missing" role="alert" ehrFieldError>
+        Choose a file, or use the example file.
+      </p>
+      }
+      <button
+        type="button"
+        class="lab-import-example"
+        ehrButton="secondary"
+        size="sm"
+        (click)="useExample()"
+      >
+        Use example file
+      </button>
+    </fieldset>
+  </div>
+
+  <div class="lab-import-actions">
+    <p class="lab-import-choice">
+      {{ lab().name }} @if (file(); as file) { ·
+      <span class="lab-import-mono">{{ file.name }}</span>
+      }
+    </p>
+    <!-- aria-disabled, not disabled, so the button keeps keyboard focus. -->
+    <button
+      type="submit"
+      ehrButton="primary"
+      [attr.aria-disabled]="importing() || null"
+    >
+      <ehr-icon name="upload" />
+      Import
+    </button>
+  </div>
+</form>

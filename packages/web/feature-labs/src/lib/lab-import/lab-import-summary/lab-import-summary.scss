@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.lab-import-overview {
+  padding: var(--ehr-panel-padding);
+  border-block-end: 1px solid var(--color-border-light);
+}
+
+.lab-import-done {
+  display: flex;
+  gap: var(--space-300);
+  align-items: center;
+}
+
+.lab-import-done-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-pill);
+}
+
+.lab-import-meta {
+  font-size: var(--font-size-300);
+  color: var(--color-text-muted);
+}
+
+.lab-import-mono {
+  font-family: var(--font-family-mono);
+}

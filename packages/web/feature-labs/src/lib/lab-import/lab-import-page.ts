@@ -3,40 +3,42 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  type ElementRef,
   inject,
   signal,
-  viewChild,
 } from '@angular/core';
 import { LabsService } from '@org/data';
-import {
-  Button,
-  FieldError,
-  FileField,
-  FlaggedPipe,
-  Icon,
-  InlineMessage,
-  PageHeader,
-  Panel,
-  SectionHeading,
-  SegmentedControl,
-  type SplitSegment,
-  SplitBar,
-  StepLabel,
-  Table,
-} from '@org/ui';
+import { InlineMessage, PageHeader } from '@org/ui';
 import type { LabId, LabImportResult } from '@org/models';
 import { firstValueFrom } from 'rxjs';
+import {
+  type ChosenFile,
+  LabImportForm,
+  type LabOption,
+} from './lab-import-form/lab-import-form';
+import { LabImportIntro } from './lab-import-intro/lab-import-intro';
+import { LabImportSummary } from './lab-import-summary/lab-import-summary';
 
-interface LabOption {
-  id: LabId;
-  name: string;
-  format: string;
-  /** For the file picker. */
-  accept: string;
+interface Lab extends LabOption {
   /** The name of the lab's example file. */
   example: string;
 }
+
+const LABS: readonly Lab[] = [
+  {
+    id: 'lab-a',
+    name: 'Lab A',
+    format: 'CSV',
+    accept: '.csv,text/csv',
+    example: 'lab-a.csv',
+  },
+  {
+    id: 'lab-b',
+    name: 'Lab B',
+    format: 'JSON',
+    accept: '.json,application/json',
+    example: 'lab-b.json',
+  },
+];
 
 /** The file to import: one the user chose, or the lab's example file. */
 type Source = { kind: 'file'; file: File } | { kind: 'example' };
@@ -49,26 +51,13 @@ type ImportState =
 
 @Component({
   selector: 'lib-lab-import-page',
-  imports: [
-    Button,
-    FieldError,
-    FileField,
-    FlaggedPipe,
-    Icon,
-    InlineMessage,
-    Panel,
-    SectionHeading,
-    SegmentedControl,
-    SplitBar,
-    StepLabel,
-    Table,
-  ],
+  imports: [InlineMessage, LabImportForm, LabImportIntro, LabImportSummary],
   templateUrl: './lab-import-page.html',
   styleUrl: './lab-import-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LabImportPage {
-  private readonly labs = inject(LabsService);
+  private readonly labsService = inject(LabsService);
 
   constructor() {
     inject(PageHeader).show({
@@ -76,39 +65,20 @@ export class LabImportPage {
       mobileTitle: 'Lab results',
     });
   }
-  private readonly fileInput =
-    viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
 
-  protected readonly labOptions: readonly LabOption[] = [
-    {
-      id: 'lab-a',
-      name: 'Lab A',
-      format: 'CSV',
-      accept: '.csv,text/csv',
-      example: 'lab-a.csv',
-    },
-    {
-      id: 'lab-b',
-      name: 'Lab B',
-      format: 'JSON',
-      accept: '.json,application/json',
-      example: 'lab-b.json',
-    },
-  ];
+  protected readonly labs = LABS;
 
-  protected readonly labId = signal<LabId>('lab-a');
+  private readonly labId = signal<LabId>('lab-a');
   protected readonly lab = computed(
-    () =>
-      this.labOptions.find((lab) => lab.id === this.labId()) ??
-      this.labOptions[0],
+    () => LABS.find((lab) => lab.id === this.labId()) ?? LABS[0],
   );
-  protected readonly source = signal<Source | undefined>(undefined);
+  private readonly source = signal<Source | undefined>(undefined);
   /** Set when Import is pressed with no file chosen. */
   protected readonly missingFile = signal(false);
   protected readonly state = signal<ImportState>({ status: 'idle' });
 
   /** What the file field shows: the chosen file, or the example's name. */
-  protected readonly chosen = computed(() => {
+  protected readonly chosen = computed((): ChosenFile | undefined => {
     const source = this.source();
     if (!source) return undefined;
     return source.kind === 'file'
@@ -119,39 +89,32 @@ export class LabImportPage {
         };
   });
 
-  /** The finished import's summary, with its split bar and row total. */
-  protected readonly summary = computed(() => {
-    const state = this.state();
-    if (state.status !== 'done') return undefined;
-    const { result, fileName } = state;
-    const segments: SplitSegment[] = [
-      { label: 'Accepted', count: result.accepted, tone: 'success' },
-      { label: 'Duplicates', count: result.duplicates, tone: 'neutral' },
-      { label: 'Rejected', count: result.rejected.length, tone: 'error' },
-    ];
-    const total = segments.reduce((sum, segment) => sum + segment.count, 0);
-    return { fileName, rejected: result.rejected, segments, total };
+  protected readonly statusMessage = computed(() => {
+    switch (this.state().status) {
+      case 'importing':
+        return 'Importing…';
+      case 'done':
+        return 'Import finished.';
+      default:
+        return '';
+    }
   });
 
   protected chooseLab(labId: LabId): void {
     this.labId.set(labId);
   }
 
-  protected fileChosen(event: Event): void {
-    const file = (event.target as HTMLInputElement).files?.[0];
+  protected chooseFile(file: File | undefined): void {
     this.source.set(file ? { kind: 'file', file } : undefined);
     this.missingFile.set(false);
   }
 
   protected useExample(): void {
-    // Clear the picker, so it doesn't still show a file that won't be sent.
-    this.fileInput().nativeElement.value = '';
     this.source.set({ kind: 'example' });
     this.missingFile.set(false);
   }
 
-  protected async importResults(event: Event): Promise<void> {
-    event.preventDefault();
+  protected async importResults(): Promise<void> {
     if (this.state().status === 'importing') return;
 
     const source = this.source();
@@ -165,9 +128,11 @@ export class LabImportPage {
     try {
       const { name, text } =
         source.kind === 'example'
-          ? await firstValueFrom(this.labs.exampleFile(labId))
+          ? await firstValueFrom(this.labsService.exampleFile(labId))
           : { name: source.file.name, text: await source.file.text() };
-      const result = await firstValueFrom(this.labs.importFile(labId, text));
+      const result = await firstValueFrom(
+        this.labsService.importFile(labId, text),
+      );
       this.state.set({ status: 'done', result, fileName: name });
     } catch (error) {
       this.state.set({ status: 'error', message: errorMessage(error) });

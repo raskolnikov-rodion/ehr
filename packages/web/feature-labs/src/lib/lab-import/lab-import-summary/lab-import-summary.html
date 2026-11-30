@@ -1,0 +1,22 @@
+<section ehrPanel flush aria-labelledby="lab-import-result-heading">
+  <div class="lab-import-overview">
+    <div class="lab-import-done">
+      <span class="lab-import-done-icon">
+        <ehr-icon name="check" [size]="20" />
+      </span>
+      <div>
+        <h2 id="lab-import-result-heading">Import finished</h2>
+        <p class="lab-import-meta">
+          Summary of
+          <span class="lab-import-mono">{{ fileName() }}</span>
+          · <span class="lab-import-mono">{{ total() }}</span> rows
+        </p>
+      </div>
+    </div>
+    <ehr-split-bar [segments]="segments()" />
+  </div>
+
+  @if (result().rejected.length) {
+  <lib-rejected-rows [rejections]="result().rejected" />
+  }
+</section>

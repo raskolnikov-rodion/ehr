@@ -1,159 +1,25 @@
-<div class="lab-import-intro">
-  <h1 id="lab-import-heading">Import lab results</h1>
-  <p>
-    Results are added to patients' records. Results already imported are
-    skipped, and rows that can't be used are listed with the reason.
-  </p>
-</div>
+<lib-lab-import-intro />
 
-<form ehrPanel class="lab-import-form" (submit)="importResults($event)">
-  <div class="lab-import-steps">
-    <fieldset>
-      <legend [ehrStepLabel]="1">Choose the lab</legend>
-      <div ehrSegmentedControl>
-        @for (lab of labOptions; track lab.id) {
-        <label>
-          <input
-            type="radio"
-            name="lab"
-            [value]="lab.id"
-            [checked]="lab.id === labId()"
-            (change)="chooseLab(lab.id)"
-          />
-          {{ lab.name }}
-          <span class="ehr-segment-hint">{{ lab.format }}</span>
-        </label>
-        }
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend [ehrStepLabel]="2">
-        <span id="lab-import-file-label">Choose a {{ lab().format }} file</span>
-      </legend>
-      <ehr-file-field
-        inputId="lab-import-file"
-        [fileName]="chosen()?.name"
-        [hint]="chosen()?.hint ?? ''"
-      >
-        <input
-          #fileInput
-          id="lab-import-file"
-          type="file"
-          aria-labelledby="lab-import-file-label"
-          [accept]="lab().accept"
-          [attr.aria-invalid]="missingFile() || null"
-          [attr.aria-describedby]="missingFile() ? 'lab-import-missing' : null"
-          (change)="fileChosen($event)"
-        />
-      </ehr-file-field>
-      @if (missingFile()) {
-      <p id="lab-import-missing" role="alert" ehrFieldError>
-        Choose a file, or use the example file.
-      </p>
-      }
-      <button
-        type="button"
-        class="lab-import-example"
-        ehrButton="secondary"
-        size="sm"
-        (click)="useExample()"
-      >
-        Use example file
-      </button>
-    </fieldset>
-  </div>
-
-  <div class="lab-import-actions">
-    <p class="lab-import-choice">
-      {{ lab().name }} @if (chosen(); as file) { ·
-      <span class="lab-import-mono">{{ file.name }}</span>
-      }
-    </p>
-    <!-- aria-disabled, not disabled, so the button keeps keyboard focus. -->
-    <button
-      type="submit"
-      ehrButton="primary"
-      class="lab-import-submit"
-      [attr.aria-disabled]="state().status === 'importing' || null"
-    >
-      <ehr-icon name="upload" />
-      Import
-    </button>
-  </div>
-</form>
+<lib-lab-import-form
+  [labs]="labs"
+  [lab]="lab()"
+  [file]="chosen()"
+  [missingFile]="missingFile()"
+  [importing]="state().status === 'importing'"
+  (labChosen)="chooseLab($event)"
+  (fileChosen)="chooseFile($event)"
+  (exampleChosen)="useExample()"
+  (importRequested)="importResults()"
+/>
 
 <!-- Always rendered, so screen readers announce changes to it. -->
-<p class="visually-hidden" role="status">
-  @switch (state().status) { @case ('importing') { Importing… } @case ('done') {
-  Import finished. } }
-</p>
+<p class="visually-hidden" role="status">{{ statusMessage() }}</p>
 
-@if (state(); as state) { @if (state.status === 'error') {
-<p role="alert" ehrMessage="error">{{ state.message }}</p>
-} } @if (summary(); as summary) {
-<section
-  ehrPanel
-  flush
-  class="lab-import-result"
-  aria-labelledby="lab-import-result-heading"
->
-  <div class="lab-import-overview">
-    <div class="lab-import-done">
-      <span class="lab-import-done-icon">
-        <ehr-icon name="check" [size]="20" />
-      </span>
-      <div>
-        <h2 id="lab-import-result-heading">Import finished</h2>
-        <p class="lab-import-meta">
-          Summary of
-          <span class="lab-import-mono">{{ summary.fileName }}</span>
-          · <span class="lab-import-mono">{{ summary.total }}</span> rows
-        </p>
-      </div>
-    </div>
-    <ehr-split-bar [segments]="summary.segments" />
-  </div>
-
-  @if (summary.rejected.length) {
-  <div ehrSectionHeading class="lab-import-rejected-heading">
-    <h3 id="lab-import-rejected-heading">Rejected rows</h3>
-    <p class="ehr-section-meta">
-      Numbered from the first result, not counting a header row
-    </p>
-  </div>
-  <div class="ehr-table-scroll">
-    <table
-      ehrTable
-      cards
-      class="lab-import-rejected"
-      aria-labelledby="lab-import-rejected-heading"
-    >
-      <thead>
-        <tr>
-          <th scope="col" class="lab-import-row">Row</th>
-          <th scope="col">Reason</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (rejection of summary.rejected; track rejection.row) {
-        <tr>
-          <td class="lab-import-row">
-            <span class="ehr-row-number">{{ rejection.row }}</span>
-          </td>
-          <td>
-            @for (part of rejection.reason | flagged; track $index) { @if
-            (part.flagged) {
-            <mark class="flagged">{{ part.text }}</mark>
-            } @else {
-            <span>{{ part.text }}</span>
-            } }
-          </td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-  }
-</section>
-}
+@let current = state(); @switch (current.status) { @case ('error') {
+<p role="alert" ehrMessage="error">{{ current.message }}</p>
+} @case ('done') {
+<lib-lab-import-summary
+  [result]="current.result"
+  [fileName]="current.fileName"
+/>
+} }
