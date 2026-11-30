@@ -1,0 +1,32 @@
+<ul class="login-options">
+  @for (card of cards(); track card.id) {
+  <li>
+    <!-- The label is the accessible name the e2e tests sign in by. -->
+    <button
+      type="button"
+      class="login-card"
+      [attr.aria-label]="card.label"
+      [disabled]="disabled()"
+      (click)="picked.emit(card.id)"
+    >
+      <ehr-avatar
+        class="login-card-avatar"
+        [initials]="card.initials"
+        [size]="56"
+        [tone]="card.tone"
+      />
+      <span class="login-card-text">
+        <span class="login-card-name">{{ card.name }}</span>
+        <ehr-chip class="login-card-role" [tone]="card.tone"
+          >{{ card.role }}</ehr-chip
+        >
+        <span class="login-card-go">
+          Sign in
+          <ehr-icon name="arrow-right" [size]="14" />
+        </span>
+      </span>
+      <ehr-icon class="login-card-chevron" name="chevron-right" [size]="18" />
+    </button>
+  </li>
+  }
+</ul>
