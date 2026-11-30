@@ -1,0 +1,38 @@
+<div ehrSectionHeading class="lab-import-rejected-heading">
+  <h3 id="lab-import-rejected-heading">Rejected rows</h3>
+  <p class="ehr-section-meta">
+    Numbered from the first result, not counting a header row
+  </p>
+</div>
+<div class="ehr-table-scroll">
+  <table
+    ehrTable
+    cards
+    class="lab-import-rejected"
+    aria-labelledby="lab-import-rejected-heading"
+  >
+    <thead>
+      <tr>
+        <th scope="col" class="lab-import-row">Row</th>
+        <th scope="col">Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (rejection of rejections(); track rejection.row) {
+      <tr>
+        <td class="lab-import-row">
+          <span class="ehr-row-number">{{ rejection.row }}</span>
+        </td>
+        <td>
+          @for (part of rejection.reason | flagged; track $index) { @if
+          (part.flagged) {
+          <mark class="flagged">{{ part.text }}</mark>
+          } @else {
+          <span>{{ part.text }}</span>
+          } }
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

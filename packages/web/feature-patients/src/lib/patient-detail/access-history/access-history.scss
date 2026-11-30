@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.patient-status {
+  color: var(--color-text-secondary);
+}
+
+.patient-refresh[aria-disabled='true'] ehr-icon {
+  display: none;
+}
+
+.patient-history {
+  margin-block-end: calc(var(--space-300) * -1);
+}
+
+.patient-history-action {
+  text-transform: lowercase;
+}

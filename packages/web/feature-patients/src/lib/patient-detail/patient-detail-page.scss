@@ -8,14 +8,8 @@
   gap: var(--space-400);
 }
 
-.patient-status,
-.patient-empty,
-.patient-missing p {
+.patient-status {
   color: var(--color-text-secondary);
-}
-
-.patient-missing p {
-  margin-block-start: var(--space-200);
 }
 
 .patient-record,
@@ -26,94 +20,11 @@
   align-items: start;
 }
 
-// Profile panel.
-.patient-identity {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-300);
-  align-items: flex-start;
-  padding: var(--ehr-panel-padding);
-  border-block-end: 1px solid var(--color-border-light);
-}
-
-.patient-name {
-  font-size: 1.375rem;
-}
-
-.patient-surname {
-  text-transform: uppercase;
-}
-
-.patient-nhs {
-  margin-block-start: calc(var(--space-300) * -1);
-  font-family: var(--font-family-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-secondary);
-}
-
-.patient-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-200);
-}
-
-.patient-facts {
-  padding: var(--space-300) var(--ehr-panel-padding);
-
-  > div {
-    display: flex;
-    gap: var(--space-300);
-    align-items: baseline;
-    justify-content: space-between;
-    padding-block: calc(var(--space-100) * 2.5);
-
-    + div {
-      border-block-start: 1px solid var(--color-border-light);
-    }
-  }
-
-  dt {
-    font-size: var(--font-size-300);
-    color: var(--color-text-muted);
-  }
-
-  dd {
-    font-weight: var(--font-weight-medium);
-    text-align: end;
-  }
-}
-
-.patient-allergies {
-  margin: 0 var(--ehr-panel-padding) var(--ehr-panel-padding);
-}
-
-// Tables run to the panel's bottom edge.
-.patient-table-scroll {
-  margin-block-end: calc(var(--ehr-panel-padding) * -1);
-}
-
-// Access history.
-.patient-refresh[aria-disabled='true'] ehr-icon {
-  display: none;
-}
-
-.patient-history {
-  margin-block-end: calc(var(--space-300) * -1);
-}
-
-.patient-history-action {
-  text-transform: lowercase;
-}
-
 @media (width >= 768px) {
   :host,
   .patient-record,
   .patient-main {
     gap: var(--space-500);
-  }
-
-  .patient-observations td:first-child {
-    inline-size: 40%;
   }
 }
 

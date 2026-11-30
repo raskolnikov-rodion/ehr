@@ -1,0 +1,43 @@
+<div ehrPanel flush>
+  <div class="patient-identity">
+    <ehr-avatar [initials]="initials()" [size]="56" />
+    <h1 id="patient-heading" class="patient-name">
+      <span class="patient-surname">{{ patient().familyName }}</span>, {{
+      patient().givenName }}
+    </h1>
+    <p class="patient-nhs">{{ nhsNumber() }}</p>
+    <p class="patient-chips">
+      <ehr-chip>{{ patient().sex | titlecase }}</ehr-chip>
+      <ehr-chip>{{ age() }} years</ehr-chip>
+    </p>
+  </div>
+
+  <dl class="patient-facts">
+    <div>
+      <dt>Date of birth</dt>
+      <dd class="ehr-num">{{ patient().dateOfBirth | date: 'd MMM y' }}</dd>
+    </div>
+    <div>
+      <dt>Ward</dt>
+      <dd>{{ patient().ward ?? 'Not on a ward' }}</dd>
+    </div>
+  </dl>
+
+  <section
+    class="patient-allergies"
+    ehrAllergyAlert
+    [tone]="patient().allergies.length ? 'alert' : 'neutral'"
+    aria-labelledby="allergies-heading"
+  >
+    <h2 id="allergies-heading">Allergies</h2>
+    @if (patient().allergies.length) {
+    <ul>
+      @for (allergy of patient().allergies; track allergy) {
+      <li>{{ allergy }}</li>
+      }
+    </ul>
+    } @else {
+    <p>No known allergies</p>
+    }
+  </section>
+</div>

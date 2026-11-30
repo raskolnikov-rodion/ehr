@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.orders-sending {
+  color: var(--color-text-secondary);
+}
+
+.orders-outcome:empty {
+  display: none;
+}
+
+.orders-outcome,
+.orders-failed {
+  margin-block-start: var(--space-400);
+}
+
+.orders-simulated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200) var(--space-600);
+  margin-block-start: var(--space-300);
+  font-size: var(--font-size-300);
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}

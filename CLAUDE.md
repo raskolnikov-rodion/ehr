@@ -29,3 +29,12 @@
 - When committing, don't bundle all changes in a single commit. Create small, self-contained ones, in dependency order. If possible, group changes by layer.
 
 - Always run the lint, stylelint, test typecheck and build before committing.
+
+## Frontend Architecture
+
+Features in `packages/web/feature-*` and the app shell split components into containers and presentational components:
+
+- **Container components** (routed pages, `App`, and sections with their own data, such as `MedicationOrders`) inject services and own state, manage requests and form validation. Their templates are a high-level outline of the page: presentational components, layout wrappers and one-line status or error messages. Put any other markup in a presentational component.
+- **Presentational components** don't inject services. They take data through inputs, report user actions through outputs, and own their markup, formatting and styles. Each lives in its own folder inside its container's folder (shell ones are in `shell/`).
+
+ESLint enforces this. A container that isn't a `*-page.ts` must be listed in its project's ESLint config. See [ADR 4](docs/ADR/0004-container-and-presentational-components.md) for the reasoning.

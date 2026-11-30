@@ -27,7 +27,7 @@
     tone="chrome"
     [label]="themeLabel()"
     [ehrTooltip]="themeLabel()"
-    (click)="theme.toggle()"
+    (click)="themeToggled.emit()"
   >
     <ehr-icon [name]="themeIcon()" [size]="18" />
   </button>

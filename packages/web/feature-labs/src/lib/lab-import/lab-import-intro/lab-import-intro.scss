@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+// Hidden on mobile, where the app bar shows the title; still in the DOM.
+h1 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+p {
+  max-inline-size: 64ch;
+  color: var(--color-text-secondary);
+}
+
+@media (width >= 768px) {
+  h1 {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  p {
+    margin-block-start: calc(var(--space-100) * 1.5);
+  }
+}

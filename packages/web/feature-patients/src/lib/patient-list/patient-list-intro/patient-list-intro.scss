@@ -1,0 +1,26 @@
+// Hidden on mobile, where the app bar shows the title; still in the DOM.
+:host {
+  position: absolute;
+  display: block;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.patient-lead {
+  margin-block-start: var(--space-200);
+  color: var(--color-text-secondary);
+}
+
+@media (width >= 768px) {
+  :host {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}

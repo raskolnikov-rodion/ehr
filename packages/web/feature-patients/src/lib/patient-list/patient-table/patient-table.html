@@ -1,0 +1,32 @@
+<table
+  ehrTable
+  cards
+  class="patient-table"
+  [attr.aria-labelledby]="labelledBy()"
+>
+  <thead>
+    <tr>
+      <th scope="col">Patient</th>
+      <th scope="col">NHS number</th>
+      <th scope="col">Date of birth</th>
+      <th scope="col" class="ehr-align-end">Age</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.id) {
+    <tr>
+      <td class="patient-name-cell">
+        <ehr-avatar class="patient-avatar" [initials]="row.initials" />
+        <a class="ehr-row-link" [routerLink]="['/patients', row.id]"
+          ><span class="patient-surname">{{ row.familyName }}</span>, {{
+          row.givenName }}</a
+        >
+        <ehr-icon class="patient-chevron" name="chevron-right" [size]="18" />
+      </td>
+      <td class="ehr-num">{{ row.nhsNumber }}</td>
+      <td class="ehr-date">{{ row.dateOfBirth | date: 'd MMM y' }}</td>
+      <td class="ehr-num ehr-align-end patient-age">{{ row.age }}</td>
+    </tr>
+    }
+  </tbody>
+</table>

@@ -1,5 +1,5 @@
 import nx from '@nx/eslint-plugin';
-import baseConfig from '../../eslint.config.mjs';
+import baseConfig, { presentational } from '../../eslint.config.mjs';
 
 export default [
   ...baseConfig,
@@ -26,6 +26,7 @@ export default [
       ],
     },
   },
+  presentational({ files: ['src/app/shell/**/*.ts'] }),
   {
     files: ['**/*.html'],
     // Override or add rules here

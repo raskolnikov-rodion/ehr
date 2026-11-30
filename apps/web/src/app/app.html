@@ -3,10 +3,23 @@
   header is the top bar beside it. Mobile: the header is the app bar and the
   nav is the bottom tab bar, where CSS places the header's Log out button.
 -->
-@if (signedIn()) {
-<nav class="shell-nav" appMainNav aria-label="Main"></nav>
+@if (user(); as user) {
+<nav
+  class="shell-nav"
+  appMainNav
+  aria-label="Main"
+  [user]="user"
+  [theme]="theme()"
+  (themeToggled)="toggleTheme()"
+></nav>
 }
-<header class="shell-header" appTopBar></header>
+<header
+  class="shell-header"
+  appTopBar
+  [user]="user()"
+  [heading]="heading()"
+  (loggedOut)="logout()"
+></header>
 <main class="shell-main">
   <router-outlet />
 </main>

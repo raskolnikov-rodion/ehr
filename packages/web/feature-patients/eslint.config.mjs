@@ -1,5 +1,5 @@
 import nx from '@nx/eslint-plugin';
-import baseConfig from '../../../eslint.config.mjs';
+import baseConfig, { presentational } from '../../../eslint.config.mjs';
 
 export default [
   ...nx.configs['flat/angular'],
@@ -26,6 +26,10 @@ export default [
       ],
     },
   },
+  presentational({
+    files: ['src/lib/**/*.ts'],
+    containers: ['**/*-page.ts', '**/medication-orders.ts'],
+  }),
   {
     files: ['**/*.html'],
     // Override or add rules here

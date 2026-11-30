@@ -1,10 +1,18 @@
-import type { AuditAction } from '@org/models';
+import type { AuditAction, Patient } from '@org/models';
 
 /** `9990000018` → `999 000 0018`, the usual way NHS numbers are shown. */
 export function formatNhsNumber(nhsNumber: string): string {
   return /^\d{10}$/.test(nhsNumber)
     ? `${nhsNumber.slice(0, 3)} ${nhsNumber.slice(3, 6)} ${nhsNumber.slice(6)}`
     : nhsNumber;
+}
+
+/** Family then given name initials, as avatars show them. */
+export function patientInitials({
+  familyName,
+  givenName,
+}: Pick<Patient, 'familyName' | 'givenName'>): string {
+  return (familyName[0] + givenName[0]).toUpperCase();
 }
 
 /**

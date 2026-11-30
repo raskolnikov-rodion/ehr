@@ -2,15 +2,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  inject,
+  input,
+  output,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '@org/data';
+import type { User } from '@org/models';
 import {
   Avatar,
   Icon,
   IconButton,
-  ThemeService,
+  type Theme,
   Tooltip,
   userInitials,
 } from '@org/ui';
@@ -20,7 +21,8 @@ import {
  * button and the user's initials; the bottom tab bar on mobile, with no theme
  * control. The record's `/patients/:id` keeps Patients active.
  *
- *     <nav appMainNav aria-label="Main"></nav>
+ *     <nav appMainNav aria-label="Main" [user]="user" [theme]="theme"
+ *          (themeToggled)="…"></nav>
  */
 @Component({
   selector: 'nav[appMainNav]',
@@ -30,18 +32,17 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MainNav {
-  private readonly user = inject(AuthService).currentUser;
-  protected readonly theme = inject(ThemeService);
+  /** The signed-in user. */
+  readonly user = input.required<User>();
+  readonly theme = input.required<Theme>();
 
-  protected readonly initials = computed(() =>
-    userInitials(this.user()?.name ?? ''),
-  );
+  readonly themeToggled = output<void>();
+
+  protected readonly initials = computed(() => userInitials(this.user().name));
   protected readonly themeLabel = computed(() =>
-    this.theme.theme() === 'dark'
-      ? 'Switch to light theme'
-      : 'Switch to dark theme',
+    this.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
   );
   protected readonly themeIcon = computed(() =>
-    this.theme.theme() === 'dark' ? 'sun' : 'moon',
+    this.theme() === 'dark' ? 'sun' : 'moon',
   );
 }
