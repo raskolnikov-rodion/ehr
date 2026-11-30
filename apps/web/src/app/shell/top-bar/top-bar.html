@@ -1,6 +1,6 @@
 @if (user(); as user) {
 <!-- Mobile: the back arrow on child pages, otherwise the logo. -->
-@if (heading()?.back; as back) {
+@if (view()?.back; as back) {
 <a class="back" ehrIconButton [routerLink]="back.link" [label]="back.label">
   <ehr-icon name="arrow-left" [size]="20" />
 </a>
@@ -11,7 +11,7 @@
 }
 
 <!-- Desktop: the title, or a breadcrumb ending in it. Mobile: its own title. -->
-@if (heading(); as heading) {
+@if (view(); as heading) {
 <!-- prettier-ignore -->
 <ng-template #title>@if (heading.name; as name) {<span class="surname">{{ name.familyName }}</span>, {{ name.givenName }}} @else { {{ heading.text }} }</ng-template>
 @if (heading.parents.length) {
@@ -44,7 +44,13 @@
   [tone]="user.role === 'nurse' ? 'teal' : 'blue'"
 />
 <!-- The only Log out button. On mobile, CSS moves it into the tab bar. -->
-<button type="button" class="logout" ehrButton size="sm" (click)="logout()">
+<button
+  type="button"
+  class="logout"
+  ehrButton
+  size="sm"
+  (click)="loggedOut.emit()"
+>
   <span class="logout-pip"><ehr-icon name="log-out" [size]="14" /></span>
   Log out
 </button>

@@ -3,17 +3,18 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  inject,
+  input,
+  output,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '@org/data';
+import { RouterLink } from '@angular/router';
+import type { User } from '@org/models';
 import {
   Avatar,
   Button,
   DemoPill,
   Icon,
   IconButton,
-  PageHeader,
+  type PageHeading,
   pageTitleText,
   userInitials,
 } from '@org/ui';
@@ -27,7 +28,8 @@ import {
  * Pages set the title through `PageHeader`. The shell has no `h1`: each page
  * owns its own.
  *
- *     <header appTopBar></header>
+ *     <header appTopBar [user]="user" [heading]="heading"
+ *             (loggedOut)="…"></header>
  */
 @Component({
   selector: 'header[appTopBar]',
@@ -46,18 +48,20 @@ import {
   host: { '[class.is-signed-in]': 'user()' },
 })
 export class TopBar {
-  private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
-  private readonly pageHeader = inject(PageHeader);
+  /** The signed-in user, if any. */
+  readonly user = input.required<User | null>();
+  /** The current page's heading, if it has set one. */
+  readonly heading = input.required<PageHeading | null>();
 
-  protected readonly user = this.auth.currentUser;
+  readonly loggedOut = output<void>();
+
   protected readonly initials = computed(() =>
     userInitials(this.user()?.name ?? ''),
   );
 
-  /** The current page's heading, ready for the template. */
-  protected readonly heading = computed(() => {
-    const heading = this.pageHeader.heading();
+  /** The heading, ready for the template. */
+  protected readonly view = computed(() => {
+    const heading = this.heading();
     if (!heading) return null;
     const text = pageTitleText(heading.title);
     return {
@@ -68,10 +72,4 @@ export class TopBar {
       back: heading.back,
     };
   });
-
-  protected async logout(): Promise<void> {
-    // Clears the session at once; the API call is best effort, so don't wait for it.
-    void this.auth.logout();
-    await this.router.navigateByUrl('/login');
-  }
 }
