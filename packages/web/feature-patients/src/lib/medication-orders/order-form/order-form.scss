@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+.orders-form {
+  display: grid;
+  gap: var(--space-300);
+  padding: var(--space-400);
+  margin-block-start: var(--space-400);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-control);
+}
+
+.orders-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-300);
+}
+
+.orders-field[data-field='drug'],
+.orders-field[data-field='frequency'] {
+  grid-column: 1 / -1;
+}
+
+.orders-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.orders-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  align-items: center;
+}
+
+// Wide: the four fields and Place order on one row, their inputs aligned
+// whatever errors show under them; the demo row under it.
+@container orders (width >= 40rem) {
+  .orders-form {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) auto;
+    gap: 0 var(--space-300);
+  }
+
+  .orders-form h3,
+  .orders-demo {
+    grid-column: 1 / -1;
+  }
+
+  .orders-form h3 {
+    margin-block-end: var(--space-300);
+  }
+
+  .orders-fields,
+  .orders-actions {
+    display: contents;
+  }
+
+  .orders-field,
+  .orders-field[data-field] {
+    display: grid;
+    grid-row: 2 / span 3;
+    grid-column: auto;
+    grid-template-rows: subgrid;
+  }
+
+  .orders-place {
+    grid-row: 3;
+    grid-column: 5;
+    align-self: center;
+  }
+
+  .orders-demo {
+    grid-row: 5;
+    margin-block-start: var(--space-300);
+  }
+}

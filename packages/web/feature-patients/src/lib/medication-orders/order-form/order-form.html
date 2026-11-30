@@ -1,0 +1,62 @@
+<form
+  class="orders-form"
+  aria-labelledby="orders-form-heading"
+  novalidate
+  (submit)="submitted($event)"
+>
+  <h3 id="orders-form-heading">Place an order</h3>
+  <div class="orders-fields">
+    @for (field of fields; track field.key) { @let state = order()[field.key]();
+    <div class="orders-field" [attr.data-field]="field.key">
+      <label ehrLabel [for]="'order-' + field.key">{{ field.label }}</label>
+      <input
+        ehrInput
+        [id]="'order-' + field.key"
+        type="text"
+        [placeholder]="field.placeholder"
+        [formField]="order()[field.key]"
+        [attr.aria-invalid]="(state.touched() && state.invalid()) || null"
+        [attr.aria-describedby]="
+          state.touched() && state.invalid()
+            ? 'order-' + field.key + '-error'
+            : null
+        "
+      />
+      @if (state.touched() && state.errors()[0]; as error) {
+      <p
+        [id]="'order-' + field.key + '-error'"
+        class="orders-error"
+        ehrFieldError
+      >
+        {{ error.message }}
+      </p>
+      }
+    </div>
+    }
+  </div>
+
+  <div class="orders-actions">
+    <!-- aria-disabled, not disabled, so the buttons keep keyboard focus.
+         Clicks while sending are ignored. -->
+    <button
+      type="submit"
+      class="orders-place"
+      ehrButton="primary"
+      [attr.aria-disabled]="sending() || null"
+    >
+      Place order
+    </button>
+    <div class="orders-demo">
+      <ehr-chip tone="amber">Demo</ehr-chip>
+      <button
+        type="button"
+        ehrButton="secondary"
+        size="sm"
+        [attr.aria-disabled]="sending() || null"
+        (click)="simulateRetry.emit()"
+      >
+        Simulate timeout and retry
+      </button>
+    </div>
+  </div>
+</form>

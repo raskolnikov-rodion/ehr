@@ -1,0 +1,74 @@
+// The host is the scroll box, so that it's the panel's child and runs to its
+// edges.
+:host {
+  display: block;
+}
+
+.orders-drug {
+  font-weight: var(--font-weight-semibold);
+}
+
+// Mobile: each order is a card. "[Drug] [dose]", "[Route] · [Frequency]",
+// then "[ordered] · [ordered by]": the row's ::before and ::after break the
+// lines, and `order` puts the cells between them.
+@media (width < 768px) {
+  // The scroll box runs to the panel's edges by this padding; the cards don't.
+  :host {
+    --ehr-panel-padding: 0px;
+  }
+
+  .orders-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+  }
+
+  .orders-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-100) var(--space-200);
+    align-items: baseline;
+    background: var(--color-bg-muted);
+    border: 0;
+    border-radius: var(--radius-control);
+
+    &::before,
+    &::after {
+      flex-basis: 100%;
+      content: '';
+    }
+
+    &::before {
+      order: 1;
+    }
+
+    &::after {
+      order: 3;
+    }
+
+    td {
+      font-size: var(--font-size-300);
+      color: var(--color-text-secondary);
+    }
+
+    td:nth-child(-n + 2) {
+      font-size: var(--font-size-400);
+      color: var(--color-text-primary);
+    }
+
+    td:nth-child(n + 3) {
+      order: 2;
+    }
+
+    td:nth-child(n + 5) {
+      order: 4;
+    }
+
+    .orders-frequency::before,
+    .orders-by::before {
+      padding-inline-end: var(--space-200);
+      font-family: var(--font-family-body);
+      content: '·' / '';
+    }
+  }
+}

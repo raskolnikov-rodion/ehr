@@ -1,0 +1,29 @@
+<table
+  ehrTable
+  cards
+  class="orders-table"
+  [attr.aria-labelledby]="labelledBy()"
+>
+  <thead>
+    <tr>
+      <th scope="col">Drug</th>
+      <th scope="col">Dose</th>
+      <th scope="col">Route</th>
+      <th scope="col">Frequency</th>
+      <th scope="col">Ordered</th>
+      <th scope="col">Ordered by</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (order of orders(); track order.id) {
+    <tr>
+      <td class="orders-drug">{{ order.drug }}</td>
+      <td class="ehr-num">{{ order.dose }}</td>
+      <td>{{ order.route }}</td>
+      <td class="orders-frequency">{{ order.frequency }}</td>
+      <td class="ehr-date">{{ order.createdAt | date: 'd MMM y, HH:mm' }}</td>
+      <td class="orders-by">{{ order.orderedBy }}</td>
+    </tr>
+    }
+  </tbody>
+</table>

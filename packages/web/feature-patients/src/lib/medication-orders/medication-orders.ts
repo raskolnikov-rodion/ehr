@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
@@ -10,42 +9,15 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import {
-  form,
-  FormField,
-  required,
-  submit,
-  validate,
-} from '@angular/forms/signals';
+import { form, required, submit, validate } from '@angular/forms/signals';
 import { AuthService, OrdersService } from '@org/data';
-import {
-  Button,
-  Chip,
-  Count,
-  FieldError,
-  FieldInput,
-  FieldLabel,
-  InlineMessage,
-  Panel,
-  SectionHeading,
-  Table,
-} from '@org/ui';
+import { InlineMessage, Panel } from '@org/ui';
 import type { MedicationOrder, NewMedicationOrder } from '@org/models';
 import { firstValueFrom } from 'rxjs';
-
-type OrderField = keyof NewMedicationOrder;
-
-// Plain text, as the API takes them: no drug lookup.
-const FIELDS: readonly {
-  key: OrderField;
-  label: string;
-  placeholder: string;
-}[] = [
-  { key: 'drug', label: 'Drug', placeholder: 'e.g. Paracetamol' },
-  { key: 'dose', label: 'Dose', placeholder: 'e.g. 1 g' },
-  { key: 'route', label: 'Route', placeholder: 'e.g. Oral' },
-  { key: 'frequency', label: 'Frequency', placeholder: 'e.g. Twice daily' },
-];
+import { ORDER_FIELDS, OrderForm } from './order-form/order-form';
+import { OrderOutcome, type Outcome } from './order-outcome/order-outcome';
+import { OrdersHeading } from './orders-heading/orders-heading';
+import { OrdersTable } from './orders-table/orders-table';
 
 const EMPTY_ORDER: NewMedicationOrder = {
   drug: '',
@@ -53,11 +25,6 @@ const EMPTY_ORDER: NewMedicationOrder = {
   route: '',
   frequency: '',
 };
-
-type Outcome =
-  | { kind: 'placed'; order: MedicationOrder }
-  | { kind: 'simulated'; first: MedicationOrder; retry: MedicationOrder }
-  | { kind: 'error'; message: string };
 
 /**
  * A patient's medication orders. Doctors also get a form to place one.
@@ -69,18 +36,12 @@ type Outcome =
 @Component({
   selector: 'lib-medication-orders',
   imports: [
-    Button,
-    Chip,
-    Count,
-    DatePipe,
-    FieldError,
-    FieldInput,
-    FieldLabel,
-    FormField,
     InlineMessage,
+    OrderForm,
+    OrderOutcome,
+    OrdersHeading,
+    OrdersTable,
     Panel,
-    SectionHeading,
-    Table,
   ],
   templateUrl: './medication-orders.html',
   styleUrl: './medication-orders.scss',
@@ -92,14 +53,29 @@ export class MedicationOrders {
   private readonly ordersService = inject(OrdersService);
   private readonly currentUser = inject(AuthService).currentUser;
 
-  protected readonly fields = FIELDS;
   protected readonly isDoctor = computed(
     () => this.currentUser()?.role === 'doctor',
   );
 
-  protected readonly orders = rxResource<MedicationOrder[], string>({
+  private readonly orders = rxResource<MedicationOrder[], string>({
     params: () => this.patientId(),
     stream: ({ params }) => this.ordersService.list(params),
+  });
+
+  protected readonly orderList = computed(() =>
+    this.orders.hasValue() ? this.orders.value() : [],
+  );
+  protected readonly listStatus = computed(() => {
+    if (this.orders.error()) return 'error';
+    if (!this.orders.hasValue()) return 'loading';
+    return this.orders.value().length ? 'loaded' : 'empty';
+  });
+  /** How many orders there are, once loaded. */
+  protected readonly count = computed(() => {
+    const status = this.listStatus();
+    return status === 'loaded' || status === 'empty'
+      ? this.orderList().length
+      : undefined;
   });
 
   // These start again for each patient: the page is reused between them.
@@ -117,7 +93,7 @@ export class MedicationOrders {
   });
 
   protected readonly orderForm = form(this.model, (path) => {
-    for (const { key, label } of FIELDS) {
+    for (const { key, label } of ORDER_FIELDS) {
       const message = `Enter the ${label.toLowerCase()}`;
       required(path[key], { message });
       validate(path[key], ({ value }) =>
@@ -138,8 +114,7 @@ export class MedicationOrders {
     return this.orders.value().filter((o) => o.id === outcome.first.id).length;
   });
 
-  protected placeOrder(event: Event): void {
-    event.preventDefault();
+  protected placeOrder(): void {
     void this.send({ simulateRetry: false });
   }
 

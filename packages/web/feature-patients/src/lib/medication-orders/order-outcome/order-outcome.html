@@ -1,0 +1,32 @@
+<!-- Always rendered, so screen readers announce changes to it. -->
+<div class="orders-outcome" role="status">
+  @if (sending()) {
+  <p class="orders-sending">Placing order…</p>
+  } @else if (outcome(); as outcome) { @switch (outcome.kind) { @case ('placed')
+  {
+  <p ehrMessage="success">Order placed.</p>
+  } @case ('simulated') {
+  <p ehrMessage="success">
+    Sent the same order twice, with one idempotency key.
+  </p>
+  <dl class="orders-simulated">
+    <div>
+      <dt>First response</dt>
+      <dd>{{ outcome.first.id }}</dd>
+    </div>
+    <div>
+      <dt>Retry response</dt>
+      <dd>{{ outcome.retry.id }}</dd>
+    </div>
+    <div>
+      <dt>Orders with this ID</dt>
+      <dd>{{ simulatedCount() ?? '…' }}</dd>
+    </div>
+  </dl>
+  } } }
+</div>
+@if (outcome(); as outcome) { @if (outcome.kind === 'error') {
+<p class="orders-failed" role="alert" ehrMessage="error">
+  {{ outcome.message }}
+</p>
+} }
