@@ -1,0 +1,59 @@
+<details ehrDisclosure (toggle)="detailsToggled($event)">
+  <summary>
+    <ehr-icon class="ehr-disclosure-chevron" name="chevron-right" [size]="18" />
+    <h2>Access history</h2>
+  </summary>
+  <div class="ehr-disclosure-body">
+    @if (history(); as history) { @if (history.status !== 'idle') {
+    <div class="ehr-disclosure-toolbar patient-history-toolbar">
+      @if (history.status === 'loaded') {
+      <p>
+        Last updated at
+        <time class="ehr-num">{{ history.updatedAt | date: 'HH:mm:ss' }}</time>
+      </p>
+      }
+      <!-- aria-disabled, not disabled, so the button keeps keyboard focus. -->
+      <button
+        type="button"
+        class="patient-refresh"
+        ehrButton
+        size="sm"
+        [attr.aria-disabled]="history.status === 'loading' || null"
+        (click)="refresh.emit()"
+      >
+        <ehr-icon name="refresh" [size]="14" />
+        Refresh
+      </button>
+    </div>
+    } } @switch (history().status) { @case ('loading') {
+    <p class="patient-status" role="status">Loading access history…</p>
+    } @case ('error') {
+    <p role="alert" ehrMessage="error">
+      Could not load the access history. Please try again.
+    </p>
+    } } @if (events(); as events) { @if (events.length) {
+    <ol class="patient-history" aria-label="Access history">
+      @for (event of events; track event.id) {
+      <li ehrTimelineItem [icon]="event.icon">
+        <p>
+          <strong>{{ event.userName }}</strong>&ngsp;<span
+            class="patient-history-action"
+            >{{ event.actionLabel }}</span
+          >
+        </p>
+        <p class="ehr-timeline-meta">
+          <ehr-chip size="sm" [tone]="event.role === 'nurse' ? 'teal' : 'blue'"
+            >{{ event.role | titlecase }}</ehr-chip
+          >
+          <time [attr.datetime]="event.at"
+            >{{ event.at | date: 'd MMM y, HH:mm:ss' }}</time
+          >
+        </p>
+      </li>
+      }
+    </ol>
+    } @else {
+    <p class="patient-history-empty">No one has accessed this record yet.</p>
+    } }
+  </div>
+</details>

@@ -1,0 +1,48 @@
+<section ehrPanel aria-labelledby="observations-heading">
+  <div ehrSectionHeading>
+    <h2 id="observations-heading">Observations</h2>
+    @if (observations()[0]; as latest) {
+    <p class="ehr-section-meta">
+      Last taken
+      <time class="ehr-num" [attr.datetime]="latest.effectiveAt"
+        >{{ latest.effectiveAt | date: 'd MMM y, HH:mm' }}</time
+      >
+    </p>
+    }
+  </div>
+  @if (observations().length) {
+  <div class="ehr-table-scroll patient-table-scroll">
+    <table
+      ehrTable
+      class="patient-observations"
+      aria-labelledby="observations-heading"
+    >
+      <thead>
+        <tr>
+          <th scope="col">Taken</th>
+          <th scope="col">Observation</th>
+          <th scope="col" class="ehr-align-end">Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (observation of observations(); track observation.id) {
+        <tr>
+          <td class="ehr-date">
+            {{ observation.effectiveAt | date: 'd MMM y, HH:mm' }}
+          </td>
+          <td>{{ observation.display }}</td>
+          <!-- The cell's text stays "[value] [unit]". -->
+          <td class="ehr-num ehr-align-end">
+            {{ observation.value }}<span class="ehr-unit"
+              >&ngsp;{{ observation.unit }}</span
+            >
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @else {
+  <p class="patient-empty">No observations recorded.</p>
+  }
+</section>
