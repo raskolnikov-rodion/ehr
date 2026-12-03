@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
 }
@@ -12,7 +14,7 @@ label {
   white-space: nowrap;
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host {
     flex: 1;
     max-inline-size: 30rem;

@@ -1,6 +1,8 @@
-// Patient record. One column, profile first; from 1100px the
-// profile is a 320px column beside the rest. Between 768px and 1100px the
-// space beside the rail is too narrow for both columns.
+@use 'breakpoints' as bp;
+
+// Patient record. One column, profile first; from the lg breakpoint the
+// profile is a 320px column beside the rest. Between md and lg the space
+// beside the rail is too narrow for both columns.
 
 :host {
   display: flex;
@@ -20,7 +22,7 @@
   align-items: start;
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host,
   .patient-record,
   .patient-main {
@@ -28,7 +30,7 @@
   }
 }
 
-@media (width >= 1100px) {
+@include bp.up(lg) {
   .patient-record {
     grid-template-columns: 320px minmax(0, 1fr);
   }

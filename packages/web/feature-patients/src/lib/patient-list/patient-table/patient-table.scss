@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // The host is the scroll box, so that it's the panel's child and runs to its
 // edges. On mobile it's the table's own surface.
 
@@ -15,7 +17,7 @@
 
 // Card rows: the avatar and chevron sit in the row's padding, and the name
 // sits above a meta line that wraps between its values.
-@media (width < 768px) {
+@include bp.down(md) {
   .patient-table tbody tr {
     display: flex;
     flex-wrap: wrap;
@@ -69,7 +71,7 @@
   }
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   // The table runs to the panel's edges and bottom, under a rule.
   :host {
     margin-block: var(--space-400) calc(var(--ehr-panel-padding) * -1);
