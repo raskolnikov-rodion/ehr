@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Layout for the gallery page only; the components style themselves.
 .gallery {
   display: flex;
@@ -7,7 +9,7 @@
   padding: var(--space-400);
   margin-inline: auto;
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     gap: var(--space-500);
     padding: var(--space-600);
   }
@@ -60,7 +62,7 @@
   gap: var(--space-400);
   align-items: start;
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     grid-template-columns: 320px minmax(0, 1fr);
     gap: var(--space-500);
   }
@@ -83,7 +85,7 @@
   display: grid;
   gap: var(--space-400);
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -92,7 +94,7 @@
   display: grid;
   gap: var(--space-400);
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     gap: var(--space-500);
   }
@@ -110,7 +112,7 @@
 }
 
 // The card layout for the patients table, as the feature will arrange it.
-@media (width < 768px) {
+@include bp.down(md) {
   .gallery-patients tbody tr {
     grid-template-columns: minmax(0, 1fr) auto;
   }

@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // The bottom tab bar on mobile, the dark rail from 768px.
 // The tab bar's padding comes from `--shell-tabbar-*` (see app.scss), which
 // the top bar's Log out button uses to sit in the third column.
@@ -20,7 +22,7 @@
   border-radius: var(--radius-control);
 }
 
-@media (width < 768px) {
+@include bp.down(md) {
   :host {
     position: sticky;
     inset-block-end: 0;
@@ -58,7 +60,7 @@
   }
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host {
     position: sticky;
     inset-block-start: 0;
