@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
 }
@@ -17,7 +19,7 @@ p {
   color: var(--color-text-secondary);
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   h1 {
     position: static;
     inline-size: auto;

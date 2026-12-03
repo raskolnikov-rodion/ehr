@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Data table, whole-row link, mobile table cards and row number.
 // Mobile first: 10px cells and 16px outer padding below 768px.
 .ehr-table-scroll {
@@ -17,7 +19,7 @@
   border-spacing: 0;
   border-collapse: separate;
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     --ehr-table-cell-x: var(--space-400);
     --ehr-table-edge: var(--space-500);
   }
@@ -66,7 +68,7 @@
 }
 
 .ehr-date {
-  @media (width < 768px) {
+  @include bp.down(md) {
     font-size: var(--font-size-300);
     white-space: normal;
   }
@@ -132,7 +134,7 @@
 }
 
 // Mobile cards: the same table, each row a grid.
-@media (width < 768px) {
+@include bp.down(md) {
   .ehr-table-cards {
     thead {
       position: absolute;

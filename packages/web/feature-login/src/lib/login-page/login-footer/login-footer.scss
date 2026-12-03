@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
 }
@@ -23,7 +25,7 @@
   }
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   .login-footer {
     padding: var(--space-400) var(--space-500) var(--space-500);
   }

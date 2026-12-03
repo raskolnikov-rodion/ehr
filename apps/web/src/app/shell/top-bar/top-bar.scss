@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // The app bar on mobile, the top bar from 768px.
 
 :host {
@@ -50,7 +52,7 @@
   border-block-end: 1px solid var(--color-border-light);
 }
 
-@media (width < 768px) {
+@include bp.down(md) {
   :host(.is-signed-in) {
     gap: var(--space-300);
     min-block-size: var(--size-appbar);
@@ -117,7 +119,7 @@
   }
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host(.is-signed-in) {
     gap: var(--space-400);
     padding: 0 var(--space-600);

@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Import lab results: one column at every width.
 
 :host {
@@ -9,7 +11,7 @@
   margin-inline: auto;
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host {
     gap: var(--space-500);
   }

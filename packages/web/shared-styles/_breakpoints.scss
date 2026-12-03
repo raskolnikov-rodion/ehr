@@ -3,7 +3,8 @@
 // Breakpoint scale: xs → sm → md → lg → xl → 2xl
 // Usage:
 //   @use 'breakpoints' as bp;
-//   @include bp.up(md) { … }   // min-width: 768px
+//   @include bp.up(md) { … }     // width >= 768px
+//   @include bp.down(md) { … }   // width < 768px
 // Mobile-first: write base styles for the smallest screen and override upwards.
 
 @use 'sass:map';
@@ -33,15 +34,28 @@ $breakpoints: (
   @return $value;
 }
 
-// min-width — styles apply at this breakpoint and wider.
+// Styles apply at this breakpoint and wider.
 @mixin up($name) {
   $min: bp-min($name);
 
   @if $min == 0 {
     @content;
   } @else {
-    @media (min-width: $min) {
+    @media (width >= $min) {
       @content;
     }
+  }
+}
+
+// Styles apply below this breakpoint, not including it.
+@mixin down($name) {
+  $max: bp-min($name);
+
+  @if $max == 0 {
+    @error 'bp.down(#{$name}) would never match.';
+  }
+
+  @media (width < $max) {
+    @content;
   }
 }

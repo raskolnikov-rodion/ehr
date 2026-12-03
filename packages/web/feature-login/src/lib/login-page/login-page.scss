@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Sign in. Mobile first: the block sits at the top; from 768px it's centred.
 
 :host {
@@ -20,7 +22,7 @@
   text-align: center;
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   .login {
     gap: var(--space-600);
     justify-content: center;

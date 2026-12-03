@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Mobile first: the steps stack; from 768px they sit side by side.
 
 :host {
@@ -39,7 +41,7 @@
   font-family: var(--font-family-mono);
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   .lab-import-steps {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     gap: var(--space-500);

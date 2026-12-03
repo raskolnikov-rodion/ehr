@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Patients. Mobile first: the search and status sit on the page, and the
 // table has its own surface. From 768px everything sits in one panel.
 
@@ -25,7 +27,7 @@
   margin-block-start: var(--space-400);
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host {
     gap: var(--space-500);
   }

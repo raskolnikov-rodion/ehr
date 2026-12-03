@@ -27,7 +27,10 @@
           }
         ],
         "inlineStyleLanguage": "scss",
-        "styles": ["apps/web/src/styles.scss"]
+        "styles": ["apps/web/src/styles.scss"],
+        "stylePreprocessorOptions": {
+          "includePaths": ["packages/web/shared-styles"]
+        }
       },
       "configurations": {
         "production": {

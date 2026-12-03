@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Shell layout. Mobile: the app bar, the page, then the tab bar.
 // From 768px, signed in: the rail beside the top bar and the page.
 
@@ -47,7 +49,7 @@
   }
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host(.is-signed-in) {
     grid-template:
       'nav header' var(--size-topbar)

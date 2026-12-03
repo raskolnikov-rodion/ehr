@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Flagged value. On mobile it may break anywhere, so a long value
 // never makes the page scroll sideways.
 mark.flagged {
@@ -9,7 +11,7 @@ mark.flagged {
   background: var(--color-error-bg);
   border-radius: var(--radius-button);
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     word-break: normal;
     white-space: nowrap;
   }

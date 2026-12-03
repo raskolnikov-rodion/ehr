@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Mobile first: full-width rows; from 768px, two cards side by side.
 
 :host {
@@ -80,7 +82,7 @@
   color: inherit;
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
   :host {
     inline-size: auto;
   }

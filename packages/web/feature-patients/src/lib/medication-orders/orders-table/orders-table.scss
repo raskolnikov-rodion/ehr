@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // The host is the scroll box, so that it's the panel's child and runs to its
 // edges.
 :host {
@@ -11,7 +13,7 @@
 // Mobile: each order is a card. "[Drug] [dose]", "[Route] · [Frequency]",
 // then "[ordered] · [ordered by]": the row's ::before and ::after break the
 // lines, and `order` puts the cells between them.
-@media (width < 768px) {
+@include bp.down(md) {
   // The scroll box runs to the panel's edges by this padding; the cards don't.
   :host {
     --ehr-panel-padding: 0px;
