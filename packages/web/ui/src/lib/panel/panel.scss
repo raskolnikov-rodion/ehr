@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Panel and section heading.
 .ehr-panel {
   --ehr-panel-padding: var(--space-400);
@@ -8,7 +10,7 @@
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-panel);
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     --ehr-panel-padding: var(--space-500);
   }
 

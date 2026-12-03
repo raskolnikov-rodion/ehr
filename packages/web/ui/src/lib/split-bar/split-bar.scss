@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Split bar with legend.
 .ehr-split-bar {
   display: block;
@@ -64,7 +66,7 @@
     font-variant-numeric: tabular-nums;
     line-height: var(--line-height-tight);
 
-    @media (width >= 768px) {
+    @include bp.up(md) {
       font-size: 1.75rem;
     }
   }

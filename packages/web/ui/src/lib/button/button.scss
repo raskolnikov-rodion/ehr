@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Button. Mobile first: 48px (40px small) below 768px.
 .ehr-btn {
   display: inline-flex;
@@ -29,7 +31,7 @@
     font-size: var(--font-size-300);
   }
 
-  @media (width >= 768px) {
+  @include bp.up(md) {
     block-size: 40px;
 
     &[data-size='sm'] {

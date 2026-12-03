@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Text field and search field.
 .ehr-label {
   display: block;
@@ -59,7 +61,7 @@
     padding-inline-start: calc(var(--space-100) * 10.5);
   }
 
-  @media (width < 768px) {
+  @include bp.down(md) {
     &.ehr-search-field-soft-mobile > .ehr-input {
       @include soft;
     }
