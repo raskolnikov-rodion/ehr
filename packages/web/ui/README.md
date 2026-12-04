@@ -36,6 +36,10 @@ The EHR redesign's shared components. Features use these rather than copying loo
 
 Each component's doc comment has a full usage example.
 
+## Storybook
+
+`nx storybook ui` serves it on port 4400; `nx build-storybook ui` builds it to `dist/storybook/ui`. Each component has a `*.stories.ts` next to it. The toolbar's theme switch sets `data-theme` as `ThemeService` does, so every story can be checked in both themes. Storybook loads the same global stylesheet as the app (`styles/global.scss`) for the tokens and fonts.
+
 ## Tests
 
 `nx test ui`. Every component has an axe check in both themes. jsdom can't compute colours, and this setup doesn't load component stylesheets, so contrast and the rendered look are checked in a real browser.

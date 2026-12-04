@@ -26,10 +26,13 @@ npm start
 
 To try lab imports, use the sample files in [fixtures/labs](fixtures/labs).
 
+To browse the shared UI components on their own, run `npx nx storybook ui` and open http://localhost:4400. The Theme switch in the toolbar shows them in light or dark.
+
 ## Technology stack
 
 - **Web app** ([apps/web](apps/web)): Angular 22 with TypeScript 6, styled with SCSS.
 - **API** ([apps/api](apps/api)): Node.js with Express. Data is kept in memory and seeded at startup, so there is no database.
+- **UI components** ([packages/web/ui](packages/web/ui)): the shared component library, documented in Storybook 10.
 - **Monorepo:** Nx 24. Feature code lives in libraries under [packages](packages), split into `web`, `api` and `shared` (models used by both sides).
 - **Testing:** Vitest for unit tests (with vitest-axe for accessibility checks and Supertest for API routes) and Playwright for end-to-end tests ([apps/web-e2e](apps/web-e2e)).
 - **Code quality:** ESLint, Stylelint and Prettier, run on commit by Husky and lint-staged. Commit messages are checked by commitlint (Conventional Commits).
