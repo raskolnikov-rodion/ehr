@@ -1,0 +1,9 @@
+{
+  "name": "styles",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/web/styles",
+  "projectType": "library",
+  "tags": ["scope:web", "type:ui"],
+  "// targets": "to see all targets run: nx show project styles --web",
+  "targets": {}
+}

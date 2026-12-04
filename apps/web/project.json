@@ -5,6 +5,7 @@
   "prefix": "app",
   "sourceRoot": "apps/web/src",
   "tags": ["scope:web"],
+  "implicitDependencies": ["styles"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -27,9 +28,9 @@
           }
         ],
         "inlineStyleLanguage": "scss",
-        "styles": ["apps/web/src/styles.scss"],
+        "styles": ["packages/web/styles/global.scss"],
         "stylePreprocessorOptions": {
-          "includePaths": ["packages/web/shared-styles"]
+          "includePaths": ["packages/web/styles"]
         }
       },
       "configurations": {

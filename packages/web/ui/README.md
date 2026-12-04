@@ -5,7 +5,7 @@ The EHR redesign's shared components. Features use these rather than copying loo
 ## Conventions
 
 - **Native elements stay native.** Where an element carries semantics or behaviour (buttons, inputs, tables, `<details>`, regions, list items), the component is an attribute on it, such as `<button ehrButton>` or `<section ehrPanel>`. Roles, names, text and test selectors stay as they are.
-- **Tokens only.** Styles use the `var(--…)` tokens from `apps/web/src/styles`. Variants are `data-*` attributes, and classes are prefixed `ehr-`.
+- **Tokens only.** Styles use the `var(--…)` tokens from [`styles`](../styles). Variants are `data-*` attributes, and classes are prefixed `ehr-`.
 - **Mobile first.** One DOM: CSS switches layouts at `(width >= 768px)`.
 - **Directive styles.** A directive can't own styles, so each styled directive loads a hidden `ViewEncapsulation.None` styles component once through `StyleLoader`, as the Angular CDK does. Each stylesheet stays under the 4 kB component budget.
 
