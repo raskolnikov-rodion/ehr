@@ -26,6 +26,7 @@ export const Default: Story = {};
 export const Labelled: Story = { args: { name: 'flask', label: 'Lab result' } };
 
 export const All: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     props: { names },
     template: `

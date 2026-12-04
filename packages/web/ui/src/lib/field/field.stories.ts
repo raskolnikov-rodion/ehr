@@ -49,6 +49,7 @@ export const WithError: Story = {
       <input
         ehrInput
         id="dose"
+        [variant]="variant"
         [placeholder]="placeholder"
         aria-invalid="true"
         aria-describedby="dose-error"
@@ -68,7 +69,13 @@ export const Search: Story = {
     template: `
       <label ehrLabel for="search">{{ label }}</label>
       <ehr-search-field softOnMobile>
-        <input ehrInput id="search" type="search" [placeholder]="placeholder" />
+        <input
+          ehrInput
+          id="search"
+          type="search"
+          [variant]="variant"
+          [placeholder]="placeholder"
+        />
       </ehr-search-field>
     `,
   }),

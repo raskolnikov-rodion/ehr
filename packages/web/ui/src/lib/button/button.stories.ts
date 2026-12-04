@@ -63,7 +63,13 @@ export const WithIcon: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <button type="button" [ehrButton]="variant" [size]="size">
+      <button
+        type="button"
+        [ehrButton]="variant"
+        [size]="size"
+        [disabled]="disabled"
+        [attr.aria-disabled]="busy || null"
+      >
         <ehr-icon name="upload" />{{ label }}
       </button>
     `,
@@ -72,8 +78,17 @@ export const WithIcon: Story = {
 
 export const Link: Story = {
   args: { variant: 'secondary', size: 'sm', label: 'A link as a button' },
+  // A link can't be disabled; busy still sets aria-disabled.
+  argTypes: { disabled: { table: { disable: true } } },
   render: (args) => ({
     props: args,
-    template: `<a href="#" [ehrButton]="variant" [size]="size">{{ label }}</a>`,
+    template: `
+      <a
+        href="#"
+        [ehrButton]="variant"
+        [size]="size"
+        [attr.aria-disabled]="busy || null"
+      >{{ label }}</a>
+    `,
   }),
 };

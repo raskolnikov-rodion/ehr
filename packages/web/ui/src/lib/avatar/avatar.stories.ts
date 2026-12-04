@@ -21,6 +21,7 @@ export const Large: Story = { args: { initials: 'NH', size: 72 } };
 export const Teal: Story = { args: { initials: 'AP', size: 72, tone: 'teal' } };
 
 export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div style="display: flex; gap: 12px; align-items: center">

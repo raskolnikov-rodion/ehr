@@ -34,6 +34,7 @@ export const Small: Story = {
 };
 
 export const Tones: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -50,15 +51,23 @@ export const Tones: Story = {
 
 export const DemoPillStory: Story = {
   name: 'Demo pill',
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `<ehr-demo-pill>Demo environment</ehr-demo-pill>`,
   }),
 };
 
-/** A number after a heading. It is `aria-hidden`: say the count elsewhere. */
+/**
+ * A number after a heading. It is `aria-hidden`, so state the count
+ * elsewhere, as the app's status line does.
+ */
 export const CountStory: Story = {
   name: 'Count',
+  parameters: { controls: { disable: true } },
   render: () => ({
-    template: `<h2>Patients <ehr-count>12</ehr-count></h2>`,
+    template: `
+      <h2>Patients <ehr-count>12</ehr-count></h2>
+      <p role="status">12 patients</p>
+    `,
   }),
 };
