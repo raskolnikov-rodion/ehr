@@ -22,6 +22,8 @@
     "src/**/*.test.jsx",
     "src/**/*.spec.jsx",
     "src/test-setup.ts",
-    "src/testing/**/*.ts"
+    "src/testing/**/*.ts",
+    "**/*.stories.ts",
+    "**/*.stories.js"
   ]
 }
