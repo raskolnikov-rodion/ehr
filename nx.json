@@ -21,6 +21,16 @@
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
+    },
+    "build-storybook": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production",
+        {
+          "externalDependencies": ["storybook", "@storybook/angular"]
+        }
+      ]
     }
   },
   "release": {
