@@ -7,15 +7,15 @@
 @use '@fontsource/ibm-plex-mono/latin-500' as plex-mono-500;
 
 // Reset
-@use './styles/reset';
+@use './global/reset';
 
 // Variables
-@use './styles/border';
-@use './styles/colors';
-@use './styles/dimensions';
-@use './styles/shadows';
-@use './styles/spacing';
-@use './styles/typography';
+@use './global/border';
+@use './global/colors';
+@use './global/dimensions';
+@use './global/shadows';
+@use './global/spacing';
+@use './global/typography';
 
 // Global base
-@use './styles/base';
+@use './global/base';

@@ -5,7 +5,7 @@ The EHR redesign's shared components. Features use these rather than copying loo
 ## Conventions
 
 - **Native elements stay native.** Where an element carries semantics or behaviour (buttons, inputs, tables, `<details>`, regions, list items), the component is an attribute on it, such as `<button ehrButton>` or `<section ehrPanel>`. Roles, names, text and test selectors stay as they are.
-- **Tokens only.** Styles use the `var(--…)` tokens from `apps/web/src/styles`. Variants are `data-*` attributes, and classes are prefixed `ehr-`.
+- **Tokens only.** Styles use the `var(--…)` tokens from [`styles`](../styles). Variants are `data-*` attributes, and classes are prefixed `ehr-`.
 - **Mobile first.** One DOM: CSS switches layouts at `(width >= 768px)`.
 - **Directive styles.** A directive can't own styles, so each styled directive loads a hidden `ViewEncapsulation.None` styles component once through `StyleLoader`, as the Angular CDK does. Each stylesheet stays under the 4 kB component budget.
 
@@ -35,6 +35,10 @@ The EHR redesign's shared components. Features use these rather than copying loo
 | Rejection reasons      | `reason \| flagged` or `splitFlagged()`; wrap plain parts in a `<span>`                                                                                               |
 
 Each component's doc comment has a full usage example.
+
+## Storybook
+
+`nx storybook ui` serves it on port 4400; `nx build-storybook ui` builds it to `dist/storybook/ui`. Each component has a `*.stories.ts` next to it. The toolbar's theme switch sets `data-theme` as `ThemeService` does, so every story can be checked in both themes. Storybook loads the same global stylesheet as the app (`styles/global.scss`) for the tokens and fonts.
 
 ## Tests
 
